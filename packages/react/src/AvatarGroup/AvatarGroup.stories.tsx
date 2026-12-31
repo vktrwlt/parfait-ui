@@ -20,6 +20,7 @@ const items = [
 export const Playground = playground("AvatarGroup", {
   args: { "aria-label": "Members", items },
   ranges: { max: [0, 7] },
+  tries: { total: "set it to more than the 7 people in `items`." },
   render: (props) => <AvatarGroup aria-label="Members" items={items} {...props} />,
 });
 
