@@ -62,7 +62,11 @@ export default {
       Tab: "Moves from page to page",
       Enter: "Goes to the page",
     },
-    notes: ['Needs an `aria-label`, such as "Main".', "Set `isCurrent` on this page's item."],
+    notes: [
+      'Needs an `aria-label`, such as "Main".',
+      "Set `isCurrent` on this page's item.",
+      "The `header` and the `footer` are in the navigation landmark, with the pages.",
+    ],
   },
   related: {
     NavigationMenu: "a website's top links",
