@@ -2,6 +2,7 @@ import { globalStyle, keyframes, style } from "@vanilla-extract/css";
 import { recipe, type RecipeVariants } from "@vanilla-extract/recipes";
 import { vars } from "@parfait-ui/tokens";
 import { button, buttonArrow, buttonLabel, centeredText } from "./button.css.js";
+import { dialog } from "./dialog.css.js";
 import { fieldTextLift } from "./field.css.js";
 import { besideText, eases, layered, oneLine, onFill, onGrid, onSurface, onTint } from "./layered.js";
 import { media } from "./screens.js";
@@ -325,8 +326,20 @@ export const sidebarPage = style(
   layered({ boxSizing: "border-box", flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: vars.gap.content, padding: vars.inset.surface }),
 );
 export const sidebarPageTop = style(layered({ display: "flex", alignItems: "center", gap: vars.gap.inline }));
-/** Inside a drawer, which brings its own edge and space. */
-export const sidebarInDrawer = style(layered({ display: "flex", flexDirection: "column", gap: vars.gap.content, flex: 1, minHeight: 0 }));
+/** Inside a drawer, which brings its own edge. The space is that of the column, so what is in it has the same place. */
+export const sidebarInDrawer = style(
+  layered({
+    boxSizing: "border-box",
+    display: "flex",
+    flexDirection: "column",
+    gap: vars.gap.content,
+    flex: 1,
+    minHeight: 0,
+    overflow: "hidden auto",
+    padding: vars.inset.panel,
+  }),
+);
+globalStyle(`${dialog}:has(> ${sidebarInDrawer})`, layered({ padding: 0 }));
 // What is clipped keeps this much more, for the focus ring of a link or a button at its edge.
 const ringRoom = "4px";
 /** As tall as a page's row, whatever is in it, so no page moves when it closes. An avatar lines up with the icons above it. */
