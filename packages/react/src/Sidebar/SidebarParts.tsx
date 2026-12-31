@@ -177,12 +177,11 @@ function SidebarPanel({
     ) : (
       <span className={sidebarName}>{header}</span>
     );
+  // All of it is in the landmark, also the name and the footer: a screen reader that goes from one to the next would miss them.
   const content = (
     <>
       {top && <div className={sidebarHeader}>{top}</div>}
-      <nav aria-label={label} className={sidebarBody}>
-        {children}
-      </nav>
+      <div className={sidebarBody}>{children}</div>
       {footer && <div className={sidebarHeader}>{footer}</div>}
     </>
   );
@@ -192,16 +191,16 @@ function SidebarPanel({
     const closeOnLink = (event: MouseEvent) => (event.target as Element).closest("a[href]") && setTimeout(() => setOpen(false));
     return (
       <DrawerRoot aria-label={label} placement="start" isOpen={isOpen} onOpenChange={setOpen}>
-        <div id={id} data-testid={testId} className={sidebarInDrawer} onClickCapture={closeOnLink}>
+        <nav id={id} aria-label={label} data-testid={testId} className={sidebarInDrawer} onClickCapture={closeOnLink}>
           {content}
-        </div>
+        </nav>
       </DrawerRoot>
     );
   }
   return (
-    <div id={id} data-slot="sidebar" data-testid={testId} data-collapsed={isClosed || undefined} className={join(sidebar, className)}>
+    <nav id={id} aria-label={label} data-slot="sidebar" data-testid={testId} data-collapsed={isClosed || undefined} className={join(sidebar, className)}>
       {content}
-    </div>
+    </nav>
   );
 }
 

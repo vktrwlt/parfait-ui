@@ -1,5 +1,5 @@
 import { Sidebar } from "@parfait-ui/react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 
@@ -22,6 +22,18 @@ test("marks the page you are on, and closes", async () => {
   expect(screen.getByRole("link", { name: "Projects" }).getAttribute("aria-current")).toBeNull();
   await userEvent.click(screen.getAllByRole("button", { name: /sidebar|menu/i })[0]!);
   expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
+});
+
+test("its name and footer are in the navigation, for people who go from landmark to landmark", () => {
+  render(
+    <Sidebar aria-label="Main" header="Acme" footer="Signed in as Ana" items={[{ label: "Home", href: "/", icon: <svg /> }]}>
+      Page
+    </Sidebar>,
+  );
+  const sidebar = within(screen.getByRole("navigation", { name: "Main" }));
+  sidebar.getByText("Acme");
+  sidebar.getByText("Signed in as Ana");
+  sidebar.getByRole("link", { name: "Home" });
 });
 
 test("on a phone, it opens over the page and closes once a link is followed", async () => {
