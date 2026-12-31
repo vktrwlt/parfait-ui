@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectAccessible } from "./helpers";
+import { color, expectAccessible } from "./helpers";
 
 const show = (page: Page, id: string, density = "normal") =>
   page.goto(`/iframe.html?viewMode=story&id=${id}&globals=theme:light;density:${density};a11y.manual:!true`);
@@ -19,7 +19,6 @@ const components: [id: string, slot: string, press?: string][] = [
   ["inputs-radiogroup--descriptions", "radio-group"],
   ["navigation-menu--actions", "menu-item", "Actions"],
   ["data-display-table--with-actions", "table-row"],
-  ["data-display-badge--all-tones", "badge"],
   ["feedback-alert--all-tones", "alert"],
   ["surfaces-dialog--with-form", "dialog", "Rename project"],
   ["layout-card--column", "card"],
@@ -37,6 +36,18 @@ for (const [id, slot, press] of components)
     expect(heights[1], `${heights}`).toBeGreaterThan(heights[0]!);
     expect(heights[2], `${heights}`).toBeGreaterThan(heights[1]!);
   });
+
+test("a badge gets wider with the density, but never so high that it doesn't fit in a line of text", async ({ page }) => {
+  const sizes: { width: number; height: number }[] = [];
+  for (const density of densities) {
+    await show(page, "data-display-badge--all-tones", density);
+    sizes.push((await page.locator('[data-slot="badge"]').first().boundingBox())!);
+  }
+  const [compact, normal, comfortable] = sizes;
+  expect(normal!.width).toBeGreaterThan(compact!.width);
+  expect(comfortable!.width).toBeGreaterThan(normal!.width);
+  expect(sizes.map(({ height }) => height)).toEqual([24, 24, 28]);
+});
 
 test("sections side by side, and what opens from them, keep their own density", async ({ page }) => {
   await show(page, "utilities-provider--densities", "compact");
@@ -57,7 +68,7 @@ test("sections side by side, and what opens from them, keep their own density", 
 test("a dark section keeps the density around it, and a density section the mode", async ({ page }) => {
   await show(page, "utilities-provider--dark-inside-comfortable", "compact");
   await expect(page.locator('[data-slot="card"]')).toHaveCSS("padding-top", "40px");
-  await expect(page.locator('[data-slot="card"]')).toHaveCSS("background-color", "rgb(24, 26, 25)");
+  await expect(page.locator('[data-slot="card"]')).toHaveCSS("background-color", color("bg/default", "dark"));
   await page.getByRole("button", { name: "Open comfortable menu" }).click();
   const popup = page.locator('[data-slot="menu-popup"]');
   await expect(popup.getByRole("menuitem").first()).toHaveCSS("min-height", "48px");
@@ -71,7 +82,7 @@ test("the switches change density and theme, and are remembered", async ({ page 
   await page.getByText("Comfortable", { exact: true }).click();
   await page.getByText("Dark", { exact: true }).click();
   await expect(card).toHaveCSS("padding-top", "40px");
-  await expect(card).toHaveCSS("background-color", "rgb(24, 26, 25)");
+  await expect(card).toHaveCSS("background-color", color("bg/default", "dark"));
   await expectAccessible(page, ["landmark-one-main", "page-has-heading-one", "region"]);
   await page.reload();
   await expect(page.getByRole("radio", { name: "Comfortable" })).toBeChecked();
@@ -82,7 +93,7 @@ test("comfortable still fits a small phone", async ({ page }) => {
   await page.setViewportSize({ width: 340, height: 640 });
   for (const id of ["patterns--form", "patterns--list", "patterns--page", "layout-card--column", "layout-stack--article"]) {
     await show(page, id, "comfortable");
-    await expect(page.locator("#storybook-root [data-slot]").first()).toBeVisible();
+    await expect(page.locator("#storybook-root [data-slot]:not([hidden])").first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), id).toBeLessThanOrEqual(0);
   }
   await show(page, "patterns--form-in-dialog", "comfortable");

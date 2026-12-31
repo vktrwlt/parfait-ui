@@ -292,7 +292,7 @@ test("AvatarGroup shows up to max, and its bubble counts and names the rest", as
 
 test("AvatarGroup overlaps the same amount from both sides, and a long count stays in its bubble", async ({ page }) => {
   await open(page, "avatargroup--in-table");
-  await expect(page.getByText("+128")).toBeVisible();
+  await expect(page.getByText("99+")).toBeVisible();
   for (const direction of ["ltr", "rtl"]) {
     await page.locator("html").evaluate((html, dir) => {
       html.dir = dir;

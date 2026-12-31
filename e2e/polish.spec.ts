@@ -8,7 +8,8 @@ test.use({ reducedMotion: "reduce" });
 
 const show = async (page: Page, id: string, density: string) => {
   await page.goto(`/iframe.html?viewMode=story&id=${id}&globals=density:${density};a11y.manual:!true`);
-  await expect(page.locator("#storybook-root [data-slot]").first()).toBeVisible();
+  // The first one is hidden: it says which theme and density the page has.
+  await expect(page.locator("#storybook-root [data-slot]:not([hidden])").first()).toBeVisible();
   // Judge what comes after a loading message, unless loading is what the story shows.
   if (/--loading$|datatable--state$/.test(id)) return;
   await expect(page.locator("#storybook-root").getByText(/^Loading/)).toHaveCount(0);
@@ -53,9 +54,12 @@ function findProblems() {
       )
         problems.push(`${el.getAttribute("data-slot") ?? el.tagName} still moves with "less motion" on`);
     // Rows in a table, lines of code and joined buttons touch on purpose. Rows that fill in have a check of their own.
-    const row = el.matches(
-      "thead, tbody, tr, td, th, [role^=menuitem], [role=option], pre > code, [data-slot=button-group] > *, [data-slot=toggle-group] > *, [data-slot=range-day]",
-    );
+    const row =
+      el.matches(
+        "thead, tbody, tr, td, th, [role^=menuitem], [role=option], pre > code, [data-slot=button-group] > *, [data-slot=toggle-group] > *, [data-slot=range-day]",
+      ) ||
+      // With an edge of its own, an item is a card, which never touches another.
+      (el.matches("[data-slot=item]:has([data-item-link])") && parseFloat(getComputedStyle(el).borderBottomWidth) === 0);
     const r = el.getBoundingClientRect();
     if (!row && r.width > 16 && r.height > 16 && drawn(el))
       things.push({
@@ -90,6 +94,14 @@ function findProblems() {
 
   for (const el of hovered) el.removeAttribute("data-hovered");
 
+  // What stays in view while the rest scrolls covers what goes under it, such as the names of the days in a calendar.
+  const above = (el: Element, is: (e: Element) => boolean) => {
+    for (let e: Element | null = el; e && e !== document.body; e = e.parentElement) if (is(e)) return e;
+    return null;
+  };
+  const stuck = (el: Element) => above(el, (e) => getComputedStyle(e).position === "sticky");
+  const goesUnder = (a: Element, b: Element) => stuck(a) !== stuck(b) && !!above(a, (e) => e.scrollTop > 0 && e.contains(b));
+
   for (const box of things.filter((t) => t.box)) {
     const b = box.rects[0]!;
     for (const other of things) {
@@ -109,7 +121,7 @@ function findProblems() {
         const down = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
         // Side by side when they overlap downward, stacked when they overlap across.
         const inline = getComputedStyle(box.el).display === "inline" || box.el.matches("kbd"); // In a sentence, a space is the gap.
-        if (!inline && Math.max(across, down) > 1 && Math.min(across, down) > -near + 0.5)
+        if (!inline && Math.max(across, down) > 1 && Math.min(across, down) > -near + 0.5 && !goesUnder(box.el, other.el))
           problems.push(`${box.name} is ${Math.round(-Math.min(across, down))}px from ${other.name}`);
       }
     }
@@ -265,6 +277,15 @@ test.describe("these checks catch", () => {
   });
   test("cards that touch", async ({ page }) => {
     expect(await problems(page, "layout-grid--per-screen", '[data-slot="grid"] { gap: 0 !important; }')).toContain("is 0px from [card");
+  });
+  test("pressable rows that touch without a line", async ({ page }) => {
+    await show(page, "data-display-item--pressable-list", "normal");
+    expect(await page.evaluate(findUnevenSpace)).toEqual([]);
+    await page.addStyleTag({ content: '[data-slot="item"] { border: 0 !important; }' });
+    expect((await page.evaluate(findUnevenSpace)).join("\n")).toMatch(/rows "Budget.+ are 0px apart, not 4px/);
+  });
+  test("pressable cards that touch", async ({ page }) => {
+    expect(await problems(page, "data-display-item--links", '[data-slot="stack"] { gap: 0 !important; }')).toContain("is 0px from [item");
   });
   test("text at the edge of its box", async ({ page }) => {
     expect(await problems(page, "data-display-badge--all-tones", '[data-slot="badge"] { padding: 0 !important; }')).toContain("touches the edge");

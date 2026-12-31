@@ -1,11 +1,11 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { expectAccessible, sample } from "./helpers";
+import { color, expectAccessible, sample } from "./helpers";
 
 const css = (l: Locator, prop: string) => l.evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
 const primary = (page: Page, name: string) => sample(page, name).getByRole("button", { name: "primary", exact: true });
 
-const LIGHT = "rgb(0, 122, 98)";
-const DARK = "rgb(81, 220, 185)";
+const LIGHT = color("bg/primary");
+const DARK = color("bg/primary", "dark");
 
 for (const scheme of ["light", "dark"] as const) {
   test.describe(`system set to ${scheme}`, () => {
@@ -16,8 +16,8 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(primary(page, "Page theme sample")).toHaveCSS("background-color", scheme === "light" ? LIGHT : DARK);
       await expect(primary(page, "Always light")).toHaveCSS("background-color", LIGHT);
       await expect(primary(page, "Always dark")).toHaveCSS("background-color", DARK);
-      await expect(sample(page, "Always light")).toHaveCSS("color", "rgb(24, 26, 25)");
-      await expect(sample(page, "Always dark")).toHaveCSS("color", "rgb(235, 237, 236)");
+      await expect(sample(page, "Always light")).toHaveCSS("color", color("fg/default"));
+      await expect(sample(page, "Always dark")).toHaveCSS("color", color("fg/default", "dark"));
     });
 
     test("no accessibility problems, including contrast", async ({ page }) => {
@@ -40,9 +40,9 @@ test.describe("button", () => {
   test("hover and pressed colors", async ({ page }) => {
     const b = primary(page, "Always light");
     await b.hover();
-    await expect(b).toHaveCSS("background-color", "rgb(0, 101, 81)");
+    await expect(b).toHaveCSS("background-color", color("bg/primaryHovered"));
     await page.mouse.down();
-    await expect(b).toHaveCSS("background-color", "rgb(0, 82, 65)");
+    await expect(b).toHaveCSS("background-color", color("bg/primaryPressed"));
     await page.mouse.up();
   });
 

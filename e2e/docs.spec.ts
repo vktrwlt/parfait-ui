@@ -85,14 +85,21 @@ for (const theme of ["light", "dark"])
         });
     });
 
-test("the sidebar has the Playground of each component and a story for each group", () => {
+test("the sidebar has the Playground of each component and a story for each group, or for each example that has to be alone", () => {
   const stories = entries.filter((e) => e.type === "story" && components.some((c) => e.title === `${c.group}/${c.name}`));
   const title = (c: (typeof components)[number]) => `${c.group}/${c.name}`;
   const shown = stories
     .filter((e) => e.tags.includes("dev"))
     .map((e) => `${e.title}/${e.name}`)
     .sort();
-  expect(shown).toEqual(components.flatMap((c) => ["Playground", ...Object.keys(c.metadata.examples)].map((name) => `${title(c)}/${name}`)).sort());
+  // A page may have only one of these, so their examples can't be shown together.
+  const alone = (c: (typeof components)[number]) => stories.filter((e) => e.title === title(c) && e.tags.includes("alone")).map((e) => e.name);
+  const expected = components.flatMap((c) => {
+    const examples = alone(c);
+    if (examples.length) expect(examples, title(c)).toHaveLength(Object.values(c.metadata.examples).flatMap((all) => Object.keys(all)).length);
+    return ["Playground", ...(examples.length ? examples : Object.keys(c.metadata.examples))].map((name) => `${title(c)}/${name}`);
+  });
+  expect(shown).toEqual(expected.sort());
   expect(stories.length).toBeGreaterThan(300);
 });
 
