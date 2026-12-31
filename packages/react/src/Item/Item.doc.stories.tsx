@@ -2,6 +2,7 @@ import { Avatar, Button, Item } from "@parfait-ui/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PeopleItems } from "./examples/list";
 import { ProjectLinks } from "./examples/links";
+import { ReportItems } from "./examples/pressable";
 
 const meta = {
   title: "Data display/Item",
@@ -17,6 +18,8 @@ type Story = StoryObj;
 export const List: Story = { render: () => <PeopleItems onRemove={() => {}} /> };
 
 export const Links: Story = { render: () => <ProjectLinks /> };
+
+export const PressableList: Story = { render: () => <ReportItems onOpen={() => {}} /> };
 
 export const Outline: Story = {
   render: () => (
