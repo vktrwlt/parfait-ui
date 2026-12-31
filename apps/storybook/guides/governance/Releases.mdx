@@ -1,0 +1,171 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import sla from "../../sla.json";
+
+<Meta title="Governance/Releases" />
+
+# Releases
+
+What a new version may change, when it comes, and what an app has to do. Versions follow [Semantic Versioning](https://semver.org): `2.4.1` is major 2, minor 4, patch 1.
+
+**Not switched on yet:** nothing is published. [How a version is made](#how-a-version-is-made) says how to start. This is how releases work from version 1.0.
+
+## Which version changes what
+
+| Version | When | What is in it |
+|---|---|---|
+| **Patch** | The day it is merged | Fixes |
+| **Minor** | The day it is merged | New components, props and tokens, and notices of what will be removed |
+| **Major** | Announced ahead, when apps have moved off what it removes. At most once a year | Only the removal of what was announced at least {sla.majors.notice} before |
+
+- **A patch or minor goes to everybody.** When one has a mistake, the next patch fixes it, and the change stays. [Support](?path=/docs/governance-support--docs) says how soon, and what an app can do until then.
+- **A change that people notice,** such as other space or corners, comes at most once a month, in a minor. Its notes have a picture from before and after.
+
+### When a major is ready
+
+The apps decide that, more than the calendar. Product teams have their own plans, and a version they can't take helps nobody.
+
+1. **The notice** comes in a minor, with the new way and a script that changes the code.
+2. **The core team counts** what is left in each product. [Adoption](?path=/docs/governance-adoption--docs) says how to set that up.
+3. **It helps the last apps move.** A notice alone is easy to put off, so the core team asks each [product contact](?path=/docs/governance-how-it-is-run--docs) for a date.
+4. **A release candidate** comes {sla.majors.releaseCandidate} before the major, with its date. Install it with `npm install @parfait-ui/react@next`, try your app on it, and tell the core team what goes wrong.
+5. **The major comes** when {sla.majors.notice} have passed and no app in the count uses what it removes. It comes in the same month each year, so teams can plan for it.
+
+Anything still in use at that point stays until the next major. The rest goes ahead, so one slow app holds up one prop, not the whole version.
+
+### How people hear about it
+
+- **Every version has notes:** what is new, what is fixed, and what an app has to do, with that part first.
+- **Notices have a channel of their own,** where nothing else is posted. There are few, so people read them.
+- **Each product contact gets** what will be removed that their app still uses, not a list of everything.
+
+## How a version is made
+
+The core team merges a pull request, and nobody does anything after that. When the checks have passed, [semantic-release](https://github.com/semantic-release/semantic-release) reads what was merged, picks the number, writes the notes and publishes four packages: `@parfait-ui/react`, `@parfait-ui/icons`, `@parfait-ui/eslint-plugin` and `@parfait-ui/mcp`. All always get the same number, even when only one changed, so those with the same number fit together. Its settings are in `release.config.mjs`, and `.github/workflows/main.yml` starts it.
+
+### The title decides the version
+
+The title of a pull request becomes its commit on the main branch. A check stops a title in any other form.
+
+| Title | Version | For |
+|---|---|---|
+| `fix: Select closes on Escape` | Patch | A fix in the package. `perf:` does the same for something that got faster |
+| `feat: add Stepper` | Minor | Something new in the package, or a notice of what will be removed |
+| `feat!: remove the old size of Stepper` | Major | What was announced. It only goes to the `next` branch |
+| `docs:`, `chore:`, `test:`, `refactor:`, `build:`, `ci:`, `style:` | None | Changes that apps never receive, such as these pages, the tests and everything in `apps` |
+
+Apps read the title in the notes, so write it for them: what changed for the people who use it, not what you did in the code. Merging is releasing, so the title is part of the review.
+
+### A major
+
+1. **Start a branch called `next`** from the main branch, and merge the removals into it. Each merge publishes a release candidate, such as `2.0.0-rc.1`, that only `@next` installs.
+2. **Merge the main branch into it** now and then, and right before the major, so it has the newest fixes. Git then asks which version number and `CHANGELOG.md` to keep. Keep those of `next`.
+3. **Merge `next` into the main branch** on the day of the major, with a merge commit, not a squash. Every change then stands in the notes. That publishes `2.0.0`.
+
+### Switch it on
+
+1. **Take `"private": true` out** of `package.json` in `packages/react`, `packages/icons`, `packages/lint` and `packages/mcp`. One that keeps it isn't published. Until it is gone from the first one, nothing is released. The first version is 1.0.0.
+2. **Say where the packages live,** in the same four files. For a registry of your own, that is `"publishConfig": { "registry": "https://…" }`. For the public npm it is `"publishConfig": { "access": "public" }`: without it, npm takes a name such as `@parfait-ui/react` for a private package and asks for a paid plan.
+3. **Add two secrets** in GitHub's settings. `NPM_TOKEN` may publish the packages. `RELEASE_TOKEN` may push to the protected main branch, because each release saves its number and `CHANGELOG.md` there. Use an app or an account made for this, not a person's.
+4. **Let pull requests only be squashed,** with their title as the message, in GitHub's settings. Allow merge commits for the day of a major.
+
+### Try it first
+
+Under "Actions" on GitHub, choose "Main", then "Run workflow". It does all of a release but the last step, and sends nothing: it signs in to npm, says which version would come and with which notes, and lists what would go in each package. It works before releases are switched on.
+
+### When only some packages come out
+
+The four are published one after the other, so when npm fails in between, the last ones are missing. Running the job again does nothing: the version is already marked as made. Merge the next fix, and all four come out with a new number. If that can't wait, someone who may publish does it by hand, for each missing one:
+
+```sh
+git checkout v1.4.0
+pnpm install
+pnpm build
+npm publish ./packages/lint
+```
+
+### When packages need their own versions
+
+We chose semantic-release because it is simpler: one version for all, and nothing to do but write a good title. **When packages need their own versions, we would move to Changesets.** It takes more discipline, so don't switch before you need it.
+
+**semantic-release doesn't fully support several packages in one project.** It is made for one version and one set of notes, which is why the four share theirs. `@parfait-ui/experimental` can't: it changes in any version. So choose before it comes:
+
+| Choice | What it takes | Fits when |
+|---|---|---|
+| **Keep semantic-release** | A workflow of your own that finds which package has changed files, and releases only those: A when A changed, both when both did | Commit messages already decide versions in your company |
+| **[Changesets](https://github.com/changesets/changesets)** | A small file in each pull request that says which packages change, how much, and what apps should read. It is made for several packages | Packages change at their own pace or depend on each other, or you want to write the notes apart from the commit |
+
+With the first, finding the changed files is only half the work. Each package also needs its own tags, such as `experimental-v0.2.0`, and must read only the commits that touched its folder. Otherwise a fix in one raises the version of the other. What comes from `packages/styles` or `packages/tokens` is inside `@parfait-ui/react`, so a change there counts as a change to it.
+
+With Changesets, a release takes these steps:
+
+1. **Every pull request that changes a package brings its file.** Someone has to notice when it is missing, or that change is never released.
+2. **A bot collects them in a pull request of its own.** It raises the version in each `package.json` and writes each `CHANGELOG.md`.
+3. **Someone approves and merges that one,** because the main branch is protected. Only then are the packages published, so a fix waits for a second approval.
+
+A workflow of your own can run its commands after each merge instead, but then it needs permission to push to the protected branch, as semantic-release does.
+
+If your company has a standard for versions already, use that one.
+
+## What each status promises
+
+| Status | Where | What an app can count on |
+|---|---|---|
+| **Experimental** | `@parfait-ui/experimental` | It is accessible. Any version may change it, or take it away |
+| **Stable** | `@parfait-ui/react` | Only a major changes it, after a notice |
+| **On its way out** | Still there, and marked | It works and gets fixes until a major removes it. The mark names what to use instead |
+
+**Not built yet:** the mark, which would strike the name through while typing and stand on its docs page. So far everything is stable.
+
+## What counts as breaking
+
+It breaks an app, so it waits for a major:
+
+- A component, prop, choice or token is removed, or gets another name.
+- A prop accepts less than before, or a new one is required.
+- Something works differently with the same props, such as when `onChange` is called.
+- The oldest supported [React or browser](?path=/docs/getting-started-installation--docs) changes.
+
+The new way always comes first, in a minor, while the old way still works. The major then only takes the old one away.
+
+These are not promised, so they can change in any version. Don't build on them:
+
+- The HTML inside a component, its classes and `data-slot`.
+- The exact shade behind a token. Its name and its purpose stay, and text on it stays readable.
+- Experimental components.
+
+A fix for accessibility can change the role or name that a screen reader hears. That is a patch, and its notes say so.
+
+## Only the current major gets fixes
+
+When a major comes out, the previous one gets no more fixes, not even for security. Updating is what brings them, and keeping dependencies up to date is part of each product team's SLA.
+
+That leaves nobody behind, because apps have already moved off everything a major removes. It also stays small:
+
+- **It only removes,** so an app can move over early, while the old and the new both work.
+- **A script does the repeated work,** such as a prop with a new name.
+- **A version with a security problem is marked on npm,** so installing it shows a warning. The notes of the fix start with "Security". Tools that search public lists don't know about a private package, so don't wait for those.
+
+## Keep an app up to date
+
+New versions come often. Let a tool, such as Renovate or Dependabot, collect them into one update a week, and take fixes for security at once. Set it up when the app is new: the longer an update waits, the more is in it.
+
+```json
+{
+  "dependencies": {
+    "@parfait-ui/react": "^1.8.0"
+  }
+}
+```
+
+`^1.8.0` takes every patch and minor, and never a major or a release candidate.
+
+## Experimental components
+
+They have a package of their own, `@parfait-ui/experimental`, so trying one never keeps an app from getting fixes for everything else.
+
+**Not built yet:** the package comes with the first component that needs it.
+
+- **Any version may break them.** Write the exact version in `package.json`, without `^`.
+- **Each has an owner and an end date.** After {sla.experimental.atMost} it moves to `@parfait-ui/react` or is removed.
+- **They are finished where it matters.** Keys, screen readers and contrast work from the first day. Props, looks and guidance can still change.
+- **When one moves,** a script changes the import.

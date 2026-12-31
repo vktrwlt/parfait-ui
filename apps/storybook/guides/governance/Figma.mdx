@@ -1,0 +1,108 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Governance/Figma" />
+
+# Figma
+
+This design system starts in code, and is made for agents to build with. It doesn't need Figma. What is here for Figma is a sample that shows how it is done: the tokens, `Button`, `Field` and a few icons.
+
+{/* template */}
+The sample is in a [light](https://www.figma.com/design/ekss6j6dnar0evMek0Mvvo) and a [dark](https://www.figma.com/design/j9xajpfuoCFUvx06WNaXCX) file.
+
+{/* /template */}
+So each company decides once: support Figma in full, or not at all.
+
+## Decide whether to support it
+
+| | What it means |
+|---|---|
+| **No Figma library** | Storybook shows what there is. People prototype in code, with agents, and a working page can be tried and tested. Choose this unless you have a good reason not to |
+| **Full support** | Every component is in Figma, in every state, theme and brand, and stays the same as the code. Choose this when many teams design in Figma and can't stop yet |
+
+Nothing in between works for long. When half of the components are there, people draw the others by hand, in shapes and colors that aren't ours, and nobody can tell which half to trust.
+
+Without a library you can still send the tokens, so that a quick sketch has the right colors.
+
+### What full support costs
+
+It is a second design system, beside the one in code.
+
+- **Making it.** Every component has to be drawn once, with all its variants, before teams can rely on it.
+- **Keeping it.** Each change to a component is made twice, and so is each check. Every brand you support adds two more looks, light and dark, to every state of every component.
+- **Paying for it.** Seats for the people who edit, and a plan with modes, shared libraries and enough calls for agents. See [what each plan allows](#what-each-plan-allows).
+- **Looking after it.** Someone on the core team has to keep it the same as the code for as long as it exists.
+
+Agents make the first two cheaper, not free: someone still looks at what they made. Write the choice down as a [decision](?path=/docs/governance-decisions--docs), including who pays, and look at it again once a year. When few people open the library, archive it and say so.
+
+## Who leads
+
+Each thing is decided in one place, and the change goes one way. When both sides can be edited and copied back, nobody knows which is right.
+
+| What | Decided in | In Figma |
+|---|---|---|
+| **Tokens** | `packages/tokens/src` | All of them, as variables and styles. Nobody changes them there |
+| **Components** | `packages/react` and `packages/styles` | All of them. An agent makes and changes them from the code |
+| **Icons** | `@parfait-ui/icons` | All of them |
+| **When to use what** | Storybook | A link to the page, and no copy of it |
+| **A new screen** | Figma, until it is built | A sketch to talk about. Once it is built, the product is what counts, and the drawing is only a record |
+
+An idea can start in Figma. It becomes part of the system the usual way: [propose it](?path=/docs/governance-contributing--docs), build it in code, then send it to Figma.
+
+## What belongs in the library
+
+This is for a company that chose full support.
+
+- **Every token.** They cost little to keep, because a script sends them.
+- **Every component** in Storybook. Start with buttons, inputs and what most screens have, and go on until none is missing. Until then, tell teams that it isn't ready.
+- **Every brand and both themes,** as modes of the variables. Never a second drawing of a component for another brand.
+- **The same names as in code,** for components, props and choices. Then a drawing already says what to build: `appearance`, not "Type".
+- **One component for all its looks,** with a variant for each appearance, size and state, and a property for each text, icon and part that can be hidden. People then change a drawing in the panel on the right, and never by taking it apart.
+- **A page for each component.** It shows every variant with its name, the parts, when each state happens and which token it changes, and the sizes and spaces drawn on it with their tokens. An agent reads these numbers from the component, so nobody types them.
+- **How it moves stays in Storybook.** People can try it there, so nobody has to draw how a menu opens or which key does what.
+- **No layouts or whole pages.** They go out of date first.
+
+## How a change gets there
+
+1. **It is merged in the code,** with its tests, and [released](?path=/docs/governance-releases--docs).
+2. **The tokens are sent.** Only what differs is changed, and what someone edited by hand is set back. What the code doesn't have is named, never deleted, because a design may use it.
+3. **An agent adds a component that is new, and changes one that is there.** It never draws an old one again from nothing: that would cut off every design that uses it.
+4. **Its values are compared with the browser:** colors, heights, spaces and corners, in each state, in light and dark. A picture beside Storybook shows the rest, such as an icon too close to its text.
+5. **A designer looks at it and publishes the library.** Products take it when they are ready.
+
+Agents are good at steps 2 to 4, because the code already says what is right. Whether the library is pleasant to draw with is for a person to judge.
+
+## Show our code in Figma
+
+Code Connect is the part of Figma that shows a component's real code beside a drawing. The files that end in `.figma.ts`, each beside its component, say how a drawing becomes code. `figma.config.json` says which component in Figma each belongs to: put the links to your own there. Then publish them with Figma's own tool, `@figma/code-connect`.
+
+## What each plan allows
+
+Figma decides this and changes it, so check [its plans](https://www.figma.com/pricing/) before you choose.
+
+| | Free plan | Paid plan | Organization or Enterprise |
+|---|---|---|---|
+| **Light and dark** | A file for each | One file with a switch | One file with a switch |
+| **Using the library in other files** | Copy and paste, with no updates | Published, with updates | Published, for the whole company |
+| **Code Connect** | No. The description of a component names the code | Try it first: Figma's pages and its tools for agents don't agree | Yes |
+| **Calls by an agent** | Very few, about 20 a month | Many each day, with a paid seat | Many each day, with a paid seat |
+| **Dev Mode,** where developers read sizes and tokens | No. The sizes drawn on each page show the most needed ones | Yes, with a paid seat | Yes, with a paid seat |
+| **Pages in a file** | Three, so two or three components | As many as you like | As many as you like |
+| **Sending tokens** | An agent, or a plugin of your own | The same, or importing a file by hand | The same. On Enterprise also automatically after a release, with the Variables API |
+
+## The setup for a large company
+
+- **One file for the tokens,** with light and dark as modes and a collection for each [tier](?path=/docs/foundations-architecture--docs). The raw values are hidden, so people pick by purpose.
+- **One library for the components,** which takes its variables from that file. A brand then changes in one place.
+- **Only the core team edits both.** Products use them, and keep their own patterns in a library of their own, as they do [in code](?path=/docs/product-patterns-share-between-products--docs).
+- **The release sends the tokens.** A weekly check lists what no longer matches the code, and one named person on the core team fixes it.
+- **Code Connect for every component in the library,** so people and agents who read a design get our components, and not drawn boxes.
+- **A component is done when it is in the code.** Products don't wait for its drawing. The drawing follows soon after, and the list of what is missing is there for everyone to see.
+
+## If you have a library already
+
+First decide whether to keep supporting Figma.
+
+- **If you do,** send the tokens to a new file, then replace the components one at a time, starting with the most used, until every one is there. Keep the old ones, marked as old, until no open design uses them.
+- **If you don't,** set a date after which the library gets no more changes, and show teams how to prototype in code. Keep it available to look at until the open designs are built.
+
+A design whose screen has shipped can stay as it is.

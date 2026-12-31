@@ -1,0 +1,11 @@
+{
+  "codeConnect": {
+    "include": ["packages/react/src/*/*.figma.ts"],
+    "label": "React",
+    "language": "tsx",
+    "documentUrlSubstitutions": {
+      "<BUTTON>": "https://www.figma.com/design/ekss6j6dnar0evMek0Mvvo/Parfait-UI--light-?node-id=2-777",
+      "<FIELD>": "https://www.figma.com/design/ekss6j6dnar0evMek0Mvvo/Parfait-UI--light-?node-id=2-779"
+    }
+  }
+}

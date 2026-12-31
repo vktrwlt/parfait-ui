@@ -1,0 +1,21 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    // Its pages show what `docs:make` writes. The stories of a component are beside it.
+    "build": {
+      "dependsOn": ["^build", "//#docs:make"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!checks/**",
+        "!tests/**",
+        "$TURBO_ROOT$/packages/react/src/**/*.stories.tsx",
+        "$TURBO_ROOT$/packages/react/{src/*/examples,patterns}/**"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": ["^build", "//#docs:make"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/react/src/**/*.stories.tsx", "$TURBO_ROOT$/packages/react/{src/*/examples,patterns}/**"]
+    },
+    "dev": { "dependsOn": ["^build", "//#docs:make"] }
+  }
+}

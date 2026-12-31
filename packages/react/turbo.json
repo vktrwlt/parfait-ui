@@ -1,0 +1,11 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    // Examples, stories and tests don't ship, so one that changes builds nothing again.
+    "build": {
+      "inputs": ["$TURBO_DEFAULT$", "!src/**/*.stories.tsx", "!src/**/*.test.tsx", "!src/**/*.figma.ts", "!src/*/examples/**", "!patterns/**", "!tests/**"]
+    },
+    // Its examples and type tests import the built package, as an app does.
+    "typecheck": { "dependsOn": ["build"] }
+  }
+}

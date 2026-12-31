@@ -1,0 +1,33 @@
+{
+  "Data display": ["Avatar", "AvatarGroup", "Badge", "Carousel", "DataTable", "Empty", "Image", "Item", "Table", "TagGroup"],
+  "Feedback": ["Alert", "Meter", "ProgressBar", "Skeleton", "Spinner", "Toaster"],
+  "Inputs": [
+    "Button",
+    "ButtonGroup",
+    "Calendar",
+    "Checkbox",
+    "CheckboxGroup",
+    "ComboBox",
+    "DatePicker",
+    "Field",
+    "Fieldset",
+    "FileField",
+    "Form",
+    "MultiSelect",
+    "NumberField",
+    "OtpField",
+    "RadioGroup",
+    "SearchField",
+    "Select",
+    "Slider",
+    "Switch",
+    "TimeField",
+    "ToggleButton",
+    "ToggleGroup"
+  ],
+  "Layout": ["Box", "Card", "Grid", "Resizable", "ScrollArea", "Separator", "Stack"],
+  "Navigation": ["Breadcrumbs", "Command", "ContextMenu", "Menu", "Menubar", "NavigationMenu", "Pagination", "Sidebar", "Tabs"],
+  "Surfaces": ["Dialog", "Disclosure", "Drawer", "HoverCard", "Popover", "Tooltip"],
+  "Text": ["CodeBlock", "Heading", "Kbd", "Link", "List", "Text"],
+  "Utilities": ["Provider"]
+}

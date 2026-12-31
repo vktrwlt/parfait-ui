@@ -1,0 +1,139 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Getting started/For AI agents" />
+
+# For AI agents
+
+There are two kinds of agent, and they read different files. One **builds an app** with the components. The other **changes the design system** itself.
+
+|  | Builds an app | Changes the system |
+|---|---|---|
+| Works in | An app that has `@parfait-ui/react` installed | This folder |
+| Starts at | `node_modules/@parfait-ui/react/docs/llms.txt` | `AGENTS.md` |
+| Follows | The rules at the top of that file | `CLAUDE.md` |
+| Looks things up in | The docs in the package, or the lookup server | The code and its metadata, or Storybook's own server |
+| Never | Changes how a component looks, or the theme | Edits what `pnpm build` makes |
+
+What both read says the same, because it is made from the components, their metadata and their examples.
+
+## For an agent that builds an app
+
+**Start with the docs in the package.** They match the version the app has, and there is nothing else to install. The other ways read the same docs. Add a skill when the agent should find them by itself, and the lookup server when whole files are too much for it to read.
+
+### The files in the package
+
+All of these are in `node_modules/@parfait-ui/react/docs`:
+
+| File | Read it for |
+|---|---|
+| `llms.txt` | How to set up, the rules, and the list of components. Always first |
+| `components/button.md` | One component: when to use it, what to avoid, its props, and code to copy. At most four at once, or the answer gets cut off |
+| `patterns.md` | A whole form or page to start from |
+| `tokens.md` | Colors, spacing and text sizes, for the app's own CSS. Long, so search it for a name |
+| `decisions.json` | Why the system is as it is. Before asking for a change |
+| `skills/parfait` | A skill to copy into the app. It says what to read, and in which order |
+| `metadata/`, `chunks.jsonl` | Not for reading: they are for [a search of your own](#your-own-search-rag) |
+| `data.json` | Not for reading: the lookup server takes its answers from it |
+
+### In the app's instructions
+
+Put this in the app's `AGENTS.md` or `CLAUDE.md`:
+
+```md
+UI uses @parfait-ui/react. Before writing any, read
+node_modules/@parfait-ui/react/docs/llms.txt
+```
+
+### A skill
+
+For agents that load instructions only when they need them, copy the folder `node_modules/@parfait-ui/react/docs/skills/parfait` into the app's `.claude/skills`, or wherever the agent looks for skills.
+
+### A lookup server (MCP)
+
+It answers one question at a time, so an agent reads less than with whole files. It takes the answers from the version installed in the app, works offline, and changes nothing.
+
+It has a package of its own, because it answers about more than components: tokens, icons and decisions too. Install it with the same version as `@parfait-ui/react`:
+
+```sh
+npm install --save-dev @parfait-ui/mcp
+```
+
+Then add it to the app's `.mcp.json`, or wherever the agent keeps its servers:
+
+```json
+{
+  "mcpServers": {
+    "parfait": { "command": "node", "args": ["node_modules/@parfait-ui/mcp/dist/cli.js"] }
+  }
+}
+```
+
+| Tool | Answers |
+|---|---|
+| `find_component` | Which component lets people do this? |
+| `list_components` | What is there? |
+| `get_component` | When to use it, what to avoid, its props and an example |
+| `get_examples` | Whole pieces of UI to copy |
+| `get_tokens` | Colors, spacing, corners and text sizes, what each is for, and which colors go together |
+| `get_decisions` | Why is the system like this, and what wasn't chosen? |
+
+### Your own search (RAG)
+
+For an index of your own:
+
+| File | What it holds |
+|---|---|
+| `metadata/index.json` | A short entry for every component: what it is, use cases, keywords. Enough to pick one |
+| `metadata/button.json` | All about one component. One file for each |
+| `metadata/schema.json` | The shape of those files, as JSON Schema. The build checks each against it |
+| `decisions.json` | Why the system is as it is, what it costs, and what was not chosen |
+| `chunks.jsonl` | Everything in small pieces, one on each line, for a vector database |
+
+Each piece makes sense without the others, and says where it is from:
+
+```json
+{ "id": "button#avoid", "component": "Button", "category": "Inputs", "section": "avoid", "file": "components/button.md", "title": "Button: what to avoid", "text": "…" }
+```
+
+Give `title` and `text` to the model that makes the vectors, and keep the rest to filter on.
+
+## For an agent that changes the system
+
+### The files in this folder
+
+All of these are in git:
+
+| File | Read it for |
+|---|---|
+| `AGENTS.md` | Where to start: where things are, and which of the others to read |
+| `CLAUDE.md` | The rule for making or changing a component. For every agent, not only Claude |
+| `<Name>.metadata.ts` | When to use a component and what to avoid. Change it here, and the docs follow |
+| `packages/react/guide.md` | The rules that apps get, at the top of their `llms.txt`. Change them here |
+| `packages/react/decisions.json` | Why things are as they are. Before changing how something works |
+| `.mcp.json` | Connects to Storybook's own server |
+
+`packages/react/docs` is what apps get. It isn't in git: `pnpm build` makes it, and Storybook makes it again after each change while it runs. Never edit it. An agent that works on `apps/playground`, or another app in this folder, follows the rules for apps.
+
+[Work on the system](?path=/docs/governance-work-on-the-system--docs) says how to write the metadata that all of this is made from.
+
+### Storybook's own server
+
+Start `pnpm storybook` first: it answers at `http://localhost:6006/mcp`.
+
+| Tool | What it does |
+|---|---|
+| `docs-list`, `docs-show`, `docs-show-story` | The same pages as the lookup server's, these guides, and each story's code, whole and ready to copy |
+| `stories-find-by-component`, `stories-preview` | Finds the stories a component is in, and links to them |
+| `test-run` | Runs stories as tests, accessibility too |
+| `review-create` | Puts the stories that changed on one page, to look at together |
+
+### What is right when two things differ
+
+Everything is written once, and the rest is made from it. If two disagree, the higher one is right, and the other needs fixing.
+
+1. **The code and its types.** What a component really does and takes.
+2. **`packages/tokens/src`.** Every color, space, corner and text size, as W3C Design Tokens files. The CSS and the types are made from them.
+3. **`<Name>.metadata.ts` and `decisions.json`.** When to use it, what to avoid, and why it is so. The build checks them against the code.
+4. **Storybook and `packages/react/docs`.** Made from the three above by `pnpm build`. Never edit them.
+
+A file in [Figma](?path=/docs/governance-figma--docs) is a copy, below all of these. It follows the code and the `design` part of each metadata file.

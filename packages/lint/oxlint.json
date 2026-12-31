@@ -1,0 +1,10 @@
+{
+  "jsPlugins": ["./dist/index.js"],
+  "rules": {
+    "parfait/no-raw-colors": "warn",
+    "parfait/no-restyled-components": "warn",
+    "parfait/no-theme-changes": "warn",
+    "parfait/prefer-components": "warn",
+    "parfait/readable-tokens": "warn"
+  }
+}

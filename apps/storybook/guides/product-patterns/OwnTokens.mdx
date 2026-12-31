@@ -1,0 +1,141 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Product patterns/Your own tokens" />
+
+# Your own tokens
+
+When a pattern in your product needs a color or a size that no token names, give it a token of your own. You can add new names, and never change ours: a brand looks the same in every product.
+
+First look for a purpose that fits in [Color](?path=/docs/foundations-color--docs) and [Spacing](?path=/docs/foundations-spacing--docs). A warning is `bg.warningSubtle`, whatever the pattern is called. Your own is for a meaning that only your product has, such as a night shift.
+
+## Set your prefix once
+
+Every token of an app starts with the same word, so two apps on one page never mix up their colors. Take the name of the product, in small letters:
+
+```tsx
+// src/tokens.ts
+import { createTokens } from "@parfait-ui/react/tokens";
+
+export const { defineTokens, TokenStyles } = createTokens({ prefix: "orders" });
+```
+
+There is no default, and `parfait` is taken. Every pattern of the app uses this `defineTokens`.
+
+## Name what it is for
+
+```tsx
+// src/planner/planner.tokens.ts
+import { core, palette, scale } from "@parfait-ui/react/tokens";
+import { defineTokens } from "../tokens";
+
+export const planner = defineTokens("planner", {
+  bg: {
+    nightShift: { light: palette.blue50, dark: palette.blue900 },
+    nightShiftHovered: { light: palette.blue100, dark: palette.blue800 },
+    dayShift: core.bg.subtle,
+  },
+  fg: {
+    nightShift: { light: palette.blue700, dark: palette.blue300 },
+    dayShift: core.fg.default,
+  },
+  size: { row: scale[11], between: core.gap.content },
+});
+```
+
+- **`palette`** has every hue from 0 to 900. [Tokens](?path=/docs/foundations-tokens--docs) says how its numbers work. This file is the only place for it.
+- **Light and dark go together.** One without the other is an error.
+- **`core`** has the tokens of the system, for when yours means the same as one of ours.
+- **A size** is a step of `scale`, or a `gap` or `inset` of `core`. Only those of `core` follow the density.
+- **Names follow ours:** what it is for, then the state. [Tokens](?path=/docs/foundations-tokens--docs) has the words.
+
+`accent` and `gray` change with the brand. Take one of them for what should follow it. A brand can also have a red, yellow, green and blue of its own, and they stay that hue.
+
+## Use it
+
+```tsx
+<Box bg={planner.bg.nightShift} color={planner.fg.nightShift} padding={4}>Night shift</Box>
+<div style={{ background: planner.bg.nightShift, minHeight: planner.size.row }} />
+```
+
+`Box`, `Stack`, `Grid` and `Card` take one as `bg`, `color` and `border`, also in `_hover` and the other states, and `Text` and `List` as `color`. No other component does: a `Button` in a color of your own would mean something else in every product.
+
+A CSS file needs them as variables. Put `TokenStyles` in the pattern, and the names are there: app, pattern, purpose.
+
+```tsx
+<TokenStyles of={planner} />
+```
+
+```css
+.shift:hover {
+  background: var(--orders-planner-bg-night-shift-hovered);
+}
+```
+
+## Write styles of your own
+
+A pattern often needs CSS that our components don't have. `core` has every token by purpose: colors, space, sizes, corners, shadows, text, motion and `zIndex`. Each is plain CSS, so it works in `style` and in any library that writes CSS in code.
+
+Our components need no styling plugin, so we don't hand one on. If your app wants recipes, install [vanilla-extract](https://vanilla-extract.style) and its plugin yourself, and take the values from `core`:
+
+```ts
+// src/planner/shift.css.ts
+import { recipe } from "@vanilla-extract/recipes";
+import { core } from "@parfait-ui/react/tokens";
+import { planner } from "./planner.tokens";
+
+export const shift = recipe({
+  base: {
+    padding: core.inset.panel,
+    borderRadius: core.radius.surface,
+    fontSize: core.fontSize.label,
+    transition: `background-color ${core.duration.state} ${core.easing.standard}`,
+  },
+  variants: {
+    time: {
+      day: { backgroundColor: core.bg.subtle },
+      night: { backgroundColor: planner.bg.nightShift },
+    },
+  },
+});
+```
+
+Use it for what your product adds, never to build a second button or input. In a CSS file, the same tokens are variables, such as `--parfait-radius-surface`.
+
+## Text has to stay readable
+
+The lint rule `readable-tokens` measures it while you write, in light and dark and in every brand. Each needs 4.5 to 1, as [Color](?path=/docs/foundations-color--docs) says. It knows what belongs together by the names:
+
+- **The same name:** `fg.nightShift` is the text on `bg.nightShift`, and on its `Hovered` and `Pressed` looks, unless those have a text color of their own.
+- **`on` and the name:** `fg.onNightShift` is the text on a solid `bg.nightShift`. Then `fg.nightShift` is text in that color on the page.
+- **No fill with that name:** the text is measured on the page and on a card.
+
+A fill without a text color of the same name isn't measured. So always name one, even when it is just `core.fg.default`.
+
+These pairs have enough contrast in every hue and brand:
+
+| Mode | Text | Fills |
+|---|---|---|
+| Light | 700 | 50, 100 |
+| Light, with a pressed look | 800 | 50, 100, 200 |
+| Dark | 300 | 900 |
+| Dark, with a hovered look | 200 | 900, 800 |
+
+## What you can't change
+
+| To have | Do this |
+|---|---|
+| Another color for the main button, or for a whole brand | Propose a brand. [Contributing](?path=/docs/governance-contributing--docs) says how |
+| Other corners, shadows or fonts | Use ours. They make two products look like one company |
+| Another value for a `--parfait-` variable | Nothing. Those stay as they are, in CSS, in `style` and on part of a page |
+
+For the whole page, such a change does nothing: ours are `!important`, in a layer that comes before your CSS. Around one part of a page it would work, so two checks find it. The lint rule `no-theme-changes` reads your code, and this command your CSS files:
+
+```sh
+pnpm exec parfait-css src
+```
+
+## When the pattern moves into the system
+
+Its tokens are looked at one by one. Each becomes a token that is already here, or a new one. The system never takes in a token without its component: a name that only one product uses is one more for everybody to choose between.
+
+To give the pattern to another product first, see [Share between products](?path=/docs/product-patterns-share-between-products--docs).

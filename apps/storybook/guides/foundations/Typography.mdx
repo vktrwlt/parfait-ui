@@ -1,0 +1,48 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Tokens } from "../../pages/Tokens";
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Use `Heading` for titles, `Text` for sentences and `List` for points. They pick these sizes for you. A `Stack` with a named gap sets the space between them: "Text to read" in [Spacing](?path=/docs/foundations-spacing--docs) shows which.
+
+- **Sizes are named by role**, not by number. A title is still a title after its size changes, and the name says where it belongs. `Heading` takes its role from its `level`, so `size` is rarely needed.
+- **Marketing pages have styles of their own**: `displayLarge`, `display` and `displaySmall`, which get smaller on a phone. In an app, titles stay `headline` and smaller. An app can borrow one, such as on a welcome page, and a marketing page keeps app styles for its forms, tables and menus. [Landing page](?path=/story/patterns--landing-page) shows them.
+- **Line heights are whole steps of 4px**, so text of any size keeps one rhythm with the gaps. The words of a control are one line, 20px high in a badge, a small button and a medium one.
+- **The larger the text, the closer its lines.** Text to read has 1.5 times its size, so the eye finds the next line. Titles have 1.25 and display titles 1.125, or their few lines would fall apart.
+- **The larger the title, the closer its letters.** The space a font leaves between letters is made for text to read, and looks loose at the size of a title. `Heading` takes it away, a little more at each size.
+- **Text keeps its size at every density.** Only the space around it changes, so a full table is as easy to read as a roomy page.
+- **Show rank with size and space** before weight.
+- **A capital only at the start**, in titles, buttons and labels.
+- **Numbers in columns line up**: `align="end"` in a `Table`.
+
+## The roles
+
+| Role | For |
+|---|---|
+| `display` | The large titles of a marketing page |
+| `headline` | The title of a page |
+| `title` | The titles of sections, cards and dialogs |
+| `body` | Text to read, and what people type |
+| `label` | Small text that names or explains something: labels, captions, badges |
+
+A role with more than one size adds `Large` or `Small`.
+
+## Why these sizes
+
+They start at 16px, the size browsers give to text, and grow by a **major second**: each step is 1.125 times the one before.
+
+- **Small steps, because an app is mostly small text.** Labels, text and the titles of cards are all between 14 and 22px, and stand close together. A larger ratio, such as 1.25, goes from 16 straight to 20, and has nothing for the title of a card.
+- **Larger titles skip steps.** One step is clear between 14 and 16, but not between 44 and 50. So the first sizes are one step apart, and the display sizes up to three.
+- **Rounded down to whole numbers:** to 2px for text, and to 4px from `headline` up. A size is then easy to say, to draw and to check.
+
+A new size is a step of this scale. First ask whether one of the roles already fits: few sizes that differ clearly show rank better than many that are close.
+
+## A font for titles
+
+Titles take `font.heading`. It is the font of the text, until a brand gives titles their own. `Heading` uses it, and so do the titles of `Dialog`, `Drawer`, `Fieldset` and `Empty`. Small titles, such as in an `Alert`, stay in the font of the text, which is easier to read at that size.
+
+The font belongs to the brand, so an app doesn't change it.
+
+<Tokens groups={["fontSize", "fontWeight", "lineHeight", "letterSpacing", "font"]} />

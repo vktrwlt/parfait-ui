@@ -1,0 +1,80 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import sla from "../../sla.json";
+
+<Meta title="Getting started/Make it yours" />
+
+# Make it yours
+
+This is a starting point for a company's own design system: components, tokens, documentation, checks, and the rules for running it. All of it is yours to change.
+
+{/* template */}
+## Run the setup
+
+`README.md` has the commands that make a copy with a history and an address of its own. In that copy, commit any change you made, and run this:
+
+```sh
+pnpm bootstrap
+```
+
+It asks for these, then installs, formats and builds:
+
+| It asks for | For example | Where that shows |
+|---|---|---|
+| The name of the system | Acme UI | These pages, and what agents read |
+| The start of CSS variables | `acme` | `--acme-bg-page`, and the names of the lint rules |
+| The package that apps install | `@acme/react` | Every import. The other packages take the `@acme` too |
+| Your main color, or the file of your brand guide | `#0a7cff` | A brand with light and dark mode, in place of the three samples |
+| Which button gives way, if your color looks like deleting | `black-main` | The main button, or the ones that delete |
+| Whether to keep the marketing page | No | `apps/site` |
+
+If your company has a brand guide, write its colors, fonts and corners in [one file](?path=/docs/foundations-themes-and-density--docs) first, and give the setup its name. It can have several brands.
+
+`git diff` then shows what changed. The setup then removes itself, so it runs only once.
+
+{/* /template */}
+## Check your color
+
+Your colors became a brand. The setup made lighter and darker steps of them, and chose those that keep text readable and the main button clearly different from one that deletes. So the button may be a little darker than the color you gave.
+
+- **A red, orange or yellow brand has one more choice.** Its main button would look like the red one that deletes, especially to people who are color blind. The setup asks which of the two gives way. [Themes and density](?path=/docs/foundations-themes-and-density--docs) compares them.
+- **Try other colors** with `pnpm brand acme 0a7cff`, with the name of your brand and a color. Only the main color and the greys change. Give the command a brand guide file instead of a color, and everything in that file changes.
+- **Add fonts, corners and more brands.** [Themes and density](?path=/docs/foundations-themes-and-density--docs) shows how.
+
+## Decide how you run it
+
+The rules are filled in, so nobody has to start from an empty page. They are a proposal until your company agrees. Go through these first, because the others depend on them. All the times are in `apps/storybook/sla.json`. Change one there, and every page and agent uses the new one.
+
+| Decide | It says now | Change it in |
+|---|---|---|
+| Who the core lead and the core team are | Nobody yet | [How it is run](?path=/docs/governance-how-it-is-run--docs) |
+| Whether each product names a contact | Yes, one person | [How it is run](?path=/docs/governance-how-it-is-run--docs) |
+| How long an exception to a rule may last | {sla.exceptions.atMost} | [How it is run](?path=/docs/governance-how-it-is-run--docs) |
+| Where people ask, and how soon they get an answer | A channel, and {sla.support.stopsPeople.firstAnswer} to {sla.support.small.firstAnswer} | [Support](?path=/docs/governance-support--docs) |
+| When something belongs in the system | Case by case: the need is clear, and it has stopped changing | [Contributing](?path=/docs/governance-contributing--docs) |
+| How soon a proposal gets an answer | {sla.proposals.answer} | [Contributing](?path=/docs/governance-contributing--docs) |
+| Who may add a brand | The core team, once a named person agrees to keep it up to date | [Contributing](?path=/docs/governance-contributing--docs) |
+| How long something stays experimental | {sla.experimental.atMost} | [Contributing](?path=/docs/governance-contributing--docs) |
+| When a major version comes | When apps have moved off what it removes, at most once a year | [Releases](?path=/docs/governance-releases--docs) |
+| How much notice apps get before a removal | {sla.majors.notice} | [Releases](?path=/docs/governance-releases--docs) |
+| How early teams can try a major | A release candidate, {sla.majors.releaseCandidate} before | [Releases](?path=/docs/governance-releases--docs) |
+| What an older major still gets | Nothing, not even security fixes | [Releases](?path=/docs/governance-releases--docs) |
+| How long a copied pattern is on trial | {sla.copiedPatterns.trial} | [Share between products](?path=/docs/product-patterns-share-between-products--docs) |
+| Who else may use your system | Nobody. `LICENSE-template` is for the code you started from, and has to stay with it, including in your packages | `license` in each `package.json` |
+| Which icons you use | Lucide's, as an example. Font Awesome or your own can take their place | [Icons](?path=/docs/foundations-icons--docs) |
+| Which level of accessibility you aim for | WCAG 2.2, level AA | [Accessibility](?path=/docs/foundations-accessibility--docs) |
+
+[Decisions](?path=/docs/governance-decisions--docs) has the reason for everything else. When you choose differently, change the entry in `packages/react/decisions.json`: agents read it too, and follow what it says.
+
+## Before the first app uses it
+
+1. **Keep the code where your teams can reach it.** On GitHub, `.github/workflows/check.yml` then runs all checks on each pull request. Make "check" and "title" required for the main branch in GitHub's settings, or people can merge without it. Put your teams in `.github/CODEOWNERS`, and GitHub asks the right people to review.
+2. **Give the packages a home,** such as a private npm registry, and [switch on releases](?path=/docs/governance-releases--docs). All packages share one version. When a package needs its own, or when your company has a standard for versions, choose another tool there.
+3. **Search these pages for "Not built yet".** It marks what is planned and missing, such as the package for experimental components. Build it, or take it out.
+4. **Try the components with people** who use a screen reader or only a keyboard. [Accessibility](?path=/docs/foundations-accessibility--docs) says why.
+5. **Try it in two real apps.** What goes wrong there says more than any review.
+6. **Set up a dashboard** of which apps use what. [Adoption](?path=/docs/governance-adoption--docs) has the parts.
+7. **Delete this page** when it is all done: `MakeItYours.mdx` in `apps/storybook/guides/getting-started`. Also remove what `Introduction.mdx`, `Running.mdx` and `Support.mdx` say about it.
+
+## What stays connected
+
+Nothing. Your copy is a project of its own from the first day, and changes to the template don't reach it. What comes from npm, such as React Aria Components, you update as in any other project.

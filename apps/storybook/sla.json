@@ -1,0 +1,12 @@
+{
+  "support": {
+    "stopsPeople": { "firstAnswer": "1 working day" },
+    "inTheWay": { "firstAnswer": "3 working days", "fix": "30 days" },
+    "small": { "firstAnswer": "10 working days" }
+  },
+  "proposals": { "answer": "10 working days" },
+  "majors": { "notice": "6 months", "releaseCandidate": "8 weeks" },
+  "experimental": { "atMost": "6 months" },
+  "copiedPatterns": { "trial": "90 days" },
+  "exceptions": { "atMost": "1 year" }
+}

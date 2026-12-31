@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "jsPlugins": ["./packages/lint/dist/index.js"],
+  "ignorePatterns": ["**/dist/**", "packages/lint/tests/fixtures/**", "**/tests/*.test.mjs"],
+  "overrides": [
+    { "files": ["packages/react/src/**"], "rules": { "parfait/prefer-components": "off" } },
+    { "files": ["packages/react/src/**/*.{stories,test}.tsx", "packages/react/src/*/examples/**"], "rules": { "parfait/prefer-components": "error" } },
+    { "files": ["packages/react/type-tests/**"], "rules": { "parfait/readable-tokens": "off" } }
+  ],
+  "rules": {
+    "parfait/no-raw-colors": "error",
+    "parfait/no-restyled-components": "error",
+    "parfait/no-theme-changes": "error",
+    "parfait/prefer-components": "error",
+    "parfait/readable-tokens": "error"
+  }
+}

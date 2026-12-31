@@ -1,0 +1,74 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import sla from "../../sla.json";
+
+<Meta title="Governance/Contributing" />
+
+# Contributing
+
+How something gets into the system: what belongs here, how to propose it, and who decides. Once the answer is yes, [Work on the system](?path=/docs/governance-work-on-the-system--docs) has the steps to build it.
+
+## From a need to the system
+
+Stop at the first step that works:
+
+1. **Use a component,** or put several together.
+2. **Build it in your product,** from `Stack`, `Card` and tokens.
+3. **Show it to others,** in the shared Storybook. [Share between products](?path=/docs/product-patterns-share-between-products--docs) says how.
+4. **Propose it,** when it passes the test below.
+5. **Try it as experimental,** in a real app, with an owner. This settles its props and guidance. Whether people want it is already clear by then. After {sla.experimental.atMost} it moves into the system or is removed.
+6. **Move it into the system.** From then on, the core team maintains it.
+
+A change to a component that is already here takes steps 4 to 6 as well. The changed one is tried as experimental, not as a copy in an app, so its fixes still come from one place.
+
+## Does it belong in the system?
+
+Everything added has to be kept, learned and chosen between, so the answer is often no. It belongs here when all of these are true:
+
+- **It is needed.** You can show where, and that others could use it too. How many products have to need it depends on the component: a date picker is useful to all from the first day, and a rare chart has to prove itself.
+- **It is new.** No component does it, even with other props or combined with another one. If one nearly does, propose the prop. It has to pass the same test.
+- **It is general.** Its name and props say nothing about one product: `Item`, not `InvoiceRow`.
+- **It is settled.** People have used it in a real product, tests with them went well, and it has stopped changing. While an A/B test on it still runs, it is too early: here, every change has to suit all apps. [How it is run](?path=/docs/governance-how-it-is-run--docs) says why.
+- **It can be finished.** Someone will do all the work: each state, keys and screen readers, light and dark, the phone, and its guidance.
+
+## Propose it
+
+A few sentences are enough, and quicker to change than a drawing or code.
+
+```md
+**Need:** who wants to do what, and in which products
+**Now:** what they use today, and what goes wrong
+**Closest:** the component that nearly does it, and why it doesn't
+**Idea:** its name, its main props, and a sketch
+**Open:** what we are not sure about
+```
+
+## How it is decided
+
+| Proposal | What it needs | An answer within |
+|---|---|---|
+| A prop | A need you can show, and no way to do it by putting components together | {sla.proposals.answer} |
+| A component | The same, with an owner, a design, and what user tests in a product showed | {sla.proposals.answer} |
+| A brand | The reason, and a named person who will keep it up to date | {sla.proposals.answer} |
+| A breaking change | No other way to do it, and a script that updates apps | It waits for a major version, and for the apps to move |
+
+The core team decides case by case, and says why.
+
+A fix needs no proposal. [Support](?path=/docs/governance-support--docs) says how soon it comes, and a test that shows the mistake makes it quicker.
+
+- **A no comes with a next step:** the component that already does it, or how to build it in the product.
+- **A yes comes with a name:** who on the core team will build it with you.
+
+## Who does what
+
+Designers and engineers make each step together. One of them leads it:
+
+| Step | Leads | The other |
+|---|---|---|
+| The need, and where it shows up | Designer | Searches the components and the code for what comes close |
+| Its name and props | Engineer | Checks that the words are the ones people use |
+| Its look in each state, with long and missing content | Designer | Says early what is hard to build, or to use with a keyboard |
+| Behavior, keys and screen readers | Engineer | Tries it without a mouse |
+| Every picture of `pnpm photos` | Designer | Fixes what looks off, at the token or the style |
+| When to use it, what to avoid, and why it is so | Both | Write it together, while the reasons are fresh |
+
+The core team reviews all of it before it is merged, including its own work.

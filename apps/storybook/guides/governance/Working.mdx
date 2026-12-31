@@ -1,0 +1,142 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Governance/Work on the system" />
+
+# Work on the system
+
+How to add a component or change one, and how to check it. For the core team, and everyone who builds something with it. `CLAUDE.md` has the rule for how things should look, for people and agents.
+
+Before the first line, read [Principles](?path=/docs/foundations-principles--docs), which decide when two good things pull apart, and [Design with the system](?path=/docs/getting-started-design-with-the-system--docs), which has the steps from a need to a screen. [Contributing](?path=/docs/governance-contributing--docs) says whether it belongs here at all.
+
+## Add a component
+
+1. **Write it** in a folder of its own, `packages/react/src/<Name>/`, as one component that props set up, and export it from `src/index.ts`. Give it and each part a `/** comment */`. Those become the descriptions.
+2. **Say what it is for** in `<Name>.metadata.ts` beside it, and put it in a group in `packages/react/groups.json`.
+3. **Show it:** code to copy in `examples/`, which agents copy too, and a story for each choice and state in `<Name>.doc.stories.tsx`, both in its folder. `<Name>.stories.tsx` is what the sidebar has. The docs page is made from these.
+4. **Look at it** in every mode and density with `pnpm photos <name>`.
+5. **Test it:** what it does goes in `<Name>.test.tsx`, in its folder. Then run `pnpm test`.
+
+"Finishing a component" in `CLAUDE.md` has each step in full.
+
+## Write its metadata
+
+`Button.metadata.ts` sits beside `Button.tsx`. It holds only what code can't say. Parts, props, defaults and examples are added from the code, and the docs page and what agents read are made from both.
+
+- **Start from the need.** "Picking one of many, when people know what they are looking for" helps someone choose. "Displays a list" doesn't.
+- **Make mistakes checkable.** Say what someone does, what goes wrong and what to do instead. "Don't overuse it" can't be checked.
+- **Say only what is true.** Try each key before writing down what it does.
+- **Use words people search with.** Put its synonyms in `aliases`: the other names people know it by, and React Aria's. They show under its description, and both the search in [Components](?path=/docs/getting-started-components--docs) and agents find it by them.
+
+```ts
+export default {
+  usage: {
+    useCases: ["doing something: save, delete, send"],
+    antiPatterns: [
+      {
+        scenario: "Two `primary` buttons side by side",
+        reason: "Neither stands out, so people have to stop and read",
+        alternative: "One `primary` in each area. Make the others `secondary` or `ghost`",
+      },
+    ],
+  },
+  examples: {
+    Appearance: {
+      Ghost: { shows: 'appearance="ghost"', when: "Use it when the action should stay out of the way." /* … */ },
+    },
+    State: {
+      Pending: "Use it after a press, while the answer takes a moment.",
+    },
+  },
+  variants: { appearance: { primary: "The one thing most people came to do" /* … */ } },
+  composition: {
+    slots: { children: ["a few words", "an icon"] },
+    never: { "anything to press": "One press would mean two things, and HTML doesn't allow it" },
+    partners: ["Form", "Dialog"],
+  },
+  behavior: ["While `isPending`, it keeps its size and ignores presses."],
+  content: ["Start with what it does: \"Save changes\"."],
+  accessibility: { pattern: "button", keyboard: { "Enter, Space": "Presses it" }, notes: ["An icon-only button needs an `aria-label`."] },
+  related: { Link: "going to another page or place" },
+  aiHints: { keywords: ["action", "submit"], aliases: ["Icon button", "CTA"] },
+} satisfies ComponentMetadata;
+```
+
+Every prop needs an explanation too, in a comment above it. For a prop that means the same everywhere, such as `className`, it comes from `scripts/docs/usual-props.mjs`.
+
+The build stops when something is missing or no longer true: a choice of `appearance` that isn't explained or shown, a part that isn't in the anatomy, a component that doesn't exist, or a name that means two components. It also stops when an example or story puts something where `never` says it can't go, and when two colors that go together are too close to read.
+
+## Decide something
+
+- **A choice others would question** goes in `packages/react/decisions.json`: what was decided, why, what it costs and what was not chosen. Write only reasons that are true, and in our own words: what goes wrong without it, not who else does it.
+- **A new token** goes in the file of its tier, in `packages/tokens/src`. [Architecture](?path=/docs/foundations-architecture--docs) says which one, and [Tokens](?path=/docs/foundations-tokens--docs) how to name it. It comes with the component that needs it, never by itself.
+- **A new color pair** goes in `packages/tokens/src/contrast.json`. The build measures it.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `pnpm storybook` | Opens these pages, and follows your changes, in metadata too. When something in it is missing or untrue, the terminal says what |
+| `pnpm build` | Builds the packages and what agents read. `pnpm test` does this first, so it is only needed by itself when Storybook isn't running |
+| `pnpm photos <name>` | Pictures a component in light and dark, at every density |
+| `pnpm brand <name> <color>` | Makes a brand from one color, or gives one other colors |
+| `pnpm lint` | Finds raw colors, rebuilt components, restyled components and changes to the theme |
+| `pnpm format` | Gives every file the same spacing and line breaks. `pnpm format:check` only lists the files that need it |
+| `pnpm test` | Builds, checks types and code, and runs the unit, component and accessibility tests, and checks what agents read. Needs Microsoft Edge |
+| `pnpm test:watch` | Runs the unit tests again as you type |
+| `pnpm a11y button` | Checks the accessibility of the stories with this in their name |
+| `pnpm coverage` | Shows how much of the components the unit tests reach, and how much the component tests. `pnpm coverage:unit` and `pnpm coverage:stories` do one of them |
+| `pnpm test:browser` | Checks whole pages and saved screenshots. Slow, so run it before a release |
+| `pnpm dev` | Opens the test app that uses only the built packages |
+| `pnpm pack:library` | Makes the four packages that apps install as files, such as `parfait-ui-react-0.0.0.tgz`. An app installs them with `npm install` and their paths, to try a version that isn't published |
+
+[Turborepo](https://turborepo.com) runs these in the right order and skips what hasn't changed. `turbo.json` says what each task needs and which files it reads, so add a file there when a task starts to read one outside its own package. To run everything again, add `--force`: `pnpm lint --force`.
+
+### What runs by itself
+
+| When | What | If something is wrong |
+|---|---|---|
+| You commit | Formats the files in the commit, and runs the lint rules on those in `packages` and `apps` | The commit stops, and nothing is lost |
+| A pull request | `pnpm format:check` and `pnpm test:coverage`, on GitHub: all tests, and [how much they reach](#coverage). Its title has to say [what kind of change it is](?path=/docs/governance-releases--docs) | It says so on the pull request |
+| A pull request, too | Its own Storybook, with a link in a comment, once [GitHub Pages is on](#storybook-on-the-web). It goes when the pull request closes | The pull request can still be merged |
+| A merge | The same checks, then a new version, once [releases are switched on](?path=/docs/governance-releases--docs), and the new Storybook | Nothing is released, and the old Storybook stays |
+
+`pnpm install` sets up the first. The commit check is in `.husky/pre-commit` and under `lint-staged` in `package.json`, the others in `.github/workflows`: `check.yml` and `title.yml` for the tests and the title, `preview.yml` for the Storybook of a pull request, and `main.yml` for all that follows a merge. What they share is in `.github/actions`. Guides and token files keep the layout people gave them, so the formatter leaves those alone.
+
+### Storybook on the web
+
+GitHub Pages shows the Storybook of the main branch, and the one of each open pull request in a folder such as `pr-12`. All of it is in the branch `gh-pages`, which the first merge makes. To switch it on, choose that branch and `/ (root)` under "Pages" in GitHub's settings.
+
+- **Everybody can open it,** even when the project is private. Only GitHub Enterprise Cloud can keep the pages private too.
+- **A private project needs a paid plan** for it. A public one doesn't.
+- **A pull request from a fork gets no preview,** because it may not write to the project.
+
+## Tests
+
+[Vitest](https://vitest.dev) runs the first four kinds. Put a test in the first one that can see the mistake: it is the quickest to run and to understand.
+
+| Kind | What it checks | Where |
+|---|---|---|
+| Unit tests | What a component does: its values, keys, names for screen readers, limits and errors. Without a real browser, so nothing about size or color | `<Name>.test.tsx`, in its folder. What several components do the same is written once, in `packages/react/tests` |
+| Rules | The rules, the metadata, the token files and what agents read | `tests`, in the package they are about. The test of a script is beside it |
+| Component tests | That it draws and is accessible, in a real browser. Nothing to write: a new story is a new test. The "Run tests" button in Storybook does the same | Every story |
+| Component tests with steps | What needs real sizes: scrolling, where a popup opens, a phone. These stories click and type, and show nowhere in Storybook | `<Name>.steps.stories.tsx`, in its folder. Those about several components are in `apps/storybook/stories` |
+| What agents read | That Storybook's server has every component and guide, and that the code of each story works when copied | `apps/storybook/checks/manifest.mjs` |
+| Accessibility | The accessibility of every story again, in light and dark, and with what its first button opens | `apps/storybook/checks/a11y.mjs` |
+| Whole pages | What needs a whole page: spacing, themes, densities, phones and screenshots. Runs with Playwright | `e2e` |
+
+### Coverage
+
+Coverage says which lines of the components ran in some test, not whether the test would notice a mistake. So read it to find what nobody tests, and don't write a test only to raise the number.
+
+The two kinds of test have a report each, because they check different things, and one number for both would hide which kind is missing:
+
+| Report | Command | Fails below |
+|---|---|---|
+| `coverage/unit/index.html` | `pnpm coverage:unit` | 90% of the lines |
+| `coverage/stories/index.html` | `pnpm coverage:stories` | 80% of the lines |
+
+The "Coverage" box in Storybook has the number of the component tests, counted in statements. What is red in both reports is what nobody tests. On GitHub, the page of each run has both numbers, and the reports to download.
+
+### Screenshots
+
+After changing how something looks on purpose, refresh the saved screenshots with `pnpm exec playwright test --update-snapshots`, and look at them before keeping them.

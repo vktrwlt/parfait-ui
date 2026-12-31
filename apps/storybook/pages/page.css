@@ -1,0 +1,42 @@
+/* Storybook gives its pages a font and size of their own. */
+.page {
+  font: 400 var(--parfait-font-size-body) / var(--parfait-line-height-text) var(--parfait-font-body);
+  color: var(--parfait-fg-default);
+}
+/* Code in tables and sentences outside a guide's text. */
+.page :not(pre) > code:not([class]) {
+  font-family: var(--parfait-font-mono);
+  font-size: 0.875em;
+  overflow-wrap: break-word;
+}
+.page :is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: 24px;
+}
+/* A prop or a key is one word. */
+.page tbody th > code:not([class]) {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+/* The page decides the space around a preview, not Storybook, which pulls the buttons into its own margin. */
+.page .preview > .sbdocs {
+  margin: 0;
+}
+.page .preview > .sbdocs-preview-actions {
+  margin-block-start: 4px;
+}
+/* An example never gets wider than its box, so nothing is cut off on a phone. */
+.page .preview .docs-story > * {
+  min-width: 0;
+  max-width: 100%;
+}
+/* The pages fill the room beside "On this page". Storybook stops them at 1000px. */
+.sbdocs.sbdocs-content {
+  max-width: none;
+}
+/* It is as tall as the window, which is too much for a preview. */
+.page .preview [data-slot="sidebar-layout"] {
+  min-height: 460px;
+}
+.page .preview [data-slot="sidebar"] {
+  height: 460px;
+}

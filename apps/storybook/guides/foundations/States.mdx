@@ -1,0 +1,121 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Ladder } from "../../pages/States";
+import { Tokens } from "../../pages/Tokens";
+
+<Meta title="Foundations/States" />
+
+# States
+
+A state shows what something is doing now, or what pressing it would do. Everything people press has a look at rest, hovered and pressed, and all three again once it is picked.
+
+## When each is needed
+
+| State | Needed on | Not on |
+|---|---|---|
+| **Hovered** | Everything that does something when pressed, and the rows of a table | Text, and a card or a box that does nothing |
+| **Pressed** | Everything that does something when pressed. A button that opens something keeps this look while it is open, and its down arrow turns over | Inputs, where pressing puts the cursor in or opens the list, and the rows of a table |
+| **Selected** | What people pick, turn on or tick, and the page they are on | Something that is only focused |
+| **Selected and hovered**, **selected and pressed** | Everything picked that can still be pressed. A ticked row has only the first | Read-only values |
+| **Focused by keyboard** | Everything the keyboard can reach | What the pointer pressed, except inputs |
+| **Error** | Every input that can be wrong | Buttons, and switches and sliders, where every value is right |
+| **Read-only** | Inputs | Everything else |
+| **Loading** | Buttons, and what waits for its content | What is there at once |
+| **Disabled** | Buttons, inputs and options that can't be used now | Anything people need to read |
+
+Hover is an extra. Touch screens don't have it, so never put something there that people can't find another way.
+
+## Which one wins
+
+From strongest to weakest:
+
+1. **Disabled** ends all the others. The look it had, picked or not, fades to half, once: a button inside a disabled input fades with the input, not again.
+2. **Read-only** and **loading** keep their own look under the pointer. Pressing does nothing, so nothing moves.
+3. **Selected** chooses the colors. Hovered and pressed are then steps of those colors, so a picked thing never looks as if it isn't picked.
+4. **Pressed** wins over hovered, because the pointer is on it in both cases.
+5. **Hovered** wins over rest.
+
+Two never compete with these, because they have a place of their own:
+
+- **The focus ring** goes around everything, in any state but disabled.
+- **An error** is the edge. It stays red when hovered, pressed or picked, and the focus ring is red too. With `isReadOnly` or `isDisabled`, people can't fix it, so don't show one.
+
+## Motion
+
+A change of state takes 100 to 150ms. That is long enough to see what changed, and short enough that nobody waits for it. It starts fast and ends slowly, so it feels like an answer to the press. For people who ask their device for less motion, it happens at once.
+
+<Tokens groups={["duration", "easing"]} />
+
+What never ends, such as a `Spinner`, has a time of its own, because it belongs to that one drawing.
+
+## Fills
+
+Each step is a little darker than the one before in light mode, and lighter in dark mode.
+
+<Ladder of="fills" />
+
+What stands on a grey fill, such as a neutral `Badge` or a `ghost` button in a ticked row, takes `bg.neutralStrong`. Otherwise it would melt into it. On a tint of the brand, such as the page you are on, a neutral or accent `Badge` and an `Avatar` take `bg.default`. The components and `<Box bg>` do this by themselves.
+
+## Words
+
+Words with no box change color. Each step goes one further: quiet, normal, accent, darker accent.
+
+<Ladder of="words" />
+
+## Edges
+
+Inputs change their edge, because a fill would look like read-only. When people type in them, the focus ring covers it.
+
+<Ladder of="edges" />
+
+A red edge alone says little, and nothing to people who can't see red. `errorMessage` puts the way to fix it under the input, and screen readers read it with the input. A list that opens never covers it before people type or press.
+
+## Names
+
+The parts go in one order: what it is, then `Selected`, then `Hovered` or `Pressed`, such as `table.bgRowSelectedHovered`. No state means at rest.
+
+- **`Hovered`, `Pressed`, `Selected`:** the words React Aria puts on the element, `data-hovered`, `data-pressed` and `data-selected`, so a token and the rule that uses it say the same.
+- **Never `Active`.** In CSS it means pressed, and in a menu it means the page you are on.
+- **Never a token of another state,** even if its color fits. If a step is missing, add it.
+
+## In a layout
+
+`Box`, `Stack`, `Grid` and `Card` take a prop for each state. It changes `bg`, `color`, `border` and `shadow`, and nothing that would move what is around it:
+
+```tsx
+<Stack as="li" direction="row" radius="item" _hover={{ bg: "subtle" }} _selected={{ bg: "selected" }}>
+```
+
+They are for a row or a part of a page. For something people press, use a component, which has all its states and works with the keyboard. When two states are true, the one further down in this table wins:
+
+| Kind | Props |
+|---|---|
+| **The screen and what people ask of it** | `_landscape`, `_portrait`, `_motionSafe`, `_motionReduce`, `_lessContrast`, `_moreContrast`, `_highContrast`, `_print` |
+| **Its place** | `_ltr`, `_rtl`, `_horizontal`, `_vertical`, `_odd`, `_even`, `_notFirst`, `_notLast`, `_first`, `_last`, `_only`, `_empty` |
+| **What it is** | `_required`, `_readOnly`, `_incomplete`, `_complete`, `_closed`, `_open`, `_expanded`, `_unavailable`, `_today`, `_now`, `_current`, `_currentPage`, `_currentStep`, `_indeterminate`, `_checked`, `_selected`, `_rangeStart`, `_rangeEnd`, `_target`, `_fullscreen`, `_valid`, `_invalid` |
+| **Hovered** | `_hover`. Never after a tap |
+| **Focused** | `_focusWithin`, `_focus`, `_focusVisible`, `_highlighted` |
+| **Pressed** | `_active`, `_pressed`, `_grabbed`, `_dragging` |
+| **Off** | `_loading`, `_disabled` |
+
+- **What it is** comes from an attribute, not from the prop: `_selected` shows with `aria-selected` or `data-selected`, and `_today` with `data-today`. Set the `aria-` one where there is one, so screen readers hear it too.
+- **What another element is doing:** `_group…` follows the parent with `className="group"`, and `_peer…` the element before it with `className="peer"`. Both end in `Hover`, `Active`, `Focus`, `FocusWithin`, `FocusVisible`, `Disabled`, `Checked`, `Expanded` or `Invalid`, such as `_groupHover`.
+- **`_first` and `_last`** count elements of the same kind, such as the `li`s of a list.
+- **Dark mode has no prop.** Every token has both colors already.
+
+## In a component
+
+Write the states in this order. The later one wins, and two states together win over one.
+
+```ts
+selectors: {
+  "&[data-hovered]": { backgroundColor: bg.ghostHovered },
+  "&[data-pressed]": { backgroundColor: bg.ghostPressed },
+  "&[data-selected]": { backgroundColor: bg.selected },
+  "&[data-selected][data-hovered]": { backgroundColor: bg.selectedHovered },
+  "&[data-selected][data-pressed]": { backgroundColor: bg.selectedPressed },
+  "&[data-focus-visible]": { outline: `2px solid ${border.focus}`, outlineOffset: 2 },
+  "&[data-disabled]": { opacity: vars.opacity.disabled, cursor: "not-allowed" },
+}
+```
+
+Use `data-hovered`, not `:hover`, which stays after a tap. Where only `:hover` works, such as on a row of a table, put it inside `@media (hover: hover)`. An input also needs `[data-invalid]` with its edge, its hovered edge and its ring. `pnpm test` stops when a step is missing, out of order, or takes the token of another state.

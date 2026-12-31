@@ -1,0 +1,41 @@
+{
+  "name": "@parfait-ui/eslint-plugin",
+  "version": "0.0.0",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "parfait-css": "dist/css.js"
+  },
+  "files": [
+    "dist",
+    "oxlint.json",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rolldown -c && tsc --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "eslint": ">=9"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@parfait-ui/tokens": "workspace:*",
+    "@types/estree-jsx": "^1.0.5",
+    "rolldown": "^1.6.0"
+  }
+}

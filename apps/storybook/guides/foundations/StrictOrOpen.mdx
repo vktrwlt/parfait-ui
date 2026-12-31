@@ -1,0 +1,100 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import sla from "../../sla.json";
+
+<Meta title="Foundations/Strict or open" />
+
+# Strict or open
+
+Design systems differ in how much a product may change. This one is strict about its components and open about what a product builds around them. That keeps one company looking like one company, and it has a price. This page says what you get, what you pay, and what to do when you are stuck.
+
+## Three ways to build one
+
+- **An open kit** gives you building blocks. Every component takes any style, and the kit's own look is only where you start. You build your own design system with it.
+- **A strict system,** such as this one, gives you finished components. You choose from their props, and build what is missing from layout and tokens.
+- **A closed system** gives you finished components and nothing else. What they can't do, you can't do.
+
+Some that you may know, by what their own docs say in December 2026:
+
+| | Which way | What a product may change |
+|---|---|---|
+| [Chakra UI](https://chakra-ui.com/docs/styling/overview) | Open kit | Components take CSS as props. It invites you to build your own design system on top |
+| [Material UI](https://mui.com/material-ui/customization/how-to-customize/) | Open kit, with a look of its own | The `sx` prop restyles any component, in one place |
+| [Adobe Spectrum](https://react-spectrum.adobe.com/styling) | Strict | Its `styles` prop takes margins, sizes and position. Colors and the space inside can't be changed. For your own components it offers its tokens |
+| [Atlassian](https://atlassian.design/components/primitives/overview) | Strict | You build your own parts from its layout components, which know the tokens, and a wrong token name is an error |
+| [Slack's Block Kit](https://docs.slack.dev/block-kit/) | Closed | An app sends a list of blocks, and Slack draws them |
+| [Shopify's checkout extensions](https://shopify.dev/docs/api/checkout-ui-extensions/latest) | Closed | An app uses the components it is given, and can't reach the page around it |
+
+The strict ones and this one agree on the main thing: what you build yourself uses the same tokens as the finished components. The closed ones have a good reason too: they stand inside someone else's page.
+
+Side by side:
+
+| | Open kit | This system | Closed system |
+|---|---|---|---|
+| **Made for** | Any product, with any look | All products of one company | One product, and what plugs into it |
+| **Restyle a component** | Yes, on every one, with props | No prop for it. CSS works for a trial, and the lint rules warn about `style` | No |
+| **Space and color as props** | On everything, with any value | On `Box`, `Stack`, `Grid` and `Card`, with tokens. They take a hovered look too | On layout, or nowhere |
+| **Your own colors and sizes** | Any | New names beside ours, from the palette and scale | None |
+| **A component that is missing** | Build it, in any look | Build it from layout and tokens | Ask for it |
+| **Another brand** | Change everything | One file, with the same choices for all | The one it has |
+| **Who sets the standard** | Each team | The core team, for the whole company | Whoever makes it |
+| **Who keeps it uniform** | Each team, in review | Mostly the components, then review | The components |
+| **A feature from another app** | Has to be styled again, or looks out of place | Fits as it is | Fits as it is |
+| **A redesign reaches** | What nobody restyled | Every component, and what is built with our tokens | Everything |
+
+The same wish, in both. In an open kit, a green button with round ends is a matter of writing it:
+
+```tsx
+<Button background="green" borderRadius="20px">Approve</Button>
+```
+
+Here it is a type error, and the question becomes what the button means:
+
+```tsx
+<Button appearance="primary">Approve</Button>
+```
+
+## Why this one is strict
+
+- **Many teams, one brand.** Think of Google: Gmail, Maps, Drive and Calendar do very different things and are the work of many teams, and you can still tell that they belong together. The bigger a company gets, the less that happens by itself. Here the components carry the brand, so a new team has it from its first screen, and people who know one product find their way in the next.
+- **One team sets the standard for the whole company.** How a button looks, how an error reads and what a keyboard does is decided once, by the core team, with the products taking part. It reaches them as components, not as a document to follow. What to build stays with each product. [How it is run](?path=/docs/governance-how-it-is-run--docs) says who decides what.
+- **Features can move between products.** A planner made for one app fits in another, from another repo, because both have the same buttons, spacing and dark mode. If each app had restyled its own, the planner would look out of place, or have to be styled again for each. Both have to be on the same major version: [Share between products](?path=/docs/product-patterns-share-between-products--docs) says how.
+- **A change happens once.** A new brand, dark mode or an accessibility fix reaches every product with an update. It stops at each place where someone changed the look by hand.
+- **Teams decide less.** Nobody has to choose a corner or a grey, and nobody has to check it.
+- **Agents guess less.** With a few right ways to write a screen, a wrong one is a type error. With any style allowed, every screen comes out a little different.
+
+## What it costs
+
+- **You sometimes wait.** A new look or prop on one of our components needs a proposal, an answer within {sla.proposals.answer}, and a release. In an open kit you would have finished that afternoon.
+- **The core team can become the bottleneck.** Every change to a component goes through a few people.
+- **Good ideas can look like mistakes.** A product that needs something special has to explain itself, even when it is right.
+- **Too strict makes people leave quietly.** When asking takes longer than copying, teams copy, and the copies get no fixes.
+
+So watch for the last one. When several products work around the same thing, the system is missing something. Add it, rather than a rule against it.
+
+## When you are stuck
+
+Most needs don't have to wait for a new version:
+
+| You need | Do this | Do you wait? |
+|---|---|---|
+| A layout that no component has | Build it from `Box`, `Stack` and `Grid` | No |
+| A color or size for something only your product has | [Your own tokens](?path=/docs/product-patterns-your-own-tokens--docs) | No |
+| A component that is missing | Build it in your product, from layout and tokens. Others can use it through [Share between products](?path=/docs/product-patterns-share-between-products--docs) | No |
+| Something the props can't do inside a component | Its parts. [Composition](?path=/docs/foundations-composition--docs) shows them | No |
+| To try another look, or a prop | A trial, in [Installation](?path=/docs/getting-started-installation--docs) | No, but it has to end |
+| Another look or prop to keep, on one of our components | [Contributing](?path=/docs/governance-contributing--docs) | Yes |
+
+Only the last one stops you, and that is on purpose. If each product could change `Button`, there would be as many as there are products.
+
+## When an open kit fits better
+
+Being strict isn't better in itself. Choose an open kit when:
+
+- **Each product should look like itself,** such as an agency's work for many clients.
+- **The look isn't settled,** and changes every week.
+- **There is one product and one team.** They agree by talking, and rules only slow them down.
+- **Nobody can look after the system.** A strict one without people to answer requests only stops others.
+
+If you copied this template and want it more open, start small: give the prop that people ask for most to one component. Styling props on every component are hard to take back, because every app then depends on what is inside.
+
+[Principles](?path=/docs/foundations-principles--docs) says what wins when two rules pull apart, and [Decisions](?path=/docs/governance-decisions--docs) has the price of each choice.

@@ -1,0 +1,87 @@
+{
+  "$description": "Tier 2 in normal density, and what each size is for. Then the sizes that belong to one component.",
+  "inset": {
+    "$type": "dimension",
+    "$description": "Space inside components, by purpose. A plain name is all sides, or left and right; `Y` is top and bottom. Components use these already; set them in a theme.",
+    "controlSm": { "$value": "{space.3}", "$description": "Left and right in a small button." },
+    "controlMd": { "$value": "{space.5}", "$description": "Left and right in a button. For an input, use `input`." },
+    "controlLg": { "$value": "{space.6}", "$description": "Left and right in a large button." },
+    "input": { "$value": "{space.4}", "$description": "Left and right in an input. Less than in a button, so there is room to type." },
+    "inputY": { "$value": "{space.2_5}", "$description": "Above and below the text of an input with several lines. One with a single line gets its height from `size.controlMd`." },
+    "item": { "$value": "{space.3}", "$description": "Left and right in a row of a menu or a list of options." },
+    "itemY": { "$value": "{space.1_5}", "$description": "Above and below the text of such a row, and of a link in a sidebar." },
+    "popup": { "$value": "{space.1_5}", "$description": "Between the edge of a menu or a list and its rows. For a popup with free content, use `panel`." },
+    "panel": { "$value": "{space.4}", "$description": "Small floating surfaces: popovers, calendars, toasts." },
+    "message": { "$value": "{space.5}", "$description": "All around in an `Alert`, a block of code, and an `Item` with an edge." },
+    "cell": { "$value": "{space.5}", "$description": "Left and right in a cell of a table, and in an `Item` that can be pressed." },
+    "cellY": { "$value": "{space.4}", "$description": "Above and below in the same two. The header of a table has its own, `table.paddingHeaderY`." },
+    "rowY": { "$value": "{space.4}", "$description": "Above and below each row of a list with lines between." },
+    "surface": { "$value": "{space.8}", "$description": "All around in a card, a dialog, and the page beside a sidebar. For what floats and is small, use `panel`." },
+    "screen": { "$value": "{space.4}", "$description": "Between a dialog, menu or popover and the edge of the screen." },
+    "focusRing": { "$value": "{space.1}", "$description": "Room for a focus ring inside something that scrolls." }
+  },
+  "gap": {
+    "$type": "dimension",
+    "$description": "Space between a component's own parts, by purpose. Between components, use `gap` on Stack.",
+    "label": { "$value": "{space.1_5}", "$description": "A label, its input and its help text." },
+    "inline": { "$value": "{space.2}", "$description": "An icon and its text, or buttons side by side." },
+    "title": { "$value": "{space.1}", "$description": "A title and the text that explains it." },
+    "heading": { "$value": "{space.2}", "$description": "The heading of a section of text, and the text under it." },
+    "points": { "$value": "{space.2}", "$description": "The points of a bulleted or numbered list. Closer than `paragraphs`, so they stay one list." },
+    "paragraphs": { "$value": "{space.4}", "$description": "Paragraphs. Three quarters, once and one and a quarter times the size of the text." },
+    "subsection": { "$value": "{space.6}", "$description": "Smaller sections inside a section of text. Between `paragraphs` and `section`." },
+    "fields": { "$value": "{space.6}", "$description": "Fields in a form. Four times `label`, so each label clearly belongs to the input below it." },
+    "section": { "$value": "{space.8}", "$description": "Sections of a form or page. More than `fields` and `content`." },
+    "display": { "$value": "{space.4}", "$description": "Marketing: a `display` title and the text under it." },
+    "chapter": { "$value": "{space.20}", "$description": "Marketing: the parts of a page. Half of this on a phone." },
+    "actions": { "$value": "{space.8}", "$description": "Above the buttons that finish something, such as in a dialog. More than `content`, so they stand apart." },
+    "choices": { "$value": "{space.3}", "$description": "Options in a group." },
+    "message": { "$value": "{space.3}", "$description": "The parts of a message or a row." },
+    "rows": { "$value": "{space.1}", "$description": "Rows that fill in when hovered or picked: a menu, a list of options, the pages of a sidebar, the days of a calendar. So two filled ones never touch." },
+    "content": { "$value": "{space.5}", "$description": "The parts of a card or dialog, and a Stack or Grid that isn't given a gap." }
+  },
+  "size": {
+    "$type": "dimension",
+    "$description": "Heights and icon sizes, by purpose.",
+    "controlSm": { "$value": "{sizing.9}", "$description": "Small buttons and other small controls." },
+    "controlMd": { "$value": "{sizing.11}", "$description": "Buttons, inputs and anything that stands in a row with them." },
+    "controlLg": { "$value": "{sizing.13}", "$description": "Large buttons, such as the main one of a marketing page." },
+    "item": { "$value": "{sizing.10}", "$description": "Rows of a menu, a list of options or a sidebar." },
+    "mark": { "$value": "{sizing.4}", "$description": "Checkboxes and radio buttons." },
+    "icon": { "$value": "{sizing.4}", "$description": "An icon beside text." },
+    "iconLg": { "$value": "{sizing.5}", "$description": "The icon of a message, such as an `Alert`." },
+    "iconXl": { "$value": "{sizing.6}", "$description": "An icon that stands alone, such as one beside a headline." },
+    "iconXxl": { "$value": "{sizing.8}", "$description": "An icon that is the picture, such as the one of a page with nothing on it yet." },
+    "track": { "$value": "{sizing.2}", "$description": "Progress bars, meters and sliders." }
+  },
+  "table": {
+    "paddingHeaderY": { "$type": "dimension", "$value": "{space.3}", "$description": "Above and below the names of the columns. Less than `inset.cellY`, so the header stays quieter than the rows." }
+  },
+  "tabs": {
+    "padding": { "$type": "dimension", "$value": "{space.3}", "$description": "Left and right of each name." }
+  },
+  "tooltip": {
+    "padding": { "$type": "dimension", "$value": "{space.2_5}", "$description": "Left and right of its text." },
+    "paddingY": { "$type": "dimension", "$value": "{space.1_5}", "$description": "Above and below its text." }
+  },
+  "badge": {
+    "padding": { "$type": "dimension", "$value": "{space.3}", "$description": "Left and right of its text." },
+    "paddingY": { "$type": "dimension", "$value": "{space.0_5}", "$description": "Above and below its text. Small, so it fits in a line." }
+  },
+  "switch": {
+    "size": { "$type": "dimension", "$value": "{sizing.5}", "$description": "Its height. The width and the knob follow." }
+  },
+  "tag": {
+    "size": { "$type": "dimension", "$value": "{sizing.8}", "$description": "Its height, and the button that removes it. Never under 28, so a finger can hit it." },
+    "padding": { "$type": "dimension", "$value": "{space.2_5}", "$description": "Left and right of its text." }
+  },
+  "calendar": {
+    "size": { "$type": "dimension", "$value": "{sizing.9}", "$description": "One day." }
+  },
+  "list": {
+    "padding": { "$type": "dimension", "$value": "{space.6}", "$description": "Before the points, where the bullet or number stands." }
+  },
+  "kbd": {
+    "padding": { "$type": "dimension", "$value": "{space.1}", "$description": "Left and right of the name of the key." }
+  }
+}

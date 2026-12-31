@@ -1,0 +1,43 @@
+body {
+  margin: 0;
+}
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+h1 {
+  margin: 0 0 24px;
+}
+.sample {
+  padding: 20px;
+  margin-top: 20px;
+  border: 1px solid var(--parfait-border-default);
+  border-radius: var(--parfait-radius-lg);
+}
+h2 {
+  margin: 0 0 16px;
+  font-size: 1rem;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+/* Plain app CSS, to prove it beats the design system without !important. */
+.square {
+  border-radius: 0;
+}
+.fields {
+  align-items: flex-start;
+}
+.fields > * {
+  flex: 1 1 180px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

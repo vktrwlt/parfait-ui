@@ -1,0 +1,26 @@
+# The title of a pull request becomes its commit on main, and that decides the version. So it has to have the right form.
+name: Title
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+          TO: ${{ github.base_ref }}
+          FROM: ${{ github.head_ref }}
+        run: |
+          form='^(feat|fix|perf|docs|chore|refactor|test|build|ci|style|revert)(\([a-z0-9-]+\))?(!)?: .+'
+          if [[ ! "$TITLE" =~ $form ]]; then
+            echo "::error::Start the title with what it is, such as \"fix: Select closes on Escape\" or \"feat: add Stepper\". \"Governance/Releases\" in Storybook has the list."
+            exit 1
+          fi
+          if [[ -n "${BASH_REMATCH[3]}" && "$TO" == main && "$FROM" != next ]]; then
+            echo "::error::This breaks apps, so it goes to the \"next\" branch, where the coming major is made."
+            exit 1
+          fi

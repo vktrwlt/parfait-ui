@@ -1,0 +1,5 @@
+# Who is asked to review what, once the names are yours and the # in front is gone. The last line that fits a file wins.
+# "Governance/How it is run" in Storybook says who the core team is.
+
+# *                              @your-company/design-system
+# /packages/tokens/src/brand/    @your-company/design-system @your-company/brand

@@ -1,0 +1,14 @@
+node_modules
+*.tgz
+dist
+test-results
+playwright-report
+*.tsbuildinfo
+storybook-static
+packages/react/docs
+packages/mcp/data.json
+.turbo
+coverage
+.env
+.env.*
+.claude/settings.local.json

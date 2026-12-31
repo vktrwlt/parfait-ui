@@ -1,0 +1,82 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { AllTokens } from "../../pages/AllTokens";
+
+<Meta title="Foundations/Tokens" />
+
+# Tokens
+
+A token is a design value with a name, such as `bg.primary`. This page has every one, made from the token files, with [a search box](#find-a-token) below. [Architecture](?path=/docs/foundations-architecture--docs) says how they work together and which one to change, and [Your own tokens](?path=/docs/product-patterns-your-own-tokens--docs) how an app adds one.
+
+## Read a name
+
+Parts go from general to specific, and leave out what isn't needed.
+
+| Tier | Order | In code | In CSS |
+|---|---|---|---|
+| Primitive | hue, step | `accent600` | Not for use |
+| Semantic | property, purpose, state | `bg.primaryHovered` | `--parfait-bg-primary-hovered` |
+| Component | component, property, part, state | `button.bgPrimaryHovered` | `--parfait-button-bg-primary-hovered` |
+
+### Properties
+
+| Name | What it sets |
+|---|---|
+| `bg` | A fill |
+| `fg` | Text and icons |
+| `border` | An edge |
+| `radius` | Corners |
+| `shadow` | Depth |
+| `opacity` | How much of something shows, when it is disabled |
+| `zIndex` | What stands over what. See [Shape and depth](?path=/docs/foundations-shape-and-depth--docs) |
+| `gap` | Space between things. See [Spacing](?path=/docs/foundations-spacing--docs) |
+| `inset` | Space inside something, from its edge to what it holds. In a component token it is `padding` |
+| `size` | How large controls, icons and marks are |
+| `width` | How wide something may get, such as a dialog |
+| `font`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing` | Text. See [Typography](?path=/docs/foundations-typography--docs) |
+| `duration`, `easing` | How long a change takes, and how it slows down. See [Motion](?path=/docs/foundations-states--docs) |
+
+`Y` at the end is top and bottom only: `inset.inputY`.
+
+### Words
+
+- **What it is for, not what it looks like:** `bg.danger`, not `bg.red`.
+- **`Subtle` and `Strong`** say how much it stands out: `Subtle` less, `Strong` more. No word means normal. They come before the state: `bg.dangerSubtlePressed`.
+- **`on`** is text and icons on a fill of that name: `fg.onPrimary` goes on `bg.primary`. A `Subtle` fill needs none: `fg.default` reads well there.
+- **States:** `Selected`, then `Hovered` or `Pressed`. No state means at rest. See [States](?path=/docs/foundations-states--docs).
+
+### Numbers and sizes
+
+- **A color's number** goes from light to dark, in both modes: `accent700` is darker than `accent600`. Every hue has the same steps: 0, 50, and 100 to 900. 0 is the lightest tint, and 900 nearly black. White is a color of its own, `white`, the same in every brand. Use a whole step. A half step, such as `accent850`, is only for two looks that would become one without it, mostly the dark fills of dark mode. The build stops at a missing step, and at a half step nothing uses.
+- **A raw color is named by its hue**, because one hue can have several purposes: `red`, not `danger`. Only `accent` isn't, since each brand gives it another hue.
+- **`orange`, `teal`, `purple` and `pink`** have no purpose yet. They are there for the tokens that apps add. A component of the system that needs one brings a semantic token that points at it, for light and dark, and its contrast in `contrast.json`.
+- **A `space` number** is that many times 4px: `space.4` is 16px, and `space.1.5` is 6px. Half a step is for the small space inside things. The files and the CSS write it with an underscore, `{space.1_5}` and `--parfait-space-1_5`, because a name there can't have a point.
+- **Every `inset`, `gap` and `padding` is a step of `space`, and every `size` a step of `sizing`.** Both count in 4px: `sizing.11` is 44px. `space` leaves out steps, so two distances are clearly different. `sizing` has each one, because a control has to fit its text. The build stops at any other number.
+- **`Sm`, `Md` and `Lg`** at the end are sizes of one thing: `size.controlSm`. When most need only one size, that one has no word: `size.icon` and `size.iconLg`.
+- **`sm`, `md` and `lg` alone** are steps of a scale: `shadow`, `screen` and the raw corners. For corners, take the one with a purpose: `radius.control`, not `radius.md`.
+
+## Name a new token
+
+First [look for one that fits](#find-a-token). If none does, build the name in this order. The example is the background of a quiet warning while the pointer is on it.
+
+| Step | Ask | Example |
+|---|---|---|
+| 1. Property | What does it set? Take a word from [the list](#properties) | `bg` |
+| 2. Purpose | What is it for? Use the word that other tokens have for it | `bg.warning` |
+| 3. Strength | Does it stand out less or more than normal? | `bg.warningSubtle` |
+| 4. State | Is it only for one moment, such as hovered? | `bg.warningSubtleHovered` |
+
+If only one component needs it, that component comes first, and the property joins the rest: `button.bgPrimary`. [When to add a component token](?path=/docs/foundations-architecture--docs) says when that is right.
+
+| Instead of | Write | Because |
+|---|---|---|
+| `bg.red` | `bg.danger` | A brand or dark mode can change the color, but not what it is for |
+| `bg.hoveredPrimary` | `bg.primaryHovered` | The state comes last, so all looks of one thing stand together in a list |
+| `fg.white` | `fg.onPrimary` | It says which fill the text goes on, and isn't white in every theme |
+| `bg.saveButton` | `bg.primary` | The next button that needs it isn't called "Save" |
+| `gap.16` | `gap.content` | The number changes with the density |
+
+Then give it a description that says [where it belongs](?path=/docs/foundations-architecture--docs). A test checks the order of the parts, and the build stops when the description is missing.
+
+## Find a token
+
+<AllTokens />

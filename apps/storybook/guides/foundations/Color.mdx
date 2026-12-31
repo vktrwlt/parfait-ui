@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ContrastTable } from "../../pages/Background";
+import { Tokens } from "../../pages/Tokens";
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+Colors are named by what they are for, not by shade. `bg` is for fills, `fg` for text and icons, `border` for lines. Each switches between light and dark by itself.
+
+The same names work as props, `<Box bg="subtle">`, and in CSS, `var(--parfait-bg-subtle)`.
+
+- **Color means something.** Put a tone on the icon, edge or background. Longer text stays `default` or `muted`.
+- **Deleting has a look of its own.** It is solid red, and the main button never looks like it. A brand that is red itself [changes one of the two](?path=/docs/foundations-themes-and-density--docs).
+- **Never color alone.** The words must say it too.
+- **One solid primary button in each area.** Anything that deletes is `danger`.
+
+<Tokens groups={["bg", "fg", "border"]} />
+
+## Contrast
+
+These are the ratios of the brand in the toolbar. The build measures every brand, and stops when two colors are too close. Text needs 4.5 to 1, and the edges of inputs need 3 to 1, as [WCAG](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) asks.
+
+<ContrastTable />
+
+## A color that isn't here
+
+- **A meaning only your product has,** such as a night shift, is a token of your own. [Your own tokens](?path=/docs/product-patterns-your-own-tokens--docs) shows how to add one.
+- **A color for a whole brand** belongs to the brand. [Themes and density](?path=/docs/foundations-themes-and-density--docs) has them.
+
+Never give a `--parfait-` variable another value. A brand has to look the same in every product, and a color that changes in one app has no measured contrast.

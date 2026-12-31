@@ -1,0 +1,45 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Preview } from "../../pages/Preview";
+import * as Composition from "../../stories/Composition.stories";
+
+<Meta of={Composition} />
+
+# Composition
+
+One component with props does almost everything, and puts its label, help text and error in the right order. Place its parts by hand only when no prop can do it.
+
+Parts give you that work back: a forgotten `Field.Error` means nobody sees what is wrong. So try the props first. If you need the same parts often, the component is missing a prop, so add one.
+
+Each component's page lists its parts under "Parts, as a last resort". Here are four cases, each with the reason.
+
+## A link beside a label
+
+**Why props can't:** everything in `label` becomes the input's name. A screen reader would say "API key Where do I find it?" as its name.
+
+**What to do:** put `Field.Label` and the `Link` side by side in a `Stack`. Only the label names the input.
+
+<Preview of={Composition.LabelWithALink} />
+
+## Options with more than text
+
+**Why props can't:** the `label` of an option is plain text, so typing a letter can find it. A face isn't text.
+
+**What to do:** give each `Select.Option` a `textValue` with the name, so typing still works. `ComboBox` and `MultiSelect` do the same. In a `Menu` you don't need parts: an item's `icon` takes a face.
+
+<Preview of={Composition.OptionsWithFaces} />
+
+## A field between options
+
+**Why props can't:** `options` takes only what can be picked.
+
+**What to do:** put the `Field` right after the option it belongs to, with an `aria-label` that makes sense by itself.
+
+<Preview of={Composition.FieldBetweenOptions} />
+
+## A row of totals
+
+**Why props can't:** `rows` has one object for each thing, and a total isn't one of them.
+
+**What to do:** write the rows yourself, and make the total bold. If the table also sorts, keep the total outside it, or it would be sorted too.
+
+<Preview of={Composition.RowOfTotals} />

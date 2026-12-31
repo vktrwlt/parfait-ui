@@ -1,0 +1,14 @@
+# What every job starts with, after the checkout.
+name: Set up
+description: Installs pnpm, Node and the packages
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+    - uses: actions/setup-node@v7
+      with:
+        # Always the newest version with long-term support.
+        node-version: lts/*
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash

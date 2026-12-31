@@ -1,0 +1,61 @@
+{
+  "$description": "Tier 3. Where one component differs. Each points at a semantic token until a brand changes it. A component with a size of its own is named here, and its sizes are in `density`.",
+  "button": {
+    "bgPrimary": { "$type": "color", "$value": "{bg.primary}", "$description": "The main button." },
+    "bgPrimaryHovered": { "$type": "color", "$value": "{bg.primaryHovered}", "$description": "The main button under the pointer." },
+    "bgPrimaryPressed": { "$type": "color", "$value": "{bg.primaryPressed}", "$description": "The main button while pressed." },
+    "fgPrimary": { "$type": "color", "$value": "{fg.onPrimary}", "$description": "The text and icon of the main button. Has to be easy to read on `bgPrimary` and its two other steps." },
+    "bgDanger": { "$type": "color", "$value": "{bg.danger}", "$description": "The button that deletes." },
+    "bgDangerHovered": { "$type": "color", "$value": "{bg.dangerHovered}", "$description": "The button that deletes, under the pointer." },
+    "bgDangerPressed": { "$type": "color", "$value": "{bg.dangerPressed}", "$description": "The button that deletes, while pressed." },
+    "fgDanger": { "$type": "color", "$value": "{fg.onDanger}", "$description": "Its text and icon, at rest and under the pointer." },
+    "fgDangerPressed": { "$type": "color", "$value": "{fg.onDanger}", "$description": "Its text and icon while pressed. Only differs in a brand where this button is quiet at rest." },
+    "borderDanger": { "$type": "color", "$value": "{bg.danger}", "$description": "Its edge. A brand that makes this button white needs one." },
+    "borderDangerHovered": { "$type": "color", "$value": "{bg.dangerHovered}", "$description": "Its edge under the pointer." },
+    "borderDangerPressed": { "$type": "color", "$value": "{bg.dangerPressed}", "$description": "Its edge while pressed." },
+    "radius": { "$type": "dimension", "$value": "{radius.control}", "$description": "Every button, such as `radius.round` for pills." }
+  },
+  "input": {
+    "$description": "Every input: text, numbers, dates, and the ones that open a list.",
+    "bg": { "$type": "color", "$value": "{bg.default}", "$description": "Behind what people type." },
+    "border": { "$type": "color", "$value": "{border.control}", "$description": "Its edge at rest. Dark enough to find the input by, so at least 3 to 1 on what is behind it." },
+    "borderHovered": { "$type": "color", "$value": "{border.controlHovered}", "$description": "Its edge under the pointer." },
+    "radius": { "$type": "dimension", "$value": "{radius.control}", "$description": "The corners of every input, and of the frame around one with buttons." }
+  },
+  "card": {
+    "bg": { "$type": "color", "$value": "{bg.default}", "$description": "Its fill." },
+    "border": { "$type": "color", "$value": "{border.default}", "$description": "Its edge, which keeps it apart from a page of the same color." },
+    "radius": { "$type": "dimension", "$value": "{radius.surface}", "$description": "Its corners." },
+    "shadow": { "$type": "shadow", "$value": "{shadow.sm}", "$description": "How far it stands off the page." },
+    "padding": { "$type": "dimension", "$value": "{inset.surface}", "$description": "Between its edge and what is in it." }
+  },
+  "dialog": {
+    "bg": { "$type": "color", "$value": "{bg.default}", "$description": "Its fill." },
+    "radius": { "$type": "dimension", "$value": "{radius.surface}", "$description": "Its corners." }
+  },
+  "sidebar": {
+    "bg": { "$type": "color", "$value": "{bg.subtle}", "$description": "Its fill. Unlike the page's, so people see where the page begins." },
+    "border": { "$type": "color", "$value": "{border.default}", "$description": "The line between it and the page." }
+  },
+  "table": {
+    "bgHeader": { "$type": "color", "$value": "{bg.subtle}", "$description": "The row with the names of the columns." },
+    "bgRowHovered": { "$type": "color", "$value": "{bg.subtle}", "$description": "The row under the pointer." },
+    "bgRowSelected": { "$type": "color", "$value": "{bg.neutral}", "$description": "A ticked row. Grey, so badges of any color stand out on it." },
+    "bgRowSelectedHovered": { "$type": "color", "$value": "{bg.neutralHovered}", "$description": "A ticked row under the pointer." }
+  },
+  "tabs": { "$description": "Only a size of its own." },
+  "tooltip": {
+    "bg": { "$type": "color", "$value": "{bg.inverse}", "$description": "Its fill. The opposite of the page, so it stands out on anything." },
+    "fg": { "$type": "color", "$value": "{fg.onInverse}", "$description": "Its text. Has to be easy to read on `bg`." }
+  },
+  "badge": {
+    "radius": { "$type": "dimension", "$value": "{radius.round}", "$description": "Its corners." }
+  },
+  "tag": {
+    "radius": { "$type": "dimension", "$value": "{radius.round}", "$description": "Its corners." }
+  },
+  "calendar": { "$description": "Only a size of its own." },
+  "switch": { "$description": "Only a size of its own." },
+  "list": { "$description": "Only a size of its own." },
+  "kbd": { "$description": "Only a size of its own." }
+}

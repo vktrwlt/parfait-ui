@@ -1,0 +1,38 @@
+# Runs on every pull request, and as the first part of main.yml. Make "check" required for the main branch in GitHub's settings, or it can be ignored.
+name: Check
+on:
+  pull_request:
+  workflow_call:
+
+# A new push to a pull request makes the run before it pointless. On main and next a release may be under way, so that one finishes.
+concurrency:
+  group: check-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Has Microsoft Edge, which the story and accessibility tests open.
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      HUSKY: 0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm format:check
+      # The same tests as `pnpm test`, which also count the lines they reach.
+      - run: pnpm test:coverage
+      # The numbers are on the page of the run, and the reports, line by line, in its files.
+      - if: ${{ !cancelled() }}
+        shell: bash
+        run: node scripts/ci/coverage-summary.mjs >> "$GITHUB_STEP_SUMMARY"
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage
+          retention-days: 14
+          if-no-files-found: ignore

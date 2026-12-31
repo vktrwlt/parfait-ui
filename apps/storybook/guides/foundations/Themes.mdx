@@ -1,0 +1,147 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Preview } from "../../pages/Preview";
+import * as Providers from "../../../../packages/react/src/Provider/Provider.doc.stories";
+import * as Themes from "../../stories/Themes.stories";
+
+<Meta of={Themes} />
+
+# Themes and density
+
+One `Provider` around the app sets light or dark mode, the brand, and how much space components have. The buttons at the top of this window do the same for these pages.
+
+## A switch in your app
+
+```tsx
+const { theme, setTheme, density, setDensity } = useProvider();
+```
+
+Theme is `system`, `light` or `dark`. Density is `compact` for tools people use all day, `normal` for most apps, or `comfortable` for pages with little on them.
+
+## The brand
+
+```tsx
+<Provider brand="kiwi">
+```
+
+An app picks a brand, and leaves it as it is. Without `brand`, it gets the default one. Each works in light and dark, and in each the main button looks nothing like one that deletes.
+
+<Preview of={Providers.Brands} />
+
+The core team makes brands, and [Contributing](?path=/docs/governance-contributing--docs) says how to ask for one.
+
+### Add a brand
+
+One color is enough to start:
+
+```sh
+pnpm brand night-shift 1f2937
+```
+
+This makes `packages/tokens/src/brand/night-shift.tokens.json`, with greys and a main color in light and dark, and lists it in `tokens.resolver.json`. Types, CSS, the button at the top of this window and the tests follow. Say what it looks like in its `$description`, which people read under `Provider`. With `--default`, it is what an app without `brand` gets. To remove one, delete its file and its lines in the resolver.
+
+The build measures every brand again: the contrast of its text, and whether the main button looks like one that deletes, including to people who are color blind.
+
+### Start from a brand guide
+
+A company that already has a brand guide writes it down in one file. Say which color has which job, and leave out what the guide doesn't have. Only `main` is needed:
+
+```json
+{
+  "main": "#0b3d91",
+  "gray": "#64748b",
+  "danger": "#d32f2f",
+  "warning": "#ffb300",
+  "success": "#2e7d32",
+  "info": "#0288d1",
+  "buttons": "quiet-delete",
+  "fonts": { "heading": "Georgia, serif", "body": "Inter" },
+  "headingWeight": 700,
+  "corners": { "control": 4, "surface": 12 },
+  "extra": { "sunset": "#ff7a00", "sand": "#e8d5b7" }
+}
+```
+
+```sh
+pnpm brand acme brand-guide.json
+```
+
+| In the file | What it becomes |
+|---|---|
+| `main` | Links, what is picked, and the main button |
+| `gray` | The tint of all greys. Without it, they take a hint of `main` |
+| `danger`, `warning`, `success`, `info` | Messages, their icons, and the button that deletes |
+| `buttons` | `black-main` or `quiet-delete`, mostly for [a brand that is red](#a-brand-that-is-red) |
+| `fonts`, `headingWeight`, `corners` | The same as [below](#fonts-corners-and-components). The app loads the fonts |
+| `description` | What people read about the brand, under `Provider` |
+| `extra` | Colors for pictures, charts and marketing, the same in every brand. Use one through [a token of your own](?path=/docs/product-patterns-your-own-tokens--docs) |
+
+- **Each color gets lighter and darker steps,** and the command says which step is exactly your color. When text couldn't be read on it, it says what the color became, and why.
+- **A guide with several main colors needs one for the app.** Take the one that people should see on the main button. The others are `extra`.
+- **A mistake changes nothing.** The command lists all of them, and writes only when there is none.
+- **An agent can fill it in** from a PDF. Compare every color with the guide yourself, because a wrong one can still pass every check.
+
+For several brands, give each its name, and say which one is the default. Then the command needs only the file:
+
+```json
+{
+  "default": "acme",
+  "brands": {
+    "acme": { "main": "#0b3d91" },
+    "acme-kids": { "main": "#14b8a6" }
+  }
+}
+```
+
+### A brand that is red
+
+A main button in red, orange or yellow looks like the one that deletes, so one of the two has to look different. Which one depends on what your products do:
+
+| | `black-main` | `quiet-delete` |
+|---|---|---|
+| **Main button** | Black, and white in dark mode | Your color |
+| **Button that deletes** | Solid red | White with red text, and solid nowhere |
+| **Your color is on** | Links, and what is picked | The same, and the main button |
+| **Choose it when** | People delete often, or it can't be undone | People rarely delete, or have to confirm it first |
+
+```sh
+pnpm brand chili e2231a --buttons quiet-delete
+```
+
+Any other color can have these too, such as a blue brand with black buttons. The brand's file then says what each button follows, so you can change it further.
+
+In a red brand, errors look much like links and what is picked. The words of an error and its icon have to say it, so look at a form with both before you decide.
+
+### Fonts, corners and components
+
+A brand can also set these, in the same file. Leave out what stays the same.
+
+```json
+{
+  "font": {
+    "$type": "fontFamily",
+    "heading": { "$value": ["Georgia", "serif"] }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": { "$value": { "value": 12, "unit": "px" } }
+  },
+  "button": {
+    "radius": { "$type": "dimension", "$value": "{radius.round}" }
+  }
+}
+```
+
+| What | Which |
+|---|---|
+| Fonts | `font.body`, `font.heading`, `font.mono` and `fontWeight.heading`. The app loads the font files |
+| Letters of titles | `letterSpacing`, for a font that is wider or closer than ours |
+| Corners | `radius.mark`, `radius.item`, `radius.control` and `radius.surface`, from small to large |
+| One component | Any [component token](?path=/docs/foundations-tokens--docs) that isn't a size. It points at a token with a purpose, so it works in dark mode by itself |
+
+The steps of space and size, and what a color means, are the same in every brand. So a page made for one still fits in another.
+
+## One section
+
+Put a `Provider` around it, or `data-theme`, `data-brand` or `data-density` on any element. What opens from it, such as a menu, follows along.
+
+<Preview of={Themes.ForcedSections} />

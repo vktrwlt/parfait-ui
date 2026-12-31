@@ -1,0 +1,64 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Tokens } from "../../pages/Tokens";
+import { Distances } from "../../pages/Distances";
+import { Preview } from "../../pages/Preview";
+import * as Spacing from "../../stories/Spacing.stories";
+import * as Stacks from "../../../../packages/react/src/Stack/Stack.doc.stories";
+
+<Meta of={Spacing} />
+
+# Spacing
+
+Distance shows what belongs together. The closer two things are, the more they look like one. `Form`, `Dialog` and the other components use these distances by themselves.
+
+## Between things
+
+From near to far. Switch the density in the toolbar to see the sizes change.
+
+<Distances />
+
+In a layout, give `Stack`, `Grid` or `Card` a gap by name: `gap="inline"`. Names follow the density. A number, such as `gap={4}`, is an exact size: steps of 4px.
+
+## Text to read
+
+An article is `Stack`s inside each other, with a gap for each distance. The closer the heading, the clearer what it belongs to.
+
+- **`section`** between sections, and **`subsection`** above a smaller heading inside one.
+- **`heading`** between a section's heading and its text. A title with one line under it, such as in a card, is `title`.
+- **`points`** between the points of a list. `List` does this by itself.
+- **`paragraphs`** between paragraphs: as much as the size of the text, or 0.75 times that in compact and 1.25 times in comfortable. With less, paragraphs run together. With more, they no longer look like one text.
+
+Every line in `Text`, `Heading` and `List` is a whole number of 4px steps high, so text of any size stays in step with the gaps.
+
+<Preview of={Stacks.Article} />
+
+## What opens
+
+A list, menu, calendar, popover or tooltip opens 8px from what it belongs to, at every density. That leaves room for the focus ring, so they read as two things. A submenu stays against its menu, and a right-click menu opens at the pointer.
+
+## Inside a component
+
+A component uses `inset` and `gap`, never a step of the scale. A card uses `inset.surface`, not "24px", so another value for `inset.surface` in the token files changes every card and dialog at once. [Architecture](?path=/docs/foundations-architecture--docs) says how the tiers fit together.
+
+## Why 4px
+
+Every distance, height and line of text is counted in 4px.
+
+- **It is fine enough.** With steps of 8px there would be nothing between 8 and 16, and the parts of a button, a tag or a menu need just that.
+- **It is coarse enough.** With steps of 1px, everyone picks a slightly different number, and nearly the same looks like a mistake.
+- **Text fits it.** Text of 16px has lines of 24px, so four units and six. Text beside an icon, a button or another column stays in line with it.
+- **It stays sharp.** Many screens show everything at 125, 150 or 175%. Then 4px becomes 5, 6 or 7 whole pixels, where 2px often ends between two and blurs.
+
+The scale leaves steps out as it grows: 16, 20, 24, then 32. Each is at least a fifth larger than the one before, because people see the difference between 8 and 12, and not between 80 and 84. The half steps, 2, 6 and 10px, are only for the small space inside things.
+
+## Why these distances
+
+People see things that are close as one group, before they read a word. So what matters is how two distances compare, not the size of each.
+
+- **A label is four times closer to its input than to the field above it,** at every density. Nobody wonders which input it names.
+- **Buttons side by side are as far apart as their focus rings need.** They read as one group, and the ring around one never touches the next.
+- **The buttons that finish a form are as far below it as its sections are apart.** They belong to the whole form, not to its last field.
+- **Rows that fill in keep a small gap.** Without it, a hovered row and the picked one beside it become one shape.
+- **Density changes the size, not the order.** What is closer in compact is closer in comfortable too, so a page keeps its meaning.
+
+<Tokens groups={["gap", "inset", "space"]} />

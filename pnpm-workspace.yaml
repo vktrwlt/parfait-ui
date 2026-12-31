@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+  - apps/*
+onlyBuiltDependencies:
+  - esbuild
+# Flat node_modules: the default nested layout can exceed Windows' 260-character path limit.
+nodeLinker: hoisted

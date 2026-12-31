@@ -1,0 +1,66 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import sla from "../../sla.json";
+
+<Meta title="Governance/Support" />
+
+# Support
+
+Where to ask, what to send, and how soon you get an answer. The times are a proposal until your company agrees: [Make it yours](?path=/docs/getting-started-make-it-yours--docs) lists what to decide.
+
+## Where to go
+
+| You have | Go to |
+|---|---|
+| **A question** | These pages, or [your AI agent](?path=/docs/getting-started-for-ai-agents--docs). Then the shared channel, where others can read the answer too |
+| **A screen you are not sure about** | The open hour, once a week. Bring it unfinished |
+| **Something that is wrong** | An issue in this repo |
+| **Something that is missing** | [Contributing](?path=/docs/governance-contributing--docs) |
+| **A security problem** | The core lead, in private. Not the channel, and not an issue |
+
+Ask there rather than asking one person you know. That person may be away, and nobody else learns from the answer.
+
+## What to send
+
+```md
+**What happens:** and what should happen
+**Where:** the component, its props, and the version of `@parfait-ui/react`
+**With what:** browser, device, keyboard or screen reader, brand, mode and density
+**Who it stops:** how many people, and whether there is a way around it
+**Try it:** the smallest code that shows it, or the story where it happens
+```
+
+## How soon
+
+The level of a problem depends on what it does to people, not on who asks. A first answer says that someone has read it, which level it has and what comes next. The fix comes after that.
+
+| Level | It means | First answer | After that |
+|---|---|---|---|
+| **Stops people** | Nobody can do a task, or people who use a keyboard or a screen reader can't. Also any security problem | {sla.support.stopsPeople.firstAnswer} | Someone keeps working on it until a patch with the fix is out |
+| **In the way** | Something is wrong, and there is a way around it | {sla.support.inTheWay.firstAnswer} | Fixed within {sla.support.inTheWay.fix}, or you get a date if it takes longer |
+| **Small** | Few people notice it | {sla.support.small.firstAnswer} | It is added to the plan, or turned down with a reason |
+
+These are the longest times, not the usual ones. Working days are those of the core team.
+
+### While you wait for the fix
+
+It depends on when it broke:
+
+- **It came with an update:** go back to the last version that worked, even if that is a few patches or minors ago, and send the issue. Write that version in `package.json` without `^`, or the next install brings the mistake back. Don't go back past a fix for security.
+- **It was always there:** no older version helps. Ask in the issue for a way around it.
+
+The system itself doesn't go back. Other apps already use what is new in that version, so the mistake is fixed in the next patch. Then put the `^` back, and update.
+
+Nobody on the core team is on call at night. For a mistake that came with an update, going back is quicker than any fix.
+
+## What the core team doesn't do
+
+- **Fix an older major.** [Releases](?path=/docs/governance-releases--docs) says why.
+- **Fix a product's own patterns, packages or copies.** Their owner does.
+- **Build a product's screen.** But it will look at yours with you, and say what would fit.
+
+## For the core team
+
+- **One person each week answers,** so the others can work. That person reads everything new each morning.
+- **The same question three times** means that something is missing from these pages. Add it, and answer with the link.
+- **Promise what you can keep in a bad week,** when someone is ill and a major is coming. A short time that is often missed is worth less than a longer one that isn't. The times on all these pages are in `apps/storybook/sla.json`, so change one there. Shorten it when you have kept it for three months.
+- **Close nothing without a reason,** and say what would change the answer.

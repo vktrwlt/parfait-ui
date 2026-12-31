@@ -1,0 +1,13 @@
+/* What parfait-css has to find, and what it leaves alone. --parfait-bg-subtle: red; */
+:root {
+  --parfait-bg-primary: red;
+  --orders-planner-bg-shift: var(--parfait-bg-subtle);
+}
+.shift { background: var(--parfait-bg-subtle); }
+.section { --parfait-card-radius: 0; --parfait-gap-content: 0 }
+
+/* A registered one, too. */
+@property --parfait-bg-page {
+  syntax: "<color>";
+}
+.after::before { content: "https://example.com"; color: var(--parfait-fg-muted, red); }

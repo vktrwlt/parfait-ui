@@ -1,0 +1,94 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import sla from "../../sla.json";
+
+<Meta title="Governance/How it is run" />
+
+# How it is run
+
+Who owns what, who decides, and what each side promises. It is a proposal until your company agrees: [Make it yours](?path=/docs/getting-started-make-it-yours--docs) lists what to decide first. A central core team owns the system. Product teams contribute to it, and own what they build for themselves or share with each other.
+
+Three rules are behind every decision:
+
+1. **Core serves many products,** never one.
+2. **Whoever publishes something maintains it.**
+3. **Products depend on Parfait UI.** Parfait UI never depends on a product.
+
+The system is for web apps made with React. Other apps, such as those for phones, can take the colors and sizes from the [token files](?path=/docs/foundations-architecture--docs), which many tools can read. They have no components here.
+
+## Two speeds
+
+Products and the system change at a different pace, on purpose. Most rules here follow from that.
+
+| What differs | A product | The system |
+|---|---|---|
+| **Changes when** | User tests, surveys or numbers say so | The need is clear, and the idea has stopped changing |
+| **Tries things with** | A/B tests, and flags that show a feature to some people | An experimental component, in a real app |
+| **When something is wrong** | The team turns it off the same day | Every app that uses it has to update |
+| **Takes something away** | By releasing the new screen | In a major version, after apps have moved off it |
+
+A product has no steps for a breaking change to its screens, because no other code depends on them. It is different for what others do depend on: an API, a package for another product, or a phone app that people are slow to update. Those need a notice and time to move too.
+
+So what is still being tried stays in the product, where it can change every day. It comes here when it has stopped changing.
+
+## Who does what
+
+| Role | Responsible for |
+|---|---|
+| **Core lead** | The last word when people disagree, and the date of each major version |
+| **Core team** | The design, code, accessibility, releases, reviews and support of the system |
+| **Product contact** | One person in each product. Reads the notices, makes sure the updates happen, and says what the team needs |
+| **Contributor** | Proposing a change, and building it with the core team |
+| **Product team** | Its own components, patterns, packages and updates |
+
+The contacts meet the core team once a month, for half an hour: what is coming, what will go, and what is in the way. A core team can't know a hundred teams, but it can know their contacts.
+
+## Who owns what
+
+| What | Where it lives | Who owns it | Does the core team approve it? |
+|---|---|---|---|
+| Components and their props | Here | Core team | Yes |
+| Brands, the palette and the system's tokens | Here | Core team | Yes |
+| Experimental components | Here | Core team, with the team that proposed it | Yes |
+| [Tokens of your own](?path=/docs/product-patterns-your-own-tokens--docs) | The product | Product team | No |
+| [Patterns and packages that products share](?path=/docs/product-patterns-share-between-products--docs) | The product | The team that publishes it | No |
+| A pattern in the sidebar of this Storybook | One line here | Product team | Only that it has an owner, a status and a purpose |
+
+"No" doesn't mean there are no rules. A product leaves the theme as it is, and its code passes the same lint, contrast and accessibility checks.
+
+## What each side promises
+
+**A product team:**
+
+- Moves off what will be removed, once the notice is out.
+- Keeps to the current major version, within its own SLA. Older ones get no fixes. [Releases](?path=/docs/governance-releases--docs) says why.
+- Picks one of the brands, and leaves it unchanged.
+- Names a contact, and an owner for everything it shares.
+- Checks the accessibility of its own pages. [Accessibility](?path=/docs/foundations-accessibility--docs) says what is left for it.
+
+**The core team:**
+
+- Fixes the current version without waiting for a release day.
+- Says {sla.majors.notice} ahead what will be removed, and gives a script that updates apps.
+- Counts who still uses it, helps them move, and removes it only then.
+- Answers questions, mistakes and proposals in time, with the reason. [Support](?path=/docs/governance-support--docs) and [Contributing](?path=/docs/governance-contributing--docs) say how soon.
+- Maintains everything it takes in.
+
+## When a rule doesn't fit
+
+With many products, one always has a good reason. An exception is fine when it is written down as an issue in this repo, with the reason, the person responsible for it, and the day it ends, at most {sla.exceptions.atMost} away.
+
+On that day, look at it again. If three products have the same exception, the rule is wrong, so change the rule. Two things never get an exception: text that people can't read, and a component that can't be used with a keyboard.
+
+## When people disagree
+
+The core lead decides, and the reason goes in [Decisions](?path=/docs/governance-decisions--docs), so nobody has to argue it twice. Whoever has something new to say can ask again.
+
+## Through the year
+
+| When | What | More in |
+|---|---|---|
+| Every week | An open hour, and one person who answers questions | [Support](?path=/docs/governance-support--docs) |
+| Every month | Meet the contacts, and go through the patterns that products share | [Share between products](?path=/docs/product-patterns-share-between-products--docs) |
+| Every three months | Go through what apps use, and choose whom to help | [Adoption](?path=/docs/governance-adoption--docs) |
+| After {sla.experimental.atMost} as experimental | Take the component in, or remove it | [Contributing](?path=/docs/governance-contributing--docs) |
+| Every year | A major version, if anything is ready to go. Read these rules again, and change what didn't work | [Releases](?path=/docs/governance-releases--docs) |

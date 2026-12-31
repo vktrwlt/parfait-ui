@@ -1,0 +1,46 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Accessibility" />
+
+# Accessibility
+
+What the components do for people with a disability, and what is left for each product. The aim is [WCAG 2.2](https://www.w3.org/TR/WCAG22/), level AA, for both. Good components don't make a good page by themselves: most of what stops people is in the words, the order and the steps.
+
+## Who does what
+
+| | The system | Your product |
+|---|---|---|
+| **Keyboard** | Every component works with it, and shows where the focus is | The order makes sense over the whole page, and each step can be done |
+| **Screen readers** | Role, state and changes of each component | Its name: `label`, `title`, `alt`, and `aria-label` for an icon alone |
+| **Structure** | A `Heading` with the level you give it | One `h1`, no level left out, and a title for each page |
+| **Color** | Contrast of every pair, in each brand and mode | [Tokens of your own](?path=/docs/product-patterns-your-own-tokens--docs), pictures and charts, and never color alone |
+| **Mistakes** | The message is tied to its input, and read out | Words that say how to fix it |
+| **Touch** | At least 24px to press, and mostly 44px | Nothing that only shows on hover |
+| **Motion** | Stops for people who ask for less | The same for your own |
+| **Time** | A toast waits while people are on it | Time limits that can be made longer |
+
+Each component's page has its keys, and what it leaves to you, under "Accessibility".
+
+## How the system is checked
+
+- **While building:** the contrast of each pair of colors, in every brand, light and dark.
+- **In every story:** all rules of [axe](https://github.com/dequelabs/axe-core) but one, in light and dark, and with what the first button opens. The one left out is about whole pages.
+- **In unit tests:** keys, focus and names.
+
+**Not done yet:** automatic checks find only some of the problems. Before your first release, ask people who use a screen reader, voice control or high zoom every day to try the components, and write down what they find.
+
+## Check your product
+
+Before each release of something new:
+
+1. **Put the mouse away.** Do the whole task with Tab, Enter, Space, Escape and the arrow keys.
+2. **Listen to it** once, from start to end: NVDA on Windows, VoiceOver on a Mac or an iPhone, TalkBack on Android.
+3. **Zoom to 400%,** and see that nothing is cut off or gone.
+4. **Run axe on the page** in your own tests. That includes the rule about whole pages.
+5. **Make a mistake on purpose,** and see whether you learn how to fix it.
+
+## When something is wrong
+
+A component that doesn't work with a keyboard or a screen reader is as serious as one that nobody can use. Report it at the highest level in [Support](?path=/docs/governance-support--docs).
+
+Customers and public buyers often ask for an accessibility report. That is always about one product, as people use it. What is true of the components goes into it, and doesn't replace trying the product.

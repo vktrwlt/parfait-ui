@@ -1,0 +1,90 @@
+{
+  "$description": "Tier 2. What it means, on any component: what is the same in every mode and density. The colors are in `theme`, the spacing in `density`.",
+  "radius": {
+    "$type": "dimension",
+    "$description": "Rounded corners. Prefer the names by purpose: item, control, surface.",
+    "mark": { "$value": { "value": 4, "unit": "px" }, "$description": "Tiny things: a checkbox, a key of the keyboard, the ring around a link in a trail." },
+    "item": { "$value": "{radius.sm}", "$description": "What stands inside something with a larger corner: a row in a menu, a button inside an input." },
+    "control": { "$value": "{radius.md}", "$description": "What people press or type in, and messages. The one to start with. For what holds other things, use `surface`." },
+    "surface": { "$value": "{radius.lg}", "$description": "What holds other things: a card, a dialog, a menu, a table." },
+    "round": { "$value": "{radius.full}", "$description": "Pills and circles: a badge, a tag, an avatar, a switch." }
+  },
+  "width": {
+    "$type": "dimension",
+    "$description": "How wide a thing may get. As a prop: `maxWidth=\"sm\"`.",
+    "xs": { "$value": { "value": 280, "unit": "px" }, "$description": "A few words, or a list of links: a tooltip, a hover card, a sidebar." },
+    "sm": { "$value": { "value": 400, "unit": "px" }, "$description": "One thing at a time: a short form, a small dialog, a menu, a drawer, a toast." },
+    "md": { "$value": { "value": 560, "unit": "px" }, "$description": "Lines that are easy to read: a dialog, an article." },
+    "lg": { "$value": { "value": 720, "unit": "px" }, "$description": "A large dialog, or a page with one column." },
+    "xl": { "$value": { "value": 1024, "unit": "px" }, "$description": "A page with columns." }
+  },
+  "opacity": {
+    "$type": "number",
+    "$description": "How much of something shows, from 0 to 1.",
+    "disabled": { "$value": 0.5, "$description": "What can't be used now. Fade the outer part only: what stands inside would fade twice, and can hardly be seen." }
+  },
+  "zIndex": {
+    "$type": "number",
+    "$description": "What stands over what, when two things are in the same place. Menus, lists and popovers need none: they open over all of these.",
+    "sticky": { "$value": 10, "$description": "A part of a page that stays in view while the rest scrolls: the title of a section, a toolbar, a bar with totals." },
+    "header": { "$value": 20, "$description": "The bar at the top of an app. It stands over what is `sticky`, which goes under it." },
+    "dialog": { "$value": 100, "$description": "A dialog or a drawer, with what darkens the page behind it. Our components set it." },
+    "toast": { "$value": 200, "$description": "A message that has to be seen, also over a dialog. Our components set it." }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "$description": "A brand can give titles a font of their own. The app loads it.",
+    "body": { "$value": ["system-ui", "-apple-system", "Segoe UI", "sans-serif"], "$description": "Everything but titles and code." },
+    "heading": { "$value": "{font.body}", "$description": "Titles. The same as `body` until a brand sets it." },
+    "mono": { "$value": ["ui-monospace", "Cascadia Mono", "Consolas", "Menlo", "monospace"], "$description": "Code." }
+  },
+  "fontSize": {
+    "$type": "dimension",
+    "$description": "Text sizes by role: the three `display` sizes for marketing pages only, `headline` for a page title or a big number, `titleLarge` for a section, `title` for a card, `titleSmall` for something small, `bodyLarge` for an introduction, `body` for most text, `label` for labels and help text. `Text` and `Heading` pick them for you.",
+    "displayLarge": { "$value": { "value": 4, "unit": "rem" }, "$description": "Marketing: the opening line of a page. The three `display` sizes get smaller on narrow screens." },
+    "display": { "$value": { "value": 2.75, "unit": "rem" }, "$description": "Marketing: the title of each part of the page." },
+    "displaySmall": { "$value": { "value": 2, "unit": "rem" }, "$description": "Marketing: the title of something inside a part, such as one benefit." },
+    "headline": { "$value": { "value": 1.75, "unit": "rem" }, "$description": "The title of a page, or a number that matters most." },
+    "titleLarge": { "$value": { "value": 1.375, "unit": "rem" }, "$description": "The title of a section." },
+    "title": { "$value": { "value": 1.125, "unit": "rem" }, "$description": "The title of a card, a dialog or a smaller section. Also the text of large controls." },
+    "titleSmall": { "$value": { "value": 1, "unit": "rem" }, "$description": "The title of something small, such as a month or a question that opens." },
+    "bodyLarge": { "$value": { "value": 1.25, "unit": "rem" }, "$description": "An introduction: a few lines that open a page or an article." },
+    "body": { "$value": { "value": 1, "unit": "rem" }, "$description": "Most text, and what people type or press." },
+    "label": { "$value": { "value": 0.875, "unit": "rem" }, "$description": "Labels, help text, captions and table headers." }
+  },
+  "fontWeight": {
+    "$type": "fontWeight",
+    "$description": "How heavy text is. Show rank with size and space first.",
+    "regular": { "$value": 400, "$description": "Text to read." },
+    "bold": { "$value": 600, "$description": "Labels, buttons, small titles, and a word that matters inside a text. For a title in `font.heading`, use `heading`." },
+    "heading": { "$value": 600, "$description": "Titles in `font.heading`. A brand can change it to fit its font." }
+  },
+  "lineHeight": {
+    "$type": "number",
+    "$description": "How far apart lines are, as a part of the text's size. `Text` and `Heading` pick one for you.",
+    "text": { "$value": 1.5, "$description": "Text that may take several lines." },
+    "control": { "$value": 1.25, "$description": "The one line of a button, a tab or a badge. For text that wraps, use `text`." },
+    "heading": { "$value": 1.25, "$description": "Titles. Closer than `text`, so two lines still read as one title." },
+    "display": { "$value": 1.125, "$description": "Marketing: the `display` sizes. The larger the text, the closer its lines." }
+  },
+  "letterSpacing": {
+    "$type": "number",
+    "$description": "How much closer the letters of a title stand, as a part of the text's size. Smaller text keeps the spacing of its font. `Heading` picks one for you, and a brand can change them to fit its font.",
+    "title": { "$value": -0.01, "$description": "Titles in `fontSize.title`." },
+    "titleLarge": { "$value": -0.015, "$description": "Titles in `fontSize.titleLarge`." },
+    "headline": { "$value": -0.02, "$description": "Titles in `fontSize.headline`." },
+    "display": { "$value": -0.025, "$description": "Marketing: all three `display` sizes. The larger the text, the closer its letters." }
+  },
+  "duration": {
+    "$type": "duration",
+    "$description": "How long a change takes. Stop it for people who ask for less motion.",
+    "popup": { "$value": { "value": 100, "unit": "ms" }, "$description": "A menu, a popover or a tooltip that fades in or out." },
+    "state": { "$value": { "value": 120, "unit": "ms" }, "$description": "Hovered, pressed or picked. The one to start with." },
+    "move": { "$value": { "value": 150, "unit": "ms" }, "$description": "What moves, turns or changes size: a dialog, a drawer, an arrow, a sidebar that folds." }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "$description": "How a change speeds up and slows down.",
+    "standard": { "$value": [0, 0, 0.58, 1], "$description": "Every change, with any `duration`. It starts fast and ends slowly, so it feels like an answer to the press." }
+  }
+}

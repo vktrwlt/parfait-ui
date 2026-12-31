@@ -1,0 +1,107 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "version": "2025.10",
+  "sets": {
+    "primitive": {
+      "sources": [
+        {
+          "$ref": "primitive.tokens.json"
+        }
+      ]
+    },
+    "semantic": {
+      "sources": [
+        {
+          "$ref": "semantic.tokens.json"
+        }
+      ]
+    },
+    "component": {
+      "sources": [
+        {
+          "$ref": "component.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "brand": {
+      "description": "Its greys and main color, and any font, corner or component it changes",
+      "contexts": {
+        "grape": [
+          {
+            "$ref": "brand/grape.tokens.json"
+          }
+        ],
+        "kiwi": [
+          {
+            "$ref": "brand/kiwi.tokens.json"
+          }
+        ],
+        "blueberry": [
+          {
+            "$ref": "brand/blueberry.tokens.json"
+          }
+        ]
+      },
+      "default": "grape"
+    },
+    "theme": {
+      "description": "Light or dark mode",
+      "contexts": {
+        "light": [
+          {
+            "$ref": "theme/light.tokens.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "theme/dark.tokens.json"
+          }
+        ]
+      },
+      "default": "light"
+    },
+    "density": {
+      "description": "How much space components have",
+      "contexts": {
+        "compact": [
+          {
+            "$ref": "density/compact.tokens.json"
+          }
+        ],
+        "normal": [
+          {
+            "$ref": "density/normal.tokens.json"
+          }
+        ],
+        "comfortable": [
+          {
+            "$ref": "density/comfortable.tokens.json"
+          }
+        ]
+      },
+      "default": "normal"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/primitive"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    },
+    {
+      "$ref": "#/sets/semantic"
+    },
+    {
+      "$ref": "#/sets/component"
+    },
+    {
+      "$ref": "#/modifiers/brand"
+    },
+    {
+      "$ref": "#/modifiers/density"
+    }
+  ]
+}

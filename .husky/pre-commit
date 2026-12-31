@@ -1,0 +1,3 @@
+# The lint rules are ours, so they are built first. That takes a moment the first time only.
+pnpm exec turbo run build --filter=@parfait-ui/eslint-plugin --output-logs=errors-only
+pnpm exec lint-staged

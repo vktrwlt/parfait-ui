@@ -1,0 +1,19 @@
+# The branch gh-pages holds what GitHub Pages shows: Storybook of the main branch, and one folder for each open pull request.
+name: Put Storybook on GitHub Pages
+description: Puts a built Storybook in a folder of the site, or takes the folder away
+inputs:
+  folder:
+    description: Such as pr-12. Leave it out for the site itself
+    default: ""
+  source:
+    description: The built Storybook. Leave it out to take the folder away
+    default: ""
+runs:
+  using: composite
+  steps:
+    - run: bash "$GITHUB_ACTION_PATH/publish.sh"
+      shell: bash
+      env:
+        FOLDER: ${{ inputs.folder }}
+        SOURCE: ${{ inputs.source }}
+        REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git

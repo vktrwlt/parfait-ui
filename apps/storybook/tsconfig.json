@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "declaration": false,
+    "types": ["vite/client"]
+  },
+  "include": ["*.ts", "manifest", "stories", "utils", "../../packages/react/src/**/*.stories.tsx", "pages", ".storybook/**/*"]
+}

@@ -1,0 +1,62 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { AllIcons } from "../../pages/AllIcons";
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+Every product uses the same icon for the same thing. They come from `@parfait-ui/icons`, a thin layer around [Lucide](https://lucide.dev): our names, sizes and rules on top, their drawings underneath. An app loads only the icons it names.
+
+```sh
+npm install @parfait-ui/icons
+```
+
+```tsx
+import { IconBell, IconStar } from "@parfait-ui/icons";
+
+<IconBell size="sm" />
+<IconStar size="lg" aria-label="Favorite" />
+```
+
+## Size
+
+| Size | Compact | Normal | Comfortable | For |
+|---|---|---|---|---|
+| None | As text | As text | As text | Inside a component, such as a `Button`, which sets it |
+| `sm` | 16px | 16px | 20px | Beside text |
+| `md` | 20px | 20px | 24px | A message |
+| `lg` | 24px | 24px | 28px | Alone, such as beside a headline |
+| `xl` | 28px | 32px | 36px | The picture of a page with nothing on it yet |
+
+Lines are about 1.5px wide up to `lg`, and 2px at `xl`. Drawn at one width and then made smaller, they would fade away beside text.
+
+## Color and name
+
+- **Color:** an icon has the color of the text around it. To change it, color the text or its place, never the icon alone with a raw color.
+- **Beside text it is silent.** Screen readers skip it, because the words already say it.
+- **Alone it needs a name.** In a button, give the button an `aria-label`. Outside of one, give the icon itself an `aria-label`.
+
+## All icons
+
+Press one to copy its import.
+
+<AllIcons />
+
+## Use another set
+
+These icons are an example of how a set works in the system. Which one you use is up to your company and its products. [Decisions](?path=/docs/governance-decisions--docs) has the reason. Apps and components only know our names, so a swap changes nothing in them:
+
+1. **Install the other set** in `packages/icons` and `packages/react`, in place of `lucide-react`. Any set works whose icons are React components that take what an `<svg>` does, and so do files of your own turned into such components.
+2. **Change what stands behind each name** in `packages/icons/src/index.ts`, such as `icon(Search)` to `icon(FaMagnifyingGlass)`. It is the only file that names them.
+3. **Take `strokeWidth` out** of `packages/icons/src/icon.tsx` when the new icons are filled shapes and not lines. Name the new set in `packages/icons/rolldown.config.mjs`.
+4. **Look at all of them here,** at each size.
+
+Our components draw these, so keep their names: `IconArrowDown`, `IconArrowUp`, `IconCalendar`, `IconCheck`, `IconChevronDown`, `IconChevronLeft`, `IconChevronRight`, `IconChevronsUpDown`, `IconCircleAlert`, `IconCircleCheck`, `IconCopy`, `IconInfo`, `IconMinus`, `IconPanelLeft`, `IconPlus`, `IconSearch`, `IconTriangleAlert` and `IconX`. The examples here use a few more, and `pnpm typecheck` names any that are missing.
+
+## Add an icon
+
+The list is short on purpose. It has what most apps need: moving around, common actions, status, files, people, messages and dates. An icon that only one product needs, such as a rocket or a wrench, stays with that product, which takes it from `lucide-react`. When a second product needs it too, add it here.
+
+1. **Look for one that already means it.** Two icons for one thing are worse than one that fits a little less.
+2. **Add a line** to `packages/icons/src/index.ts`, with our name and [the one of Lucide](https://lucide.dev/icons).
+3. **Look at it here,** at each size.

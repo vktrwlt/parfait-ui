@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 160,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "**/*.md",
+    "**/*.mdx",
+    "packages/tokens/src/**",
+    "packages/react/docs/**",
+    "packages/mcp/data.json",
+    "**/__screenshots__/**",
+    "packages/lint/tests/fixtures/**"
+  ]
+}

@@ -1,0 +1,54 @@
+# Puts the Storybook of each pull request on GitHub Pages, with a link in a comment, and takes it away when the pull request closes.
+# Does nothing until GitHub Pages is switched on. "Governance/Work on the system" in Storybook says how.
+name: Preview
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+concurrency:
+  group: preview-${{ github.event.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  storybook:
+    # A pull request from a fork may not write here.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: read
+      pull-requests: write
+    env:
+      HUSKY: 0
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: pages
+        run: |
+          if url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null); then
+            echo "url=${url%/}/pr-$NUMBER/" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::GitHub Pages is off, so there is no preview."
+          fi
+      - if: steps.pages.outputs.url && github.event.action != 'closed'
+        uses: ./.github/actions/setup
+      - if: steps.pages.outputs.url && github.event.action != 'closed'
+        run: pnpm build:storybook
+      - if: steps.pages.outputs.url
+        uses: ./.github/actions/pages
+        with:
+          folder: pr-${{ github.event.number }}
+          source: ${{ github.event.action != 'closed' && 'apps/storybook/dist' || '' }}
+      - if: steps.pages.outputs.url && github.event.action != 'closed'
+        run: |
+          gh pr comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none \
+            --body "**[Open Storybook with these changes]($URL)**. A minute after each push it shows the newest: ${SHA:0:7}."
+        env:
+          URL: ${{ steps.pages.outputs.url }}
+          SHA: ${{ github.event.pull_request.head.sha }}

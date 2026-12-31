@@ -1,0 +1,234 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Getting started/Installation" />
+
+# Installation
+
+How a product team uses the system in the app it is building. The app stays in its own code, and installs one published package, `@parfait-ui/react`, with components, styles and types in it. [Icons](?path=/docs/foundations-icons--docs) are a second one, `@parfait-ui/icons`. Two more help while building: the [lint rules](#catch-mistakes-while-typing), and a [lookup server for AI agents](?path=/docs/getting-started-for-ai-agents--docs). All have the same version.
+
+## What it needs
+
+| | From version |
+|---|---|
+| React | 19 |
+| Chrome and Edge | 123 |
+| Firefox | 121 |
+| Safari, including on iPhone | 17.5 |
+
+It needs no styling plugin. In an older browser, colors are missing, because one value holds both light and dark mode. Some build tools rewrite that value for older browsers. If people still use your app in one, try the finished app there before you decide.
+
+## Add the package
+
+```sh
+npm install @parfait-ui/react @parfait-ui/icons
+```
+
+If your company has a private registry, the app needs one line in `.npmrc` first, with the address of that registry:
+
+```ini
+@parfait-ui:registry=https://npm.example.com
+```
+
+**Not built yet:** the packages aren't published. Until they are, the core team can [give you files to install](?path=/docs/governance-work-on-the-system--docs).
+
+## Add the Provider
+
+Load the styles once, and put one `Provider` around the whole app. It sets light or dark mode, the brand, how much space components have, and the language:
+
+```tsx
+import "@parfait-ui/react/styles.css";
+import { Provider, Toaster } from "@parfait-ui/react";
+
+<Provider defaultTheme="system" defaultDensity="normal">
+  <App />
+  <Toaster />
+</Provider>
+```
+
+The page also needs this line, or phones show the desktop layout:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+```
+
+The styles set the page's background, text color and font, and remove the margin around the page. [Themes and density](?path=/docs/foundations-themes-and-density--docs) has the brands, and a switch for people.
+
+### Keep dialogs on top
+
+Put this in the app's CSS, with the element that React renders into:
+
+```css
+#root { isolation: isolate; }
+```
+
+Dialogs, menus and messages are placed outside of it. So nothing in the app covers them, however high the `z-index` of an old style or another library is. For your own sticky header, [Shape and depth](?path=/docs/foundations-shape-and-depth--docs) has names.
+
+### If the app already has styles
+
+An app's own CSS wins over ours, so an old rule such as `button { padding: 0 }` would restyle every `Button`. Put the old files in a layer, and name that layer before ours. This has to be the first CSS that the app loads:
+
+```css
+/* app.css */
+@layer legacy, parfait;
+@import "./old.css" layer(legacy);
+```
+
+Take `!important` out of old rules for buttons, inputs, links and headings, because that still wins. Then change a whole screen at a time: two kinds of buttons on one page look like a mistake.
+
+## Use a component
+
+```tsx
+import { Button, Dialog, Field } from "@parfait-ui/react";
+
+<Dialog
+  trigger={<Button>Rename</Button>}
+  title="Rename project"
+  onSubmit={save}
+  actions={<>
+    <Button appearance="ghost" slot="close">Cancel</Button>
+    <Button type="submit">Save</Button>
+  </>}
+>
+  <Field label="Name" name="name" isRequired />
+</Dialog>
+```
+
+A page that uses only a few can load each by itself, which starts faster while you work on it:
+
+```tsx
+import { Button } from "@parfait-ui/react/button";
+import { DatePicker } from "@parfait-ui/react/date-picker";
+```
+
+Pick one way for the whole app. The finished app is the same size either way.
+
+Four things that are the same everywhere:
+
+- One component does the whole job. Text goes in props such as `label`, `title` and `description`, choices in `options`, and lists in `items`. Parts such as `Dialog.Title` are a last resort, and each component's page says when you need them.
+- `value`, `onChange`, `isRequired` and `isInvalid` go on the component itself. `onChange` receives the value, not an event.
+- States start with `is`: `isDisabled`, `isPending`, `isSelected`.
+- Buttons use `onPress`, not `onClick`.
+
+## The first moment
+
+Set the mode, brand and density on the `Provider` only. When a server renders the page, they are right from the first moment, before any code has run.
+
+`<html>` needs just the language, and `dir="rtl"` when it reads from right to left. Give `Provider` the same `locale`, because a server doesn't know what people have set on their device. In Next.js, this is `app/layout.tsx`:
+
+```tsx
+import "@parfait-ui/react/styles.css";
+import { Provider, Toaster } from "@parfait-ui/react";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <Provider locale="en" brand="kiwi">
+          {children}
+          <Toaster />
+        </Provider>
+      </body>
+    </html>
+  );
+}
+```
+
+- **A mode that people choose** is best kept in a cookie. Read it on the server, and give it to `Provider` as `defaultTheme`.
+- **A file that passes a function,** such as `onPress`, starts with `"use client"`.
+- **An app without a server** shows an empty page until it has started. When `Provider` has `defaultTheme="dark"`, put `data-theme="dark"` on `<html>` as well, or that empty page is white.
+
+## Languages
+
+- **Dates, numbers and the first day of the week** follow `locale`.
+- **From right to left,** everything is mirrored with `dir="rtl"`: layouts, arrows and arrow keys.
+- **Your words are yours.** Labels, messages and the names of buttons are props, so they come from the app's own translations.
+- **Longer words fit.** Buttons and tabs grow with their text, so don't give them a width.
+
+**Not built yet:** some words inside components are only in English, such as "Next month" in `Calendar`, "Next page" in `Pagination`, "Close" on a toast and "3 selected" in `DataTable`. An app in another language shows them, or a screen reader says them, in English.
+
+## Find a component in a test
+
+Look for it as people do, by its role and name. That also proves that a screen reader can find it:
+
+```tsx
+screen.getByRole("button", { name: "Save" });
+```
+
+When two things have the same role and name, or something has no role, give it a `data-testid`. Every component takes one:
+
+```tsx
+<Card data-testid="plan-pro">…</Card>
+
+screen.getByTestId("plan-pro");
+```
+
+It goes on the component's outer element. An input's is around its label, box and messages, so look inside it for the box. For what opens, such as a `Dialog` or a `Menu`, it is on the window or the list, not on the `trigger`: give that one its own. `Provider` has none, because it draws nothing. Classes and `data-slot` can change, so don't look for those.
+
+## Catch mistakes while typing
+
+The lint rules find raw colors, plain HTML controls, restyled components, changes to the theme and text that is hard to read, and say how to fix them. They work in ESLint 9 and later, and in oxlint.
+
+Install them with the same version as `@parfait-ui/react`:
+
+```sh
+npm install --save-dev @parfait-ui/eslint-plugin
+```
+
+**With oxlint,** add this to `.oxlintrc.json`. A new Vite app has that file already:
+
+```json
+{
+  "extends": ["./node_modules/@parfait-ui/eslint-plugin/oxlint.json"]
+}
+```
+
+**With ESLint,** add `recommended` to `eslint.config.js`. For TypeScript it needs a parser from `typescript-eslint`. Without TypeScript, leave out both of its parts:
+
+```js
+import { recommended } from "@parfait-ui/eslint-plugin";
+import tseslint from "typescript-eslint";
+
+export default [tseslint.configs.base, recommended];
+```
+
+With TypeScript 7, use oxlint: ESLint's TypeScript parser doesn't support that version yet.
+
+**The rules warn, and stop nothing,** so an app with old code can start today. When your code follows a rule, make it an error, and it stays that way. In `.oxlintrc.json` that goes beside `extends`:
+
+```json
+"rules": { "parfait/no-raw-colors": "error" }
+```
+
+In `eslint.config.js` it goes after `recommended`:
+
+```js
+export default [tseslint.configs.base, recommended, { rules: { "parfait/no-raw-colors": "error" } }];
+```
+
+Until then, `--max-warnings` with the number you have today, in ESLint or oxlint, stops new ones from coming in.
+
+The rules read code, not CSS files. For those, `parfait-css` finds what changes the theme: [Your own tokens](?path=/docs/product-patterns-your-own-tokens--docs) has the command, and what to do instead.
+
+## Try something out
+
+Sometimes you need to see an idea before you can propose it, or find out where a style comes from. Nothing stops you:
+
+| To | Do this |
+|---|---|
+| Try another look on one component | Give it a `style`, or a `className` with your own CSS. Both win over ours, without `!important` |
+| Find where a style comes from | Look in the browser's tools: ours are in the layers that start with `parfait`, and your own CSS is in none |
+| Try a new prop | Wrap our component in one of your own, as below |
+| Try another color or size for a meaning of your own | [Your own tokens](?path=/docs/product-patterns-your-own-tokens--docs) |
+
+```tsx
+import { Button, type ButtonProps } from "@parfait-ui/react";
+
+/** Trial: does a green button help people see that an order is done? */
+export function TrialButton({ isSuccess, ...props }: ButtonProps & { isSuccess?: boolean }) {
+  return <Button {...props} className={isSuccess ? "trial-success" : undefined} />;
+}
+```
+
+The idea is in one file, so it is easy to take out. The lint rules warn about `style`, but don't see a `className`, so start its name with `trial` and you can find them all.
+
+**A trial ends.** A look that you changed yourself doesn't follow the next version, a brand or dark mode. So take it out, or [propose it](?path=/docs/governance-contributing--docs) with what you learned.

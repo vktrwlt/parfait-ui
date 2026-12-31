@@ -1,0 +1,39 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Preview } from "../../pages/Preview";
+import { Tokens } from "../../pages/Tokens";
+import * as Boxes from "../../../../packages/react/src/Box/Box.doc.stories";
+
+<Meta title="Foundations/Shape and depth" />
+
+# Shape and depth
+
+Corners, shadows and edges say what a thing is for, so they come from a few names.
+
+- **Corners:** `control` for things to press or type in. `surface` for things that hold others. `item` for rows in a popup. `round` for pills. A shape inside another never has the larger corner.
+- **Depth:** `sm` for what rests on the page, `md` for menus, popovers and tooltips, `lg` for dialogs. Nothing else casts a shadow.
+- **Edges:** white and tinted surfaces get a 1px border, so they hold up on any background.
+
+<Tokens groups={["zIndex"]} />
+
+**For a sticky part of your own,** take `header` for the bar at the top of the app, and `sticky` for everything else that stays. Our components set the other two. In code they are in `core`, and in CSS `var(--parfait-z-index-header)`:
+
+<Preview of={Boxes.StickyHeader} />
+
+- **Give it a background,** or what scrolls by shows through.
+- **Keep it low.** On a phone it takes room from the page all the time.
+- **Don't let it hide what has the focus.** With `scroll-padding-top` on what scrolls, as high as the header, the browser keeps a focused field below it.
+- **If it doesn't stay,** look at the elements around it. One with `overflow: hidden` or `auto` is where it sticks, instead of the page.
+- **Inside one component,** 1 or 2 is enough to put a part above its neighbour.
+
+## Why these sizes
+
+- **Controls share three heights.** Buttons and inputs take `controlSm`, `controlMd` or `controlLg`, so they line up in a row without anyone thinking of it.
+- **Easy to press.** At normal density a control is 44px high, the size that [the strictest level of WCAG](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) asks for. The smallest of the three, in compact, is 32px. The [usual level](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) asks for 24.
+- **Small things reach further than they look.** A link in `Breadcrumbs` and a column title that sorts are 20px high, so the space above and below can be pressed too.
+- **Icons are a little larger in comfortable density.** The text beside them keeps its size. They stand level with its letters: a little below the middle of the line, because most letters are small ones.
+
+## How wide things get
+
+Five widths, and none follows the density: how much text fits on a line doesn't change with the space around it. `maxWidth` takes them by name, and dialogs, drawers, menus and messages use the same ones. On a narrower screen, all of them shrink.
+
+<Tokens groups={["width", "radius", "shadow", "sizing", "size"]} />

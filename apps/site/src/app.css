@@ -1,0 +1,239 @@
+/* The page is a parfait too: each part of it is a layer, and a wave stands between two. Like the glass, these are the
+   parts of one drawing, so they take raw colors. Everything else on the page is a component. */
+:root,
+[data-theme] {
+  --cream: light-dark(var(--parfait-raw-gray0), var(--parfait-raw-gray900));
+  --mint: light-dark(var(--parfait-raw-green200), var(--parfait-raw-green900));
+  --mango: light-dark(var(--parfait-raw-yellow200), var(--parfait-raw-yellow900));
+  --fruit: light-dark(var(--parfait-raw-accent50), var(--parfait-raw-accent900));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.layer {
+  background: var(--layer);
+  padding-block: clamp(3rem, 8vw, 6rem);
+  padding-inline: var(--parfait-space-4);
+}
+.wave {
+  display: block;
+  background: var(--layer);
+  width: 100%;
+  height: clamp(1.5rem, 4vw, 3.5rem);
+  margin-block: -1px;
+}
+.wave path {
+  fill: var(--layer);
+}
+.top {
+  padding-block: var(--parfait-space-4) 0;
+}
+/* An introduction never ends in one word alone. */
+.intro {
+  text-wrap: balance;
+}
+.hero .intro {
+  text-wrap: pretty;
+}
+.first {
+  padding-block-start: clamp(2.5rem, 5vw, 4rem);
+}
+.foot {
+  padding-block: 0 var(--parfait-space-8);
+}
+.cream {
+  --layer: var(--cream);
+}
+.mint {
+  --layer: var(--mint);
+}
+.mango {
+  --layer: var(--mango);
+}
+.fruit {
+  --layer: var(--fruit);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--parfait-gap-section);
+  align-items: center;
+}
+
+/* The glass, and beside each of its layers what that layer is. The rows are as high as the layers in the drawing, after
+   an empty one beside the vanilla. The height leaves room for the names on the narrowest phone, and the drawing is 260
+   wide for every 440 high. */
+.parfait {
+  --height: min(28rem, calc((100vw - 11rem) * 440 / 260));
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  column-gap: var(--parfait-space-2);
+  height: var(--height);
+}
+.glass {
+  width: calc(var(--height) * 260 / 440);
+  height: 100%;
+  overflow: visible;
+}
+.lead {
+  fill: none;
+  stroke: var(--parfait-border-control);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 5;
+}
+.names {
+  display: grid;
+  grid-template-rows: 130fr 75fr 75fr 70fr 90fr;
+}
+.names::before {
+  content: "";
+}
+.names > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--parfait-space-0_5);
+  min-width: 0;
+}
+.names code {
+  font-family: var(--parfait-font-mono);
+  font-size: var(--parfait-font-size-label);
+  overflow-wrap: anywhere;
+}
+
+.cherry {
+  fill: light-dark(var(--parfait-raw-accent600), var(--parfait-raw-accent300));
+}
+.raw {
+  fill: light-dark(var(--parfait-raw-accent600), var(--parfait-raw-accent300));
+}
+.raw-light {
+  fill: light-dark(var(--parfait-raw-accent300), var(--parfait-raw-accent100));
+}
+.purpose {
+  fill: var(--parfait-raw-yellow300);
+}
+.component {
+  fill: var(--parfait-raw-green300);
+}
+.vanilla {
+  fill: var(--parfait-raw-yellow50);
+  stroke: var(--parfait-raw-yellow200);
+  stroke-width: 1.5;
+}
+.seed {
+  fill: var(--parfait-raw-yellow800);
+}
+.rim {
+  fill: none;
+  stroke: var(--parfait-border-control);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.shine {
+  fill: none;
+  stroke: var(--parfait-raw-white);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+/* A new flavor climbs the glass: the raw color first, the cherry last. */
+.raw,
+.raw-light,
+.cherry {
+  transition: fill 300ms ease-out;
+}
+.cherry {
+  transition-delay: 300ms;
+}
+
+/* A tick before each thing the system has, in the color of the flavor. */
+.check {
+  flex: none;
+  width: 1.25rem;
+  height: var(--parfait-space-6);
+}
+.check circle {
+  fill: var(--parfait-bg-primary);
+}
+.check path {
+  stroke: var(--parfait-fg-on-primary);
+}
+
+/* Where an example can be tried. It takes the room its card has left, since some answers are longer than others. */
+.stage {
+  flex-grow: 1;
+}
+
+/* A Provider inside the page paints its brand's page color, in a square. This rounds it off, like the card in it. */
+.brand {
+  overflow: clip;
+  border-radius: var(--parfait-radius-surface);
+}
+.logo {
+  height: 1.75rem;
+}
+/* The glass of a card about one layer, with the others faded. */
+.slice {
+  height: 3rem;
+}
+.slice .faded {
+  opacity: 0.2;
+}
+
+@media (max-width: 639px) {
+  /* Flavors in a row have little room, so the emoji goes above the name. */
+  :has(> .emoji) {
+    flex-direction: column;
+    padding-block: var(--parfait-space-2) var(--parfait-space-3);
+    gap: var(--parfait-space-1);
+  }
+}
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .parfait {
+    --height: 34rem;
+    justify-content: end;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pour {
+    animation: pour 420ms ease-out both;
+    transform-box: fill-box;
+    transform-origin: bottom;
+  }
+  .pour-2 {
+    animation-delay: 140ms;
+  }
+  .pour-3 {
+    animation-delay: 280ms;
+  }
+  .pour-4 {
+    animation-delay: 420ms;
+  }
+  @keyframes pour {
+    from {
+      transform: scaleY(0);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .raw,
+  .raw-light,
+  .cherry {
+    transition: none;
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalDependencies": ["tsconfig.base.json", "scripts/utils/ratio.mjs"],
+  "tasks": {
+    "build": { "dependsOn": ["^build"], "inputs": ["$TURBO_DEFAULT$", "!tests/**"], "outputs": ["dist/**"] },
+    "typecheck": { "dependsOn": ["^build"] },
+    "dev": { "dependsOn": ["^build"], "cache": false, "persistent": true },
+
+    // The page shows what the lookup server and the lint rules really answer.
+    "site#build": {
+      "dependsOn": ["^build", "@parfait-ui/eslint-plugin#build", "//#docs:make"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/tokens/src/**",
+        "$TURBO_ROOT$/packages/react/{src,patterns}/**",
+        "$TURBO_ROOT$/packages/react/*.json"
+      ],
+      "outputs": ["dist/**"]
+    },
+    "site#dev": { "dependsOn": ["^build", "@parfait-ui/eslint-plugin#build", "//#docs:make"], "cache": false, "persistent": true },
+
+    // Always runs: a result from the cache doesn't delete the files that should be gone.
+    "//#clean:dist": {
+      "dependsOn": [
+        "@parfait-ui/tokens#build",
+        "@parfait-ui/styles#build",
+        "@parfait-ui/icons#build",
+        "@parfait-ui/react#build",
+        "@parfait-ui/eslint-plugin#build",
+        "@parfait-ui/mcp#build"
+      ],
+      "inputs": ["scripts/clean-dist.mjs"],
+      "cache": false
+    },
+    // What agents and Storybook read, made from all the packages and the examples.
+    "//#docs:make": {
+      "dependsOn": ["//#clean:dist"],
+      "inputs": [
+        "scripts/{docs,utils}/**",
+        "packages/tokens/src/**",
+        "packages/react/*.json",
+        "packages/react/*.md",
+        "packages/react/{src,patterns}/**",
+        "!packages/react/src/**/*.test.tsx",
+        "apps/storybook/stories/**",
+        "apps/playground/src/**",
+        "apps/site/src/**"
+      ],
+      "outputs": ["packages/react/docs/**", "packages/mcp/data.json"]
+    },
+    // Beside an open Storybook: makes them again when metadata, an example, a decision or a token changes.
+    "//#docs:watch": { "dependsOn": ["//#docs:make"], "cache": false, "persistent": true },
+    "//#lint:code": {
+      "dependsOn": ["@parfait-ui/eslint-plugin#build"],
+      "inputs": [
+        ".oxlintrc.json",
+        "packages/**",
+        "apps/**",
+        "!**/node_modules/**",
+        "!**/dist/**",
+        "!**/.turbo/**",
+        "!packages/react/docs/**",
+        "!packages/mcp/data.json"
+      ]
+    },
+    // The rules and metadata on the finished packages, and what each component does.
+    "//#test:unit": {
+      "dependsOn": ["//#docs:make"],
+      "inputs": [
+        "*.md",
+        ".github/**",
+        ".oxlintrc.json",
+        "vitest.config.ts",
+        "vitest.coverage.ts",
+        "scripts/**",
+        "packages/**",
+        "apps/**",
+        "!**/node_modules/**",
+        "!**/dist/**",
+        "!**/.turbo/**",
+        "!packages/react/docs/**",
+        "!packages/mcp/data.json"
+      ]
+    },
+    // Every story in a browser, on the source.
+    "//#test:stories": {
+      "dependsOn": ["//#docs:make"],
+      "inputs": [
+        "vitest.config.ts",
+        "vitest.coverage.ts",
+        "packages/{tokens,styles,icons,react}/**",
+        "apps/storybook/**",
+        "!**/node_modules/**",
+        "!**/dist/**",
+        "!**/.turbo/**",
+        "!packages/react/docs/**"
+      ]
+    },
+    // What the built Storybook tells agents.
+    "//#test:manifest": {
+      "dependsOn": ["storybook-app#build"],
+      "inputs": [
+        "apps/storybook/checks/manifest.mjs",
+        "packages/{tokens,styles,icons,react,mcp,lint}/**",
+        "apps/storybook/**",
+        "!**/node_modules/**",
+        "!**/dist/**",
+        "!**/.turbo/**",
+        "!packages/react/docs/**",
+        "!packages/mcp/data.json"
+      ]
+    },
+    // Every story of the built Storybook, in light and dark, and with what its first button opens.
+    "//#test:a11y": {
+      "dependsOn": ["storybook-app#build"],
+      "inputs": [
+        "apps/storybook/checks/a11y.mjs",
+        "packages/{tokens,styles,icons,react}/**",
+        "apps/storybook/**",
+        "!**/node_modules/**",
+        "!**/dist/**",
+        "!**/.turbo/**",
+        "!packages/react/docs/**"
+      ]
+    }
+  }
+}

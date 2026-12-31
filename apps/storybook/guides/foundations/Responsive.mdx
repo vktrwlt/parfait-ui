@@ -1,0 +1,59 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Preview } from "../../pages/Preview";
+import { Screens } from "../../pages/Screens";
+import * as Grids from "../../../../packages/react/src/Grid/Grid.doc.stories";
+
+<Meta title="Foundations/Screen sizes" />
+
+# Screen sizes
+
+One page fits every screen. Start with the phone, then say what changes when there is more room.
+
+<Screens />
+
+Each counts from its width up, until the next one you give. They are in `packages/tokens/src/primitive.tokens.json`, and everything here follows them.
+
+## In a layout
+
+`Box`, `Stack`, `Grid` and `Card` take one value, or one for each width: `columns`, `direction`, `gap`, `align`, `justify`, `display`, and the `padding` props. This is one column on a phone, then two, then three: `columns={{ base: 1, sm: 2, lg: 3 }}`. Make the window narrower to see it change.
+
+<Preview of={Grids.PerScreen} code={`<Grid columns={{ base: 1, sm: 2, lg: 3 }}>…</Grid>`} />
+
+- **One value is for every screen.** `columns={3}` is three on a phone too.
+- **Stack on a phone, side by side when there is room:** `direction={{ base: "column", md: "row" }}`.
+- **A row that only sometimes runs out of space** needs no widths. Give it `wrap`.
+- **To hide something:** `display={{ base: "none", md: "block" }}`. It is hidden from screen readers too, so never hide what people need.
+
+`maxWidth` uses some of the same words for something else: how wide a thing may get, not how wide the screen is. [Shape and depth](?path=/docs/foundations-shape-and-depth--docs) has those.
+
+## What components do by themselves
+
+| Component | On a small screen |
+|---|---|
+| `Sidebar` | Below `md`, opens over the page, and closes when a link is picked |
+| `Calendar`, `DatePicker` with `isRange` | Below `md`, shows one month instead of two |
+| `Carousel` | Below `sm`, shows one at a time. Three at a time start at `lg` |
+| `DataTable` | Below `sm`, shows each row as a block, with a line for each value |
+| `Table` | Scrolls sideways in its own box |
+| `Tabs` | Scroll, with arrows |
+| `Form`, `Dialog` | Their buttons continue on the next line |
+| Menus, popovers and dialogs | Never get wider than the screen |
+| `Heading` with a `display` size | Gets smaller smoothly, without steps |
+
+## Fingers
+
+The size of the screen doesn't change the density. For an app that people mostly use by touch, set `density="comfortable"` on `Provider`: buttons and inputs grow from 44 to 52px. Nothing important should need a mouse: phones can't open a `Tooltip` or a `HoverCard`.
+
+## In your own CSS
+
+`@media` can't read a CSS variable, so write the number. Use the same ones, and go up from the phone:
+
+```css
+.plans { padding: var(--parfait-space-4); }
+
+@media (min-width: 768px) {
+  .plans { padding: var(--parfait-space-8); }
+}
+```
+
+A page also needs the `viewport` line from [Installation](?path=/docs/getting-started-installation--docs), or phones show the desktop layout.

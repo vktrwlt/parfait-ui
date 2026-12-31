@@ -1,0 +1,59 @@
+/* The text of these pages. It arrives as plain HTML from the guides, so its space is set here, with the same gaps as everywhere. */
+.prose {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.prose :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote):where(:not([class])) {
+  margin: 0;
+}
+.prose :where(ul, ol):where(:not([class])) {
+  padding: 0;
+  padding-inline-start: var(--parfait-list-padding);
+}
+.prose li::marker {
+  color: var(--parfait-fg-muted);
+}
+.prose :where(li + li, li > ul, li > ol) {
+  margin-block-start: var(--parfait-gap-points);
+}
+/* Less space beside the text in tables on a phone, so more of them fit without scrolling. */
+@media (width < 640px) {
+  .prose [data-slot="table"] :is(th, td) {
+    padding-inline: var(--parfait-space-2);
+  }
+  .prose [data-slot="table"] tr > :first-child {
+    padding-inline-start: var(--parfait-space-3);
+  }
+  .prose [data-slot="table"] tr > :last-child {
+    padding-inline-end: var(--parfait-space-3);
+  }
+}
+.prose :where(strong) {
+  font-weight: var(--parfait-font-weight-bold);
+}
+.prose :not(pre) > code:not([class]) {
+  width: fit-content;
+  padding-inline: var(--parfait-kbd-padding);
+  border-radius: var(--parfait-radius-mark);
+  background: var(--parfait-bg-neutral);
+}
+/* A command or a name that starts a row stays in one piece. */
+.prose td:first-child code {
+  white-space: nowrap;
+}
+/* Between the blocks. The later ones win. */
+.prose.prose > * + * {
+  margin-block-start: var(--parfait-gap-paragraphs);
+}
+.prose.prose > * + :is(h3, h4, h5, h6, [data-slot="table-scroller"], [data-slot="code-block"]),
+.prose.prose > :is([data-slot="table-scroller"], [data-slot="code-block"]) + * {
+  margin-block-start: var(--parfait-gap-subsection);
+}
+/* Sections made by a component stand as far apart as those written in the guide. */
+.prose.prose > * + :is(h2, [data-slot="stack"]:has(> section)) {
+  margin-block-start: var(--parfait-gap-section);
+}
+/* Close, so the heading clearly belongs to what follows. */
+.prose.prose > :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-block-start: var(--parfait-gap-heading);
+}

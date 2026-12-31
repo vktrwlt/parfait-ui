@@ -1,0 +1,69 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Preview } from "../../pages/Preview";
+import * as Patterns from "../../stories/Patterns.stories";
+
+<Meta title="Getting started/Design with the system" />
+
+# Design with the system
+
+How to get from a need to a finished screen. It is the same for designers and engineers, because both make the same decisions, one in a drawing and one in code. The reasons are in [Principles](?path=/docs/foundations-principles--docs).
+
+## In this order
+
+Each step is easier to change than the one after it, so don't start with the last.
+
+1. **Say the need in one sentence:** who, what they want to do, and what they know already. "Someone invites a teammate, and has only their email."
+2. **Find what does it.** Search [All components](?path=/docs/getting-started-components--docs) for the need, not for a shape. Then look at the whole pages in [Patterns](?path=/docs/patterns--docs).
+3. **Use real words.** Take the longest name, the empty list and the real error message. Example text always fits, so it hides the problems.
+4. **Set the distances.** Ask of each pair of neighbours how much they belong together, and take the gap with that name from [Spacing](?path=/docs/foundations-spacing--docs).
+5. **Give each text a role** from [Typography](?path=/docs/foundations-typography--docs). If everything is important, nothing is.
+6. **Choose the one main action.** It gets the solid button. The rest are quieter.
+7. **Add color last,** and only where it means something. See [Color](?path=/docs/foundations-color--docs).
+8. **Go through the states:** loading, empty, wrong, done, and not allowed. [States](?path=/docs/foundations-states--docs) says which are needed.
+9. **Look at it on a phone,** in dark mode and at each density. The buttons at the top of this window switch them.
+
+## One screen, read closely
+
+This form is short, and four of the five principles decided how it looks:
+
+<Preview of={Patterns.Form} />
+
+| What you see | Why | Principle |
+|---|---|---|
+| Each label is much closer to its own input than to the one above | Nobody wonders which input it names | Space |
+| No boxes or lines around the fields | The distances already show the groups | Space |
+| One solid button, named by what it does | People know what a press will do | Clear |
+| The button stands further away than the fields do from each other | It finishes the whole form, not the last field | Space |
+| Inputs and the list to pick from look alike and have the same height | Learned once, known everywhere | The same |
+| Press the button with an empty field, and the error shows under it, in words | It is found by eye, by keyboard and by ear | For everyone |
+
+None of this is set by hand. The code under the example has no distances and no colors, because the components bring these decisions with them.
+
+## In a drawing tool
+
+Storybook is where to see every component. [Figma](?path=/docs/governance-figma--docs) says whether to have a design library as well.
+
+- **Use the names, not the values.** Write `bg.subtle` and `gap.fields` in a drawing, not a color code and "24". The name survives a new theme, and an engineer can type it as it is.
+- **Take sizes from the scales.** A tool that reads W3C Design Tokens can load the files in `packages/tokens/src`.
+- **Draw the phone first,** at normal density and in light mode. The system makes the other densities and dark mode, so check those in Storybook and don't draw them.
+- **Hand over decisions.** Say what belongs together, what comes first and what happens when something goes wrong. A picture shows none of that.
+
+## In code
+
+- **Start with the component and its props.** Reach for its parts, or for a `Box`, only when the props can't do it.
+- **If you need `style` for more than a width, stop.** Either there is a prop, or the system is missing something. Both are worth knowing. [Try something out](?path=/docs/getting-started-installation--docs) says how to test an idea first.
+- **Speak up when a drawing and the system differ.** Often the drawing used an old size. Sometimes it found something better, and then it belongs in the system.
+
+## Questions for a review
+
+Ask these of a drawing and of finished code. A "no" is something to fix, not a matter of taste.
+
+- Can it be used with only a keyboard, and does it make sense read aloud?
+- Is it clear in two seconds what to do first?
+- Are the groups visible without the lines and colors?
+- Does each distance, size and color have a name?
+- Does the same thing look and work the same as on other pages?
+- Does it still work with the longest text, with nothing, and with an error?
+- Does it work on a phone, in dark mode and at each density?
+
+When something is missing in the system, [Contributing](?path=/docs/governance-contributing--docs) says whether it belongs there, and how to add it.

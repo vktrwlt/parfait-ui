@@ -1,0 +1,201 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Architecture" />
+
+# Architecture
+
+The system is built in layers, and each uses only the ones below it. A change is made in one place, and everything above follows. [Decisions](?path=/docs/governance-decisions--docs) has what each choice costs, and what was not chosen.
+
+## The layers
+
+From the bottom up:
+
+| Layer | Package | Decides | Never has |
+|---|---|---|---|
+| **Tokens** | `@parfait-ui/tokens` | Every color, space, size, corner and text size | A component's looks beyond a few tokens |
+| **Styles** | `@parfait-ui/styles` | How each component looks in each state | A raw value for color, space or text, or any React |
+| **Components** | `@parfait-ui/react` | Props, parts, and what happens when people use them | A color, a space or a text size |
+| **App** | Yours | Which components, in which layout, with which words, and meanings that only your product has | A copy of a component, or a changed brand |
+
+A value changes without touching a style, and a style without touching a component. When something looks wrong, this also says where to look: a wrong shade is a token, a wrong edge is a style, a wrong order is a component.
+
+An app installs `@parfait-ui/react`. Its build puts the finished styles and tokens inside, so `@parfait-ui/tokens` and `@parfait-ui/styles` are never published. It leaves what comes from npm, such as React Aria Components and the drawings of icons, outside. [Icons](?path=/docs/foundations-icons--docs) for the app's own buttons and pages are a second package, `@parfait-ui/icons`. It is a thin layer around `lucide-react`, which can be [another set](?path=/docs/foundations-icons--docs).
+
+Two more packages help while an app is being built. `@parfait-ui/eslint-plugin` finds mistakes in its code, and `@parfait-ui/mcp` answers agents. `storybook-app` is these pages, and isn't published. What one product makes for another stays with that product: [Share between products](?path=/docs/product-patterns-share-between-products--docs).
+
+The `apps` folder is for the core team's own apps: these pages, a playground and the marketing page, and later a dashboard of [who uses what](?path=/docs/governance-adoption--docs). A product's app never goes there. It has its own code, and [installs the package](?path=/docs/getting-started-installation--docs).
+
+## From a value to the screen
+
+A token is a design value with a name. There are three tiers, and each points only at the one before it:
+
+| Tier | Says | Example | Who uses it |
+|---|---|---|---|
+| **Primitive** | What there is | `accent600`, `space.4`, `sizing.11` | The semantic tokens. Layouts use `space` too, and [an app's own tokens](?path=/docs/product-patterns-your-own-tokens--docs) the colors |
+| **Semantic** | What it means, on any component | `bg.primary`, `gap.fields`, `radius.surface` | Every component, and an app's own CSS |
+| **Component** | Where one component differs | `button.bgPrimary`, `card.radius` | That component, and a brand that changes it |
+
+[Tokens](?path=/docs/foundations-tokens--docs) has every one, and how to read its name. This is how the main button gets its color:
+
+| Step | What is there | Written in |
+|---|---|---|
+| 1. A raw color | `accent600` is `#7046dc` | `brand/` |
+| 2. A purpose | `bg.primary` is `accent600` in light mode, `accent300` in dark | `theme/` |
+| 3. A component | `button.bgPrimary` follows `bg.primary` | `component.tokens.json` |
+| 4. A style | `appearance="primary"` fills with `button.bgPrimary` | `button.css.ts` |
+| 5. A prop | `<Button>` is `primary` unless you say otherwise | `Button.tsx` |
+
+In the browser it is three variables, each pointing at the next:
+
+```css
+background-color: var(--parfait-button-bg-primary, var(--parfait-bg-primary));
+--parfait-bg-primary: light-dark(var(--parfait-raw-accent600), var(--parfait-raw-accent300));
+--parfait-raw-accent600: #7046dc;
+```
+
+The links stay links, so a change at any step reaches the button while the page is open, without building again.
+
+### The token files
+
+Every value is in one place: the files in `packages/tokens/src`, in the [W3C Design Tokens format](https://www.designtokens.org) (DTCG, 2025.10). Design tools that know the format can read the same files, and [Figma](?path=/docs/governance-figma--docs) gets a copy that is made from them.
+
+| File | Has |
+|---|---|
+| `primitive.tokens.json` | The raw colors that all brands share, the scales for space and sizes, corners, screen widths |
+| `brand/` | A file for each brand: its greys, its main color, and what else it changes |
+| `scale.json` | How light and how strong each step of a brand is. `pnpm brand` reads it |
+| `semantic.tokens.json` | What is the same everywhere: fonts, text sizes, corners by purpose, disabled, what stands over what, motion |
+| `theme/` | Colors and shadows, in light and in dark |
+| `density/` | Spacing and sizes, in compact, normal and comfortable |
+| `component.tokens.json` | What each component token follows |
+| `tokens.resolver.json` | How these files go together |
+
+A token is a value, and what it is for. A name in braces points at another token:
+
+```json
+"muted": {
+  "$value": "{palette.gray600}",
+  "$description": "Less important text. Still easy to read."
+}
+```
+
+[Terrazzo](https://terrazzo.app) turns them into the CSS variables, and into the types that make a wrong name an error. `pnpm build` runs it, and `pnpm storybook` follows your changes. It stops when a color is missing in dark mode, a size is missing in one density, a token skips a tier, or one doesn't say what it is for.
+
+### What a description says
+
+Editors, Figma, the docs and AI agents all show it. It is often all that someone reads before choosing a token.
+
+- **Say where it belongs, not what it is.** "Edges of quiet buttons" helps people choose. "The strong border color" only repeats the name.
+- **Name the other token where two are easy to mix up:** "For what is picked, use `accent`."
+- **Write it once,** in the light or the normal file. The other modes and densities only change the value.
+- Raw colors and the scales are explained as a group, because nobody picks one by its purpose.
+
+### When to add a component token
+
+Most components have none, because the semantic tokens already fit. Add one only when:
+
+- a brand has a reason to change this on one component alone, or
+- the size belongs to one component and means nothing anywhere else, such as a day in a calendar. Buttons, inputs and other controls share `size.controlSm`, `controlMd` and `controlLg`, so they line up in a row.
+
+When a second component needs the same thing, it is a semantic token.
+
+## Three settings that don't touch each other
+
+| Setting | On a section | Changes only |
+|---|---|---|
+| Mode | `data-theme` | Which half of each color shows |
+| Brand | `data-brand` | The raw colors, and any font, corner or component of its own |
+| Density | `data-density` | Space and sizes |
+
+For the whole page, the `Provider` around the app sets them. Each changes its own variables, so they work in every combination: two modes and three densities make six looks for each brand, and no component knows about any of them. That is also why one section of a page can have its own. See [Themes and density](?path=/docs/foundations-themes-and-density--docs).
+
+## How styles are ordered
+
+All styles become one CSS file, made ahead of time. While the page runs, a component only picks class names. The file has five layers, and a later one wins:
+
+1. **`theme`** sets the variables.
+2. **`base`** sets the page's background, font and text color.
+3. **`components`** has the look of each component.
+4. **`utilities`** has the layout props, such as `padding` on `Box`, so a prop wins over the look.
+5. **`states`** has the state props, such as `_hover` on `Box`, so a state wins over the look at rest. Inside it, each kind of state is a layer too, in the order that [States](?path=/docs/foundations-states--docs) gives.
+
+An app's own CSS is in no layer, and wins over all five. So nobody needs `!important`, and the order in which files load doesn't matter. That is for the app's own layout and parts. The `--parfait-` variables are the exception: in the theme's layer they are `!important`, so an app can't change them, and adds [tokens of its own](?path=/docs/product-patterns-your-own-tokens--docs).
+
+## What a component is made of
+
+Every component joins three things, and each has one owner:
+
+- **Behavior** comes from [React Aria Components](https://react-aria.adobe.com): keys, focus, touch and what screen readers hear. It tells the styles what is going on with attributes such as `data-hovered`, and [States](?path=/docs/foundations-states--docs) says how each looks.
+- **Looks** come from `@parfait-ui/styles`. A prop such as `appearance` only picks one.
+- **Structure** is ours. The props place the parts, in the right order and with the right space.
+
+Everything about a component is in one folder in `packages/react/src`, named as the component is. `Select/` has:
+
+| File | Has |
+|---|---|
+| `SelectParts.tsx` | The component, and each of its parts |
+| `Select.ts` | The names of the parts, such as `Select.Option`. A component without parts is only `Button.tsx` |
+| `Select.metadata.ts` | When to use it, what to avoid, and why |
+| `Select.stories.tsx` | What Storybook's sidebar has: the Playground, and the examples by group |
+| `Select.doc.stories.tsx` | Each example, for the docs page |
+| `Select.test.tsx` | What it does: values, keys, names for screen readers |
+| `examples/` | Code that people and agents copy. It uses the finished package, as an app does |
+
+Some also have `<Name>.steps.stories.tsx`, which clicks and types to test what needs a real browser, or `<Name>.figma.ts`, which gives its drawing in [Figma](?path=/docs/governance-figma--docs) our code. What several components share, such as `shared.ts`, is beside the folders.
+
+Folders have no `index.ts`. Only `src/index.ts` says what an app gets, so there is one list to read. Files import each other by name, such as `../Button/Button.js`.
+
+What is about more than one component is outside the folders, in `packages/react`:
+
+| Place | Has |
+|---|---|
+| `patterns/` | Whole pieces of UI to copy, such as a form in a dialog |
+| `tests/` | What several components do the same, such as sending a value in a form. Each one's test calls it. Also the checks of the whole package |
+
+Its look is in `packages/styles`, because that package works without React, and components that look alike share a file there.
+
+The other packages are laid out the same way: `src` has the code, and `tests` what checks the package. Tests of whole pages belong to no package, so they are in `e2e`, beside `packages` and `apps`.
+
+### Who sets the space
+
+Every distance has one owner, so two never add up by accident.
+
+- **Inside a component, the component does.** It takes `inset` and `gap` tokens by purpose. It has no props for padding, and changes only through props with a meaning, such as `size` or `appearance`.
+- **Around a component, the layout does.** Only `Box`, `Stack`, `Grid` and `Card` take `padding`, `gap`, `bg` and `border`, and `_hover` and the other state props. No component has a margin on its outside, so it fits anywhere.
+- **Names before numbers.** `gap="inline"` follows the density. `gap={2}` stays 8px. [Spacing](?path=/docs/foundations-spacing--docs) has the names.
+
+### Props first, parts last
+
+`<Select label="Role" options={…} />` is the whole component. The label, the error and the list are in the right place, and none can be forgotten. The parts are there for what the props can't do.
+
+## One source, many readers
+
+Nothing is written twice. The component pages import the metadata itself. `pnpm build` makes the rest from the same code, metadata and examples: the props tables, the files for agents and the lookup server. [For AI agents](?path=/docs/getting-started-for-ai-agents--docs) says which source is right when two things differ.
+
+## What keeps it this way
+
+A rule that nobody checks is soon broken, so most are checked by a machine, as early as possible:
+
+| When | What stops |
+|---|---|
+| While typing | A token, prop or choice that doesn't exist |
+| `pnpm lint` | A raw color, a restyled component, plain HTML that has a component, a changed theme, and an app's own colors when text on them is hard to read |
+| `pnpm build` | A token that skips a tier or is missing in one mode or density, a size that isn't on a scale, text that is hard to read in any brand, metadata that is missing or untrue |
+| `pnpm test` | A component that reaches past its layer, a state without a look, and anything that doesn't work with a keyboard or a screen reader |
+
+No machine can tell whether something looks deliberate, so people check that. `pnpm photos` takes pictures of a component in every mode and density. [Work on the system](?path=/docs/governance-work-on-the-system--docs) has each step.
+
+## Where to make a change
+
+The core team changes these, for every product at once. An app uses them as they are.
+
+| To change | Go to |
+|---|---|
+| A brand: its colors, fonts, corners, or one component in it | `packages/tokens/src/brand/` |
+| One meaning everywhere, such as every surface's corners | `packages/tokens/src/semantic.tokens.json` |
+| One component alone, in every brand, such as buttons that are pills while inputs keep their corners | `packages/tokens/src/component.tokens.json` |
+| How much space there is | `packages/tokens/src/density/` |
+| How one component looks | Its file in `packages/styles/src` |
+| What one component does or takes | Its folder in `packages/react/src` |
+| When people should use it | Its `metadata.ts`, beside it |
+| Why something is as it is | `packages/react/decisions.json` |

@@ -1,0 +1,997 @@
+[
+  {
+    "id": "behavior-from-react-aria",
+    "title": "React Aria Components does the behavior",
+    "decision": "Keyboard, focus, touch and screen reader behavior comes from React Aria Components. We add the look, the props and the spacing.",
+    "why": "Menus, dialogs, dates and comboboxes are hard to get right for every keyboard and screen reader, and a mistake there isn't visible.",
+    "tradeoffs": [
+      "Its names are ours too: `onPress`, `isDisabled`, `onChange` with a value",
+      "Its size is part of every app",
+      "A new version of it can change ours"
+    ],
+    "alternatives": [
+      {
+        "option": "Writing the behavior ourselves",
+        "whyNot": "Months of work for something that already exists and is tested"
+      },
+      {
+        "option": "Copying components into each app",
+        "whyNot": "Every copy drifts, and a fix has to be made in all of them"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "vanilla-extract",
+    "title": "Styles are vanilla-extract, built ahead of time",
+    "decision": "Styles are TypeScript that becomes one plain CSS file. An app imports that file and needs no styling plugin.",
+    "why": "A wrong token name is a type error, so people and agents hear about it before anyone sees it. Nothing is worked out while the page runs.",
+    "tradeoffs": ["The styles package needs a build after each change", "A component has no props to restyle it with, on purpose"],
+    "alternatives": [
+      {
+        "option": "Ready-made utility classes in the components",
+        "whyNot": "A class name is only text: a wrong one does nothing and says nothing"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "one-value-two-modes",
+    "title": "One color token holds light and dark",
+    "decision": "Each color is `light-dark(…, …)` in one variable. A section can have its own mode with `data-theme`.",
+    "why": "Nobody writes a dark version of anything, so nobody forgets one.",
+    "tradeoffs": ["Needs browsers from 2024: Chrome 123, Firefox 121, Safari 17.5"],
+    "alternatives": [
+      {
+        "option": "Two sets of colors, switched with a class",
+        "whyNot": "Each new style has to be written and checked twice"
+      }
+    ],
+    "components": ["Provider"]
+  },
+  {
+    "id": "tokens-by-purpose",
+    "title": "Tokens are named by purpose",
+    "decision": "Components and apps use `bg.danger`, `gap.fields` and `fontSize.title`, never `red600`. A raw color has one place in an app: behind a token of its own.",
+    "why": "A shade doesn't say where it belongs, or what it becomes in dark mode. A purpose does.",
+    "tradeoffs": ["A new purpose needs a new token, here or in the app", "Two tokens can have the same value"],
+    "alternatives": [
+      {
+        "option": "Raw colors as a choice for `bg` and `color`",
+        "whyNot": "People pick the shade that looks right today, and dark mode breaks"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "three-token-tiers",
+    "title": "Tokens have three tiers, and the third is small",
+    "decision": "Primitive, semantic, component. Each points only at the one before it. A component token exists only when a theme has a reason to change that component alone, or when the size belongs to it alone. It is a fallback: nothing is declared until a theme sets it.",
+    "why": "A theme can change one component without touching the others, and everything else still follows the brand. As a fallback, a component token also follows a semantic one that changes in only one section of a page.",
+    "tradeoffs": [
+      "Changing something on one component that has no token means adding one first",
+      "The build doesn't measure the contrast of a color a theme gives to one component"
+    ],
+    "alternatives": [
+      {
+        "option": "A token for every property of every component",
+        "whyNot": "Hundreds of names that all repeat the semantic ones, and each has to be kept"
+      },
+      {
+        "option": "Only primitive and semantic tokens",
+        "whyNot": "Making buttons round would make inputs round too"
+      }
+    ],
+    "components": ["Button", "Card", "Dialog", "Sidebar", "Table", "Tooltip"]
+  },
+  {
+    "id": "token-files",
+    "title": "Token values live in W3C files, and Terrazzo builds from them",
+    "decision": "The files in `packages/tokens/src` are the only place with values, in the W3C Design Tokens format (DTCG, 2025.10). Terrazzo reads, checks and combines them, and a small plugin of ours writes the variables and the types.",
+    "why": "Design tools and code read the same files, so they can't disagree. Terrazzo reads the format's own file for brands, modes and densities, so nothing about how they combine is written in code.",
+    "tradeoffs": [
+      "A color in these files is three numbers and a hex, and both have to be changed. The build says so when they differ",
+      "The plugin is ours to keep working when Terrazzo changes"
+    ],
+    "alternatives": [
+      {
+        "option": "Style Dictionary",
+        "whyNot": "Its own guide says it doesn't fully support the 2025.10 format yet"
+      },
+      {
+        "option": "Terrazzo's own CSS plugin",
+        "whyNot": "It writes a separate value for each mode. We want light and dark in one variable, and component tokens that fall back to another"
+      },
+      {
+        "option": "Values in TypeScript, with the files made from them",
+        "whyNot": "A change made in a design tool could never come back"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "color-scale",
+    "title": "Every hue has the same steps",
+    "decision": "`white`, and for each hue 0, 50, and 100 to 900, from the lightest tint to nearly black. Orange, teal, purple and pink are there before anything uses them. A half step, such as `accent850`, only where two looks would become one without it.",
+    "why": "Nobody has to look up which steps exist, and a new brand is the same list with other values. Dark mode needs a few dark fills closer together than 100. With the common hues ready, a new purpose gets a color that fits the others.",
+    "tradeoffs": [
+      "Some steps are used by nothing yet",
+      "The same number isn't equally light in every hue",
+      "Some hovered and pressed looks are a whole step apart, which is easy to see but not subtle"
+    ],
+    "alternatives": [
+      {
+        "option": "Only the steps something uses",
+        "whyNot": "Each hue has other gaps, and a theme that needs a middle step has to invent it"
+      },
+      {
+        "option": "Naming them by purpose, such as `danger600`",
+        "whyNot": "One hue can have several purposes, and a purpose can move to another hue"
+      },
+      {
+        "option": "Every half step in every hue",
+        "whyNot": "Twice as many colors to choose for each brand, and most would be used by nothing"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "brands-swap-raw-colors",
+    "title": "A brand changes only the raw colors",
+    "decision": "`Provider` has a `brand`. It swaps the raw colors, and `bg.primary` and the other names by purpose follow, in light and dark. In no brand does the main button look like the one that deletes: when both would be red, the brand makes one of them black or white.",
+    "why": "One list of colors makes a brand, and no component has to know about it. People press the main button without reading twice, so it can't look like one that deletes.",
+    "tradeoffs": [
+      "A brand that wants one component to differ sets its component token too",
+      "A red brand gives up its color on the main button, or solid red on the ones that delete",
+      "In a red brand, an error looks much like a link, so its words and icon have to say it"
+    ],
+    "alternatives": [
+      {
+        "option": "A list of every color by purpose for each brand",
+        "whyNot": "Twice as long, and a new name has to be added to all of them"
+      },
+      {
+        "option": "More values for `theme`, such as `blueDark`",
+        "whyNot": "Brand and dark mode are two choices, and people make only the second"
+      }
+    ],
+    "components": ["Provider"]
+  },
+  {
+    "id": "brand-guide-by-job",
+    "title": "A brand guide gives each color a job",
+    "decision": "A whole brand guide goes in one file, where each color stands under what it is for: `main`, `gray`, `danger` and so on. `pnpm brand` makes the steps and measures them. A color without a job here is `extra`, and no component uses it.",
+    "why": "A brand guide says which colors a company has, and seldom where each goes in an app. Without that answer every team gives it again, and the same orange is a button in one product and a warning in the next.",
+    "tradeoffs": [
+      "A guide with two or more main colors has to pick one, and the others are `extra`",
+      "Some colors become a little darker in light mode, so an app and a poster don't match exactly",
+      "`extra` colors are in the CSS of every brand"
+    ],
+    "alternatives": [
+      {
+        "option": "Taking every color exactly as the guide has it",
+        "whyNot": "Text on many of them can't be read, and hovered and pressed looks would be missing"
+      },
+      {
+        "option": "Letting a brand choose a color for each component",
+        "whyNot": "That is hundreds of choices for each brand, and dark mode doubles them"
+      },
+      {
+        "option": "A second main color, with tokens of its own",
+        "whyNot": "Nobody could say when to use it. In one product it would be an offer, in the next a warning, and beside the main button it takes away what makes that one stand out"
+      }
+    ],
+    "components": ["Provider"]
+  },
+  {
+    "id": "settings-in-one-place",
+    "title": "Only the Provider says how the page looks",
+    "decision": "`Provider` adds a hidden element with the mode, brand and density. The stylesheet finds it with `:has()` and sets the whole page.",
+    "why": "A server sends that element with the page, so the first moment has the right colors, before any code runs. Nothing is written a second time on `<html>`, where it could say something else.",
+    "tradeoffs": ["Needs Firefox 121 or later", "An empty page, before an app without a server has started, still has the defaults"],
+    "alternatives": [
+      {
+        "option": "Attributes on `<html>`, set by code",
+        "whyNot": "A page from a server shows the default brand until the code has loaded"
+      },
+      {
+        "option": "A `<style>` or `<script>` in the page",
+        "whyNot": "Strict security rules block both, unless each app allows them"
+      }
+    ],
+    "components": ["Provider"]
+  },
+  {
+    "id": "plain-greys",
+    "title": "Greys are plain, and the brand color stands out",
+    "decision": "Greys carry only a hint of the brand. The strong color is for the main action, links and what is picked. A shade has the same lightness in every brand.",
+    "why": "Next to plain greys, one clear color shows what to do first. With the same lightness, contrast stays about the same when the brand changes.",
+    "tradeoffs": [
+      "Brands differ mostly in their main color, so an app has less of a mood of its own",
+      "Some colors can't be as bright as people may like. For a green, white text on it, and telling it from red when color blind, set the limit"
+    ],
+    "alternatives": [
+      {
+        "option": "Greys clearly tinted with the brand",
+        "whyNot": "Table headers, badges and dark cards look colored, and compete with the main action"
+      },
+      {
+        "option": "The same greys in every brand",
+        "whyNot": "Beside a strong blue or purple, a pure grey looks slightly yellow"
+      }
+    ],
+    "components": ["Provider"]
+  },
+  {
+    "id": "space-scale",
+    "title": "Space comes from sixteen steps",
+    "decision": "Padding and gaps, at every density, point at a step of `space`: multiples of 4px, and 2, 6 and 10px for the small space inside things. The build stops at a number that isn't a step.",
+    "why": "Sizes that are picked one by one end up a pixel or two apart, which looks like a mistake. With steps, two distances are the same or clearly different. 4px fits lines of text, and stays whole on screens that show everything larger.",
+    "tradeoffs": ["A size between two steps has to move to one of them"],
+    "alternatives": [
+      {
+        "option": "A step for every multiple of 4px",
+        "whyNot": "With so many, any size fits, and the scale no longer decides anything"
+      },
+      {
+        "option": "Steps of 8px",
+        "whyNot": "Too coarse inside a button or a tag, and a line of small text is 20px high"
+      },
+      {
+        "option": "Only whole steps",
+        "whyNot": "4px is too close and 8px too far inside a badge, a tooltip or a menu"
+      }
+    ],
+    "components": ["Box", "Stack", "Grid", "Card"]
+  },
+  {
+    "id": "type-scale",
+    "title": "Text sizes grow by a major second",
+    "decision": "From 16px, each step is 1.125 times the one before, rounded down to 2px for text and to 4px from `headline` up. Nine sizes, named by role. Larger titles skip steps.",
+    "why": "An app is mostly small text that stands close together, so it needs several sizes near 16px. For large titles one step is hardly seen, so they skip some.",
+    "tradeoffs": ["Large titles are quieter than on a page made only to impress", "Rounded sizes are up to about 2px off the exact ratio"],
+    "alternatives": [
+      {
+        "option": "A larger ratio, such as 1.25",
+        "whyNot": "It goes from 16px straight to 20px, with nothing for the title of a card, and large titles take too much room in an app"
+      },
+      {
+        "option": "Every step of the scale",
+        "whyNot": "Sizes that are hardly different don't show what is more important"
+      }
+    ],
+    "components": ["Heading", "Text", "List"]
+  },
+  {
+    "id": "size-scale",
+    "title": "Sizes have a scale, and controls share three of them",
+    "decision": "Every height, icon and mark points at a step of `sizing`. Buttons and inputs share `size.controlSm`, `controlMd` and `controlLg`. Only a size that means nothing elsewhere is a component token, such as `tag.size`. How wide something may get is one of five steps of `width`, from a tooltip to a page.",
+    "why": "Controls in one row line up without anyone thinking of it, and a theme changes them together.",
+    "tradeoffs": ["A second scale beside `space`, counted the same way", "A theme can't make only buttons taller"],
+    "alternatives": [
+      {
+        "option": "A height token for each component",
+        "whyNot": "A button and an input side by side can drift apart"
+      },
+      {
+        "option": "One scale for space and sizes",
+        "whyNot": "36 and 44px would become distances too, and space should have few"
+      }
+    ],
+    "components": ["Button", "Field", "Select", "Switch", "TagGroup", "Calendar"]
+  },
+  {
+    "id": "density",
+    "title": "Density is a setting, like dark mode",
+    "decision": "Spacing tokens have three values: compact, normal and comfortable. `Provider` or `data-density` picks one for everything inside.",
+    "why": "A full table and a sign-up page need different space, and no component should need a prop for it.",
+    "tradeoffs": ["A gap given as a number doesn't follow, so names are better", "Everything is checked at three densities"],
+    "alternatives": [
+      {
+        "option": "Smaller text in compact, and larger in comfortable",
+        "whyNot": "People read as well at every density, so text keeps its size. Small text in a full table is where it would be hardest to read"
+      },
+      {
+        "option": "A `density` prop on each component",
+        "whyNot": "One is always forgotten, and the page looks uneven"
+      },
+      {
+        "option": "`tight` and `loose`",
+        "whyNot": "Those are words for the space between lines and letters"
+      }
+    ],
+    "components": ["Provider"]
+  },
+  {
+    "id": "screen-widths",
+    "title": "Three screen widths, from the phone up",
+    "decision": "Layouts can change at `sm` (640px), `md` (768px) and `lg` (1024px). They are in the token files, as numbers and not as CSS variables.",
+    "why": "A few widths that everything shares change together. Going up from the phone means the smallest screen works without any of them.",
+    "tradeoffs": [
+      "Your own CSS repeats the number, because `@media` can't read a variable",
+      "A component follows the screen, not the space it is in: in a narrow column of a wide page, a `Grid` keeps its columns"
+    ],
+    "alternatives": [
+      {
+        "option": "Container queries, which follow the space around a component",
+        "whyNot": "The box around it has to be marked as a container, which changes how it is laid out. Easy to forget, and then nothing changes"
+      },
+      {
+        "option": "A comfortable density by itself on touch screens",
+        "whyNot": "Many laptops have a touch screen too, and an app knows better how it is used"
+      }
+    ],
+    "components": ["Box", "Stack", "Grid", "Card", "Sidebar", "Carousel"]
+  },
+  {
+    "id": "only-layout-takes-space",
+    "title": "Only layout components take spacing props",
+    "decision": "`Box`, `Stack`, `Grid` and `Card` take padding, gap and color props. No other component does, and none has a margin outside.",
+    "why": "When everything can have a margin, the space between two things belongs to nobody. Here it always belongs to the layout around them.",
+    "tradeoffs": ["Moving one thing sometimes needs a `Stack` around it"],
+    "alternatives": [
+      {
+        "option": "Margin props on everything",
+        "whyNot": "The same title ends up with other space on every page"
+      }
+    ],
+    "components": ["Box", "Stack", "Grid", "Card", "Text", "Heading"]
+  },
+  {
+    "id": "states-on-layout",
+    "title": "Only layout components take state props",
+    "decision": "`Box`, `Stack`, `Grid` and `Card` take a prop for each state, such as `_hover`, `_first`, `_selected` and `_groupHover`, each with `bg`, `color`, `border` and `shadow`. No other component does.",
+    "why": "A product builds rows and parts of a page that no component has, and had to write CSS for how they look under the pointer. These take our tokens, so they work in dark mode and in every brand. The names are the ones that people and AI models know from other libraries.",
+    "tradeoffs": [
+      "`_active` on a layout component and `Pressed` in our tokens are two words for one thing",
+      "The CSS file has a rule for every state, used or not",
+      "Someone can give a box the look of a button. The guidance warns about it, and nothing stops it"
+    ],
+    "alternatives": [
+      {
+        "option": "State props on every component",
+        "whyNot": "The states of a button are designed and measured together. Changing one leaves the others behind, and the same button looks different in each product"
+      },
+      {
+        "option": "Padding and size in a state too",
+        "whyNot": "Everything around the box would move when the pointer passes"
+      },
+      {
+        "option": "Props for dark mode, for `::before` and for states that only an input or a link has",
+        "whyNot": "Tokens have both modes already, a `Box` holds real elements instead of `::before`, and it never is an input or a link"
+      }
+    ],
+    "components": ["Box", "Stack", "Grid", "Card"]
+  },
+  {
+    "id": "stack-spaces-text",
+    "title": "Text is spaced by Stack, like everything else",
+    "decision": "An article is made of `Stack`s with named gaps, just as a card or a form is. There is no component for long text.",
+    "why": "Named gaps say how far apart things belong, and text has names of its own: `heading`, `paragraphs` and `subsection`. A second way to space text would only raise the question which of the two to use.",
+    "tradeoffs": ["HTML from Markdown or an editor gets no look by itself. The app turns it into `Heading`, `Text`, `List` and `Link`"],
+    "alternatives": [
+      {
+        "option": "A component that spaces the text and HTML inside it",
+        "whyNot": "It is a second system of spacing, next to the named gaps"
+      }
+    ],
+    "components": ["Stack", "Text", "Heading"]
+  },
+  {
+    "id": "props-before-parts",
+    "title": "One component with props, parts as a last resort",
+    "decision": "`<Select label options />` places its own parts. The parts exist for what the props can't do.",
+    "why": "Order and space are then right every time, and there is less to write and less to get wrong.",
+    "tradeoffs": ["A component has more props", "Two ways to write a few components"],
+    "alternatives": [
+      {
+        "option": "Only parts",
+        "whyNot": "Everyone places them a little differently, and forgets the label or the error"
+      }
+    ],
+    "components": ["Select", "ComboBox", "MultiSelect", "Field", "Dialog", "Drawer", "Menu", "Tabs", "Table", "Command"]
+  },
+  {
+    "id": "marketing-by-name",
+    "title": "Marketing pages use other names, not another theme",
+    "decision": "Large titles and wide gaps have names of their own: `display` sizes, and the `display` and `chapter` gaps. Everything else is shared with the app.",
+    "why": "The name in the code says which look it is, and one page can mix them: a sign-up form on a landing page stays a form.",
+    "tradeoffs": ["Each title of a marketing page needs its `size`"],
+    "alternatives": [
+      {
+        "option": "A setting on `Provider` that makes the same names larger",
+        "whyNot": "The same code looks different by where it stands, and forms and dialogs inside would grow too"
+      },
+      {
+        "option": "The `comfortable` density",
+        "whyNot": "It makes controls taller and leaves text as it is"
+      },
+      {
+        "option": "A separate library for marketing",
+        "whyNot": "Two sets of components to keep the same"
+      }
+    ],
+    "components": ["Heading", "Text", "Stack"]
+  },
+  {
+    "id": "no-variant",
+    "title": "No prop is called `variant`",
+    "decision": "A prop says what it changes: `appearance` for how much something stands out, `tone` for what a color means.",
+    "why": "`variant=\"ghost\"` could mean anything. `appearance` and `tone` also stop one prop from holding two ideas.",
+    "tradeoffs": ["People and agents often try `variant` first. The type error, and the lookup server, say what to write"],
+    "alternatives": [
+      {
+        "option": "`variant`",
+        "whyNot": "Its values end up mixing color, weight and shape"
+      }
+    ],
+    "components": ["Button", "ToggleButton", "Item", "Badge", "Alert", "Menu", "Command"]
+  },
+  {
+    "id": "open-on-press",
+    "title": "Lists open on typing or pressing, not on focus",
+    "decision": "Moving to an input with the keyboard doesn't open its list or calendar.",
+    "why": "After a failed form, focus goes to the first wrong field. A list that opens there covers the error.",
+    "tradeoffs": ["One more key to see the options"],
+    "alternatives": [
+      {
+        "option": "Opening on focus",
+        "whyNot": "It covers the message the person needs to read"
+      }
+    ],
+    "components": ["ComboBox", "MultiSelect", "DatePicker"]
+  },
+  {
+    "id": "page-direction",
+    "title": "The page's reading direction wins over the device's",
+    "decision": "Without `locale`, dates and numbers follow the device's language, unless it reads the other way from the page. Then the page's own language is used.",
+    "why": "An app that is only in English isn't laid out for right to left, so menus and arrow keys that are would point the wrong way.",
+    "tradeoffs": ["Someone with an Arabic or Hebrew device sees dates as the page's language writes them, until the app sets `locale`"],
+    "alternatives": [
+      {
+        "option": "Mirroring the page to fit the device",
+        "whyNot": "Its text would still be English, set from the wrong side"
+      }
+    ],
+    "components": ["Provider"]
+  },
+  {
+    "id": "storybook-is-the-documentation",
+    "title": "Storybook is the only documentation",
+    "decision": "Everything is explained once, in Storybook. What agents read is made from the same sources, by `pnpm build` and while Storybook runs.",
+    "why": "Two explanations of one thing drift apart, and nobody knows which one is right.",
+    "tradeoffs": ["A page shows a change to metadata at once, but its mistakes are found, and what agents read is made again, a few seconds later"],
+    "alternatives": [
+      {
+        "option": "Separate pages for agents",
+        "whyNot": "They are out of date after the first change"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "figma-follows-code",
+    "title": "Figma follows the code",
+    "decision": "This system starts in code and doesn't need Figma. A company supports Figma in full, with every component, or not at all. Whatever is there is made from the code, and nothing is copied back. This template has only a sample that shows how.",
+    "why": "The code already has the states, the keys and what screen readers hear, and people use it. A drawing can't hold those, so it can only fall behind. When both can be changed, they drift apart, and every difference needs a meeting to find out which is right. Keeping all components the same in light and dark, for several brands, is also expensive, so it has to be chosen and paid for, not started out of habit.",
+    "tradeoffs": [
+      "A designer can't change a token or a component in Figma, and has to ask or change the code",
+      "Full support is a second design system to make, check and pay for",
+      "Figma can lag behind a release until someone sends the change"
+    ],
+    "alternatives": [
+      {
+        "option": "Figma as the source, and code made from it",
+        "whyNot": "It can't say how something behaves, so half of each component would be decided nowhere"
+      },
+      {
+        "option": "Changes that go both ways",
+        "whyNot": "Two edits of one value need someone to choose, and nobody notices until something looks wrong"
+      },
+      {
+        "option": "Only the most used components in Figma",
+        "whyNot": "People draw the missing ones by hand, in shapes and colors that aren't ours, and nobody knows what to trust"
+      },
+      {
+        "option": "Leaving Figma out of the template",
+        "whyNot": "Some companies have many teams that design there, and need to see how it is done before they choose"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "turborepo-runs-the-tasks",
+    "title": "Turborepo runs the builds and checks",
+    "decision": "`turbo.json` says what each task needs first and which files it reads. Turborepo runs them at the same time where it can, and skips those whose files are the same.",
+    "why": "Storybook needs the packages and the generated docs, and the docs need every package built. Written down once, nobody has to know the order.",
+    "tradeoffs": ["A task that reads a new file must name it in `turbo.json`, or an old result counts as good", "Its cache takes up space in `.turbo`"],
+    "alternatives": [
+      {
+        "option": "Only the scripts of pnpm",
+        "whyNot": "They know which package comes first, but do everything again each time"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "icons-are-an-example",
+    "title": "The icons are an example, and each company picks its own",
+    "decision": "Which icons to use is up to the company and what its products need. `@parfait-ui/icons` shows how a set works in a design system: a thin layer with our names, sizes and rules, around `lucide-react`. One file, `packages/icons/src/index.ts`, says what stands behind each name, so Font Awesome, another set or your own can take its place.",
+    "why": "Icons are part of how a brand looks, and many companies already have a set, or a license for one. Apps and components know only our names, so a swap changes nothing in them. Lucide is a good start: it is free to use, and most apps find what they need in it. It has over two thousand icons and several for most things, so without a short list each product picks another one for the same thing.",
+    "tradeoffs": [
+      "An icon that isn't in the list takes a line in it and a release, or `lucide-react` in the one app that needs it",
+      "All icons are outlines. What is on or picked shows it with the color and background of its component, and an app that wants a filled icon needs a set that has them",
+      "Another set has to have an icon for each name that components use",
+      "A new version of Lucide can change how an icon looks"
+    ],
+    "alternatives": [
+      {
+        "option": "One set for good, built into the components",
+        "whyNot": "A company with its own icons would have to change every component that draws one"
+      },
+      {
+        "option": "`lucide-react` straight in every app",
+        "whyNot": "Its sizes don't follow the density, nothing keeps products to the same icons, and a swap would touch every app"
+      },
+      {
+        "option": "Copies of the drawings in this project",
+        "whyNot": "We would have to keep them up to date, with the scripts and the license they need"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "one-package-to-install",
+    "title": "Components, styles and tokens are one package, made by Rolldown",
+    "decision": "`@parfait-ui/react` has the components, the finished CSS and the types. Rolldown puts our styles and tokens in it and leaves what comes from npm outside. Each component also has a path of its own, such as `@parfait-ui/react/button`.",
+    "why": "One package has one version, so components and styles always fit. With a file each, an app takes only the components it uses, even during development, and `\"use client\"` stays on those that need it.",
+    "tradeoffs": [
+      "The CSS is one file with every component, including those an app doesn't use",
+      "Older tools load a second kind of file, `.cjs`. An app that mixes both kinds has every component twice",
+      "Vite still makes the CSS, with the same Rolldown inside"
+    ],
+    "alternatives": [
+      {
+        "option": "A package each for tokens, styles and components",
+        "whyNot": "An app could have versions that don't fit together"
+      },
+      {
+        "option": "All components in one file",
+        "whyNot": "On a server, everything would then count as code for the browser"
+      },
+      {
+        "option": "React Aria Components inside the package too",
+        "whyNot": "An app that uses it as well would load it twice, and the two wouldn't know of each other"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "helpers-have-packages",
+    "title": "Icons, lint rules and the lookup server are packages of their own",
+    "decision": "Apps install `@parfait-ui/icons`, `@parfait-ui/eslint-plugin` and `@parfait-ui/mcp` beside the components, each only when they need it. All have the version of `@parfait-ui/react`.",
+    "why": "They have other jobs than the components. The lookup server answers about tokens, icons and decisions too, and can answer about more packages later. It and the lint rules only help while an app is being built, so they stay out of what it needs to run. With one version for all, nobody has to find out which fit together.",
+    "tradeoffs": [
+      "An app has up to four packages to install, and to update together",
+      "A package gets a new number even when nothing in it changed",
+      "With another version of the components than its own, the lookup server still answers from the installed ones, unless the form of their data changed. Then it answers from its own copy, and says so"
+    ],
+    "alternatives": [
+      {
+        "option": "The lookup server inside `@parfait-ui/react`",
+        "whyNot": "Nothing extra to install, but every app would get it, and it would belong to the components while it answers about all packages"
+      },
+      {
+        "option": "A lookup server on the web",
+        "whyNot": "It would have to run somewhere, need a sign-in for a private system, and know which version each app has"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "read-only-everywhere",
+    "title": "Every input can be read-only",
+    "decision": "Every input takes `isReadOnly`. `Select`, `MultiSelect` and `FileField` then show their value as text in a read-only input.",
+    "why": "A page can show what was sent with the same components people filled it in with. Text can be reached, read out as read-only and copied. A button or a file input can't say that it is read-only.",
+    "tradeoffs": ["A read-only `Select` looks like a `Field`", "The browser forgets files after sending, so `FileField` needs their names in `fileNames`"],
+    "alternatives": [
+      {
+        "option": "Use `isDisabled` for this",
+        "whyNot": "A form leaves the value out, the keyboard skips it, and faded text is hard to read"
+      },
+      {
+        "option": "Keep the button of `Select`, without its list",
+        "whyNot": "Screen readers offer a button that does nothing"
+      }
+    ],
+    "components": ["Select", "MultiSelect", "FileField", "Slider"]
+  },
+  {
+    "id": "menu-button-arrow",
+    "title": "A button that opens a menu ends in an arrow",
+    "decision": "In a `Menu`, `Button` adds a down arrow after its words by itself. With only an icon or three dots there is none, and in a `Menubar`, where every word opens a menu, there is none either.",
+    "why": "Without it, \"Actions\" looks like a button that does something at once. Because nobody has to add it, it is the same on every page.",
+    "tradeoffs": ["The button is wider", "It can't be left out"],
+    "alternatives": [
+      {
+        "option": "A prop that turns it on",
+        "whyNot": "People forget it, so some menus have an arrow and others don't"
+      },
+      {
+        "option": "An arrow for dialogs and popovers too",
+        "whyNot": "It promises a list right below. A dialog covers the page, and a popover can hold anything"
+      }
+    ],
+    "components": ["Menu", "Button", "ButtonGroup", "DataTable", "NavigationMenu"]
+  },
+  {
+    "id": "vitest",
+    "title": "Vitest runs the unit tests and the stories, Playwright the whole pages",
+    "decision": "`pnpm test` has the unit tests, which need no browser, and every story in a real one, with its accessibility in light and dark. What needs a whole page, such as spacing at every density and saved screenshots, is apart in `pnpm test:browser`.",
+    "why": "A quick answer gets asked for more often. Storybook runs its stories with Vitest too, so people, its test button and agents all get the same result.",
+    "tradeoffs": ["Two tools to know", "Spacing and screenshots are only checked when someone runs the slow part"],
+    "alternatives": [
+      {
+        "option": "Everything in Playwright",
+        "whyNot": "It takes minutes, so it isn't run while working"
+      },
+      {
+        "option": "Every unit test in a real browser",
+        "whyNot": "The stories do that already, and whoever runs one unit test would wait for a browser"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "states",
+    "title": "Picked things still react to the pointer",
+    "decision": "Hovered and pressed have a token of their own for each kind of fill, picked or not: `bg.selected`, `bg.selectedHovered`, `bg.selectedPressed`. They are named `Hovered`, `Pressed` and `Selected`.",
+    "why": "Something picked can usually be pressed again, and without a reaction it looks switched off. The names are the ones React Aria puts on the element, so a token and the rule that uses it say the same.",
+    "tradeoffs": ["More tokens, and a brand has to fit them all", "Quiet steps can be hard to see on a poor screen"],
+    "alternatives": [
+      {
+        "option": "`Active` for pressed or picked",
+        "whyNot": "CSS uses it for pressed, and menus for the page you are on"
+      },
+      {
+        "option": "A see-through layer over any color",
+        "whyNot": "The build can't measure the contrast of text on it"
+      }
+    ],
+    "components": ["ToggleButton", "ToggleGroup", "Sidebar", "Calendar", "Checkbox", "Switch", "Tabs"]
+  },
+  {
+    "id": "ticked-rows-grey",
+    "title": "Ticked rows are grey",
+    "decision": "A ticked row of a `DataTable` has a neutral fill, darker than a hovered one. Only its checkbox has the accent.",
+    "why": "Rows hold badges and links of any color. In a green brand, a green badge melts into a green row.",
+    "tradeoffs": ["Quieter than a tint", "Different from other picked things, such as the current page in a `Sidebar`"],
+    "alternatives": [
+      {
+        "option": "`bg.selected`, like other picked things",
+        "whyNot": "Badges with the color of the brand are hard to see on it. A theme can still choose it, with `table.bgRowSelected`"
+      }
+    ],
+    "components": ["DataTable", "Table"]
+  },
+  {
+    "id": "test-ids",
+    "title": "Everything takes a `data-testid`",
+    "decision": "Every component and part that draws something puts it on its outer element, or on what opens. It is in the types and the docs, and the build stops at a component without it.",
+    "why": "A component that drops it does so without a word, and the test then looks broken. Tests that look for a class or `data-slot` break when a component changes inside.",
+    "tradeoffs": ["One more prop on every page of the docs", "It is easier than a role and a name, which also prove that a screen reader finds the thing"],
+    "alternatives": [
+      {
+        "option": "Only roles and names",
+        "whyNot": "A `Card` or `Stack` has neither, and two of the same can't be told apart"
+      },
+      {
+        "option": "A test id for each thing inside, such as the box of a `Field`",
+        "whyNot": "What is inside has a role, so looking for it inside the component is enough"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "own-tokens",
+    "title": "Apps add tokens, and never change ours",
+    "decision": "An app can name a meaning of its own, such as a night shift, with a color from the palette or a token of the system. Each name starts with the prefix of the app. The system takes in a token only with the component that needs it.",
+    "why": "A product has meanings that no other has. Without a way to name them, teams type in a color, and dark mode and the brands stop working there. With their own names, nobody waits for us, and the system's list stays short.",
+    "tradeoffs": [
+      "Every raw color is in the CSS, 1 KB more, whether an app uses it or not",
+      "Two teams can name the same meaning twice",
+      "A team can make a card any color of the palette, so someone has to look at what apps add",
+      "A pattern that moves into the system gets other token names, and a script has to change them"
+    ],
+    "alternatives": [
+      {
+        "option": "A token in the system for every team that asks",
+        "whyNot": "Hundreds of names that only one product uses, and that everybody else has to choose between"
+      },
+      {
+        "option": "Raw colors anywhere in an app",
+        "whyNot": "A shade says nothing about dark mode, and nobody can find where a meaning is used"
+      },
+      {
+        "option": "No prefix, or one that is optional",
+        "whyNot": "Two apps on one page would take each other's colors"
+      }
+    ],
+    "components": ["Provider", "Box"]
+  },
+  {
+    "id": "stacking-by-name",
+    "title": "What stands over what has names",
+    "decision": "`zIndex` has four: `sticky`, `header`, `dialog` and `toast`. In code, an app gets the first two, for its own sticky parts. The components set the others.",
+    "why": "Every app has a header or a section that stays in view. Without a name, each team picks a number that is high enough today, and one day a header covers a dialog.",
+    "tradeoffs": [
+      "Something of an app that has to stand over a dialog has no name in code. It should be a `Dialog`, a `Popover` or a toast",
+      "Menus and popovers take their number from React Aria, so they are over all four, and over a toast"
+    ],
+    "alternatives": [
+      {
+        "option": "No names, and only `isolation` around the app",
+        "whyNot": "Dialogs would be safe, but a header and the section titles under it would still compete with numbers"
+      },
+      {
+        "option": "A scale from 0 to 9",
+        "whyNot": "It doesn't say who should be on top, so everybody takes the highest"
+      }
+    ],
+    "components": ["Box", "Dialog", "Toaster"]
+  },
+  {
+    "id": "governed-brands",
+    "title": "An app picks a brand, and can't change it",
+    "decision": "The core team makes the brands and ships them. A brand has its colors, and can have its own fonts, corners and look of a component, but not other space or sizes. An app sets `brand`, and leaves every `--parfait-` variable as it is, even on one part of a page.",
+    "why": "People move between our products, and should see one company. A color that changes in one app also has no measured contrast, and changes again with the next version.",
+    "tradeoffs": [
+      "The theme's variables are `!important`, so even a good reason to change one stops here",
+      "A product that wants a small difference has to ask, and may hear no",
+      "A new brand waits for the core team",
+      "There is no way yet for a customer to bring their own colors"
+    ],
+    "alternatives": [
+      {
+        "option": "Letting each app set the variables",
+        "whyNot": "Hundreds of apps drift apart, one small change at a time"
+      },
+      {
+        "option": "Letting an app change a few of them",
+        "whyNot": "Each one is someone's exception, and the list only grows"
+      }
+    ],
+    "components": ["Provider"]
+  },
+  {
+    "id": "one-supported-major",
+    "title": "Only the current major version gets fixes",
+    "decision": "When a major version comes out, the previous one gets no more fixes, not even for security. Updating is part of each product team's SLA.",
+    "why": "A fix made once reaches everybody. With two versions to look after, each fix is made and tested twice. A major comes only after apps have moved off what it removes, so none of them needs the old one.",
+    "tradeoffs": [
+      "An app that hasn't moved gets no security fix until it does",
+      "A major has to be small enough to take within an SLA, so it can only remove things"
+    ],
+    "alternatives": [
+      {
+        "option": "Fixes for the version before, for a year",
+        "whyNot": "Twice the work for the core team, and hundreds of apps stay behind for that year"
+      },
+      {
+        "option": "Only security fixes for it, for some months",
+        "whyNot": "Updating brings those too, and keeping dependencies up to date is the product team's work already"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "major-after-apps-move",
+    "title": "A major comes when apps have moved",
+    "decision": "A major removes only what was announced long before and no app uses anymore. It comes at most once a year. What is still in use stays for the next one.",
+    "why": "Product teams have their own plans, and a release here doesn't change them. A version that takes away what they still use leaves them on the old one, which gets no fixes.",
+    "tradeoffs": [
+      "One app that doesn't move keeps an old prop in the system for everybody",
+      "The core team has to count what each app uses, and help the last ones, because a notice alone moves few people",
+      "Old and new stand side by side for longer, so people and agents may still pick the old one"
+    ],
+    "alternatives": [
+      {
+        "option": "A major on a fixed day, whether or not apps are ready",
+        "whyNot": "Apps that aren't ready stay behind without fixes, or stop their own work to catch up"
+      },
+      {
+        "option": "A major whenever something should go",
+        "whyNot": "Teams would update over and over, each time for a small gain"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "release-when-merged",
+    "title": "Patches and minors go out when they are merged",
+    "decision": "A fix or an addition is released the day it is merged, to everybody. A major is announced ahead of time, and has a release candidate that teams can try before it comes.",
+    "why": "A fix helps nobody while it waits for a release day. Small versions are also easier to check, and when one goes wrong, it is clear which change did it. A major asks something of every team, so they need to see it before.",
+    "tradeoffs": [
+      "A mistake is out the same day, so the checks have to be good, and the fix has to come just as quickly",
+      "Apps see many versions, and need a tool that collects them",
+      "The documentation can be ahead of the version in an app"
+    ],
+    "alternatives": [
+      {
+        "option": "A minor every two weeks",
+        "whyNot": "A fix waits up to two weeks, and each version has more in it that can go wrong"
+      },
+      {
+        "option": "Trying each version in a few apps first",
+        "whyNot": "Every fix waits for those apps, and an app only gets a version when its team updates"
+      },
+      {
+        "option": "Taking a change back when it goes wrong",
+        "whyNot": "Apps that already use what was new in it would break. The one app with the problem can go back a version by itself"
+      },
+      {
+        "option": "A major without a release candidate",
+        "whyNot": "Teams would find out what goes wrong on the day the old version stops getting fixes"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "version-from-title",
+    "title": "semantic-release makes the versions, because it is simpler",
+    "decision": "The title of a pull request says whether it is a fix, something new or a removal. When it is merged, semantic-release picks the number from that, writes the notes and publishes.",
+    "why": "Simplicity. All packages share one version, and a fix goes out the day it is merged, with nothing to do but write a good title. Changesets is the better tool once packages need versions of their own, and the one to move to then. Until that day, its extra steps bring nothing.",
+    "tradeoffs": [
+      "It doesn't fully support several packages, so all of ours share one version. One that needs its own takes a workflow of our own or another tool",
+      "A wrong title makes a wrong version, so it has to be reviewed with the code",
+      "It needs permission to push to the protected main branch"
+    ],
+    "alternatives": [
+      {
+        "option": "Changesets",
+        "whyNot": "The one we would prefer for versions of their own: it raises the number in each `package.json` and writes each `CHANGELOG.md`. But it takes more discipline, because every pull request needs a file that says what changed. On a protected main branch, its bot also opens a second pull request for each release, which someone has to approve and merge"
+      },
+      {
+        "option": "Raising the version by hand",
+        "whyNot": "Someone has to be there for every fix, and the notes get forgotten"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "experimental-package",
+    "title": "Experimental components have a package of their own",
+    "decision": "`@parfait-ui/experimental` has what isn't promised yet, including changed versions of existing components. Each has an owner and an end date.",
+    "why": "An experimental component can break in any version, so an app has to stay on one exact version of it. In the same package, that would also hold back the fixes for every other component. Products change faster than the system does, and this is where the two meet: a team can use a component before it is promised, and the core team can still change it.",
+    "tradeoffs": ["A second package to build and release", "The import changes when a component moves"],
+    "alternatives": [
+      {
+        "option": "A path in the main package, such as `/experimental`",
+        "whyNot": "An app that stays on one version of it gets no other fixes"
+      },
+      {
+        "option": "A copy in the app that tries it",
+        "whyNot": "Every copy has to be fixed by itself, and most never come back"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "settled-before-core",
+    "title": "A component settles in a product before it comes here",
+    "decision": "A component comes in when people have used it in a real product, tests with them went well, and it has stopped changing. As experimental, only its props and guidance are still open.",
+    "why": "A product can change its mind every day. Here, a change can break every app, needs a long notice, and goes through the core team. So it has to be clear that people want something before it comes here.",
+    "tradeoffs": [
+      "Something good takes longer to reach other products",
+      "The first product has to rebuild its screen with the system's version",
+      "Two products can test the same idea at the same time"
+    ],
+    "alternatives": [
+      {
+        "option": "Building new ideas here first",
+        "whyNot": "Most ideas change after the first test, and each change would reach apps that didn't ask for it"
+      },
+      {
+        "option": "Taking in whatever two products share",
+        "whyNot": "Two teams can share something that is still an A/B test in both"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "products-own-patterns",
+    "title": "What products share stays with the product",
+    "decision": "A pattern or package that one product gives another lives in that product's code, under its own name. This Storybook shows it in the sidebar, and doesn't take it in.",
+    "why": "Products move faster than the system. They change a feature after a user test or a survey, or show it to half of the people first, and no other code depends on their screens, so they need no notice for that. In here, each of those changes would be a promise to every app, and wait for its process. Whoever knows the feature also fixes it best, with its own data and rules.",
+    "tradeoffs": [
+      "A copy gets no fixes from where it came",
+      "Its quality is up to the team that made it",
+      "The sidebar can look like a promise, so it has to say whose each pattern is"
+    ],
+    "alternatives": [
+      {
+        "option": "A place for patterns in the system's own code",
+        "whyNot": "It fills with things that one team needs, and nobody dares to remove them"
+      },
+      {
+        "option": "Not showing them here",
+        "whyNot": "Other teams build the same thing, because they never see it"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "adoption-is-not-a-target",
+    "title": "How much an app uses the system is counted, not graded",
+    "decision": "The core team counts what each product uses, to find who needs help and what is missing. Each company sets up that count where its code is. No product has a number to reach.",
+    "why": "A low number can mean an old app that nobody changes, or a component that doesn't do what people need. Only asking tells which. Once a number is a goal, teams swap whatever counts, and the hard screens stay as they are.",
+    "tradeoffs": [
+      "Nobody can be told to move by pointing at a number",
+      "Someone has to talk to the teams, which takes more time than a report",
+      "Each company has to build its own dashboard"
+    ],
+    "alternatives": [
+      {
+        "option": "A share that every product has to reach",
+        "whyNot": "Teams reach it with the easy parts, and an average hides those that are stuck"
+      },
+      {
+        "option": "A list of products that people keep",
+        "whyNot": "With many products it is out of date within weeks, and the app that nobody added is the one that breaks"
+      },
+      {
+        "option": "A counting command that comes with the system",
+        "whyNot": "It can't know where a company keeps its code and its numbers, and tools that count React components exist"
+      },
+      {
+        "option": "Counting nothing, and waiting for teams to ask",
+        "whyNot": "The teams that ask are the ones that already do well, and nobody knows when something can be removed"
+      }
+    ],
+    "components": []
+  },
+  {
+    "id": "initials-in-the-name",
+    "title": "A button adds the initials it shows to its name",
+    "decision": "When a `Button` has an `aria-label` and shows the initials of an `Avatar`, it adds them to the end: \"Your account, Sam Rivera, SR\". With a picture it adds nothing.",
+    "why": "People who control the computer by voice say what they see. \"Click SR\" finds nothing when the name has only \"Sam Rivera\". WCAG asks for the same: the name has the words that show.",
+    "tradeoffs": ["Screen readers say two more letters", "They are added once the page runs its scripts, not in the HTML from the server"],
+    "alternatives": [
+      {
+        "option": "Leave it to whoever writes the button",
+        "whyNot": "It is easy to miss, since the button looks right and has a name"
+      },
+      {
+        "option": "Draw the initials so that checks don't see them as text",
+        "whyNot": "The check goes quiet, and saying \"click SR\" still does nothing"
+      }
+    ],
+    "components": ["Avatar", "Button"]
+  },
+  {
+    "id": "rows-as-blocks-on-phones",
+    "title": "On a phone, a DataTable shows each row as a block",
+    "decision": "Below `sm`, each row of a `DataTable` has its checkbox, name and buttons on the first line, and under them a line for each value after the title of its column. It is still a table for screen readers. A `Table` scrolls sideways.",
+    "why": "A row's buttons are in its last column, which is off the screen on a phone. People don't see that there is more to the side, so they don't find them.",
+    "tradeoffs": [
+      "Fewer rows fit on the screen",
+      "Values of different rows are harder to compare",
+      "A row's buttons show above its values, but the keyboard reaches them after any links in those"
+    ],
+    "alternatives": [
+      {
+        "option": "Keep the first and last column in place while the rest scrolls",
+        "whyNot": "On a phone those two fill most of the width, and the values scroll through a narrow gap"
+      },
+      {
+        "option": "Hide the less important columns",
+        "whyNot": "People on a phone need the same facts, and someone has to choose for every table"
+      },
+      {
+        "option": "The same for `Table`",
+        "whyNot": "It holds a few rows to compare, side by side, and its parts can be placed by hand, such as a row of totals"
+      }
+    ],
+    "components": ["DataTable", "Table"]
+  }
+]

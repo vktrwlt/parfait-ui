@@ -1,0 +1,84 @@
+{
+  "$description": "Tier 2 in comfortable density, then the sizes that belong to one component. The same names as in normal density.",
+  "inset": {
+    "$type": "dimension",
+    "controlSm": { "$value": "{space.4}" },
+    "controlMd": { "$value": "{space.6}" },
+    "controlLg": { "$value": "{space.8}" },
+    "input": { "$value": "{space.5}" },
+    "inputY": { "$value": "{space.3}" },
+    "item": { "$value": "{space.4}" },
+    "itemY": { "$value": "{space.2}" },
+    "popup": { "$value": "{space.2}" },
+    "panel": { "$value": "{space.5}" },
+    "message": { "$value": "{space.6}" },
+    "cell": { "$value": "{space.6}" },
+    "cellY": { "$value": "{space.5}" },
+    "rowY": { "$value": "{space.5}" },
+    "surface": { "$value": "{space.10}" },
+    "screen": { "$value": "{space.4}" },
+    "focusRing": { "$value": "{space.1}" }
+  },
+  "gap": {
+    "$type": "dimension",
+    "label": { "$value": "{space.2}" },
+    "inline": { "$value": "{space.3}" },
+    "title": { "$value": "{space.1}" },
+    "heading": { "$value": "{space.3}" },
+    "points": { "$value": "{space.3}" },
+    "paragraphs": { "$value": "{space.5}" },
+    "subsection": { "$value": "{space.8}" },
+    "fields": { "$value": "{space.8}" },
+    "section": { "$value": "{space.10}" },
+    "display": { "$value": "{space.5}" },
+    "chapter": { "$value": "{space.24}" },
+    "actions": { "$value": "{space.10}" },
+    "choices": { "$value": "{space.4}" },
+    "message": { "$value": "{space.4}" },
+    "rows": { "$value": "{space.1}" },
+    "content": { "$value": "{space.6}" }
+  },
+  "size": {
+    "$type": "dimension",
+    "controlSm": { "$value": "{sizing.10}" },
+    "controlMd": { "$value": "{sizing.13}" },
+    "controlLg": { "$value": "{sizing.15}" },
+    "item": { "$value": "{sizing.12}" },
+    "mark": { "$value": "{sizing.5}" },
+    "icon": { "$value": "{sizing.5}" },
+    "iconLg": { "$value": "{sizing.6}" },
+    "iconXl": { "$value": "{sizing.7}" },
+    "iconXxl": { "$value": "{sizing.9}" },
+    "track": { "$value": "{sizing.2}" }
+  },
+  "table": {
+    "paddingHeaderY": { "$type": "dimension", "$value": "{space.4}" }
+  },
+  "tabs": {
+    "padding": { "$type": "dimension", "$value": "{space.4}" }
+  },
+  "tooltip": {
+    "padding": { "$type": "dimension", "$value": "{space.3}" },
+    "paddingY": { "$type": "dimension", "$value": "{space.2}" }
+  },
+  "badge": {
+    "padding": { "$type": "dimension", "$value": "{space.4}" },
+    "paddingY": { "$type": "dimension", "$value": "{space.1}" }
+  },
+  "switch": {
+    "size": { "$type": "dimension", "$value": "{sizing.6}" }
+  },
+  "tag": {
+    "size": { "$type": "dimension", "$value": "{sizing.9}" },
+    "padding": { "$type": "dimension", "$value": "{space.3}" }
+  },
+  "calendar": {
+    "size": { "$type": "dimension", "$value": "{sizing.11}" }
+  },
+  "list": {
+    "padding": { "$type": "dimension", "$value": "{space.6}" }
+  },
+  "kbd": {
+    "padding": { "$type": "dimension", "$value": "{space.1}" }
+  }
+}

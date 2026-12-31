@@ -1,0 +1,69 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Governance/Adoption" />
+
+# Adoption
+
+How to see which products use the system, how they use it, and who needs help. This is guidance: every company keeps its code in a different place and has different people reading the numbers, so you build a dashboard of your own. It fits in the `apps` folder, beside these pages.
+
+## Build the dashboard
+
+Let machines fill it. A list that people keep by hand is out of date within weeks.
+
+### 1. Find who imports the package
+
+Search every `package.json` in your company's code for `@parfait-ui/react`. Each one that has it is an app on your dashboard, so a new app shows up by itself. The lockfile beside it has the exact version.
+
+### 2. Count what each app uses
+
+[React Scanner](https://github.com/moroshko/react-scanner) reads the code of an app and counts components and props. Put this in the app:
+
+```js
+// react-scanner.config.js
+module.exports = {
+  crawlFrom: "./src",
+  // Also what is loaded one by one, such as @parfait-ui/react/button.
+  importedFrom: new RegExp("^@parfait-ui/react(/|$)"),
+  // Parts placed by hand, such as Dialog.Title.
+  includeSubComponents: true,
+  processors: [["count-components-and-props", { outputTo: "./adoption.json" }]],
+};
+```
+
+```sh
+npx react-scanner -c react-scanner.config.js
+```
+
+- **For the value of each prop,** such as every `appearance="danger"`, take its `raw-report` instead. It also contains labels and other text from the app, so be careful where you keep it.
+- **It counts only our components.** For plain HTML and restyled components, count what [the lint rules](?path=/docs/getting-started-installation--docs) find.
+- **Try it on your newest code first.** Its last version is from October 2024, and it leaves out a file it can't read, with only a line in the terminal.
+
+### 3. Run it every week
+
+Run both steps where your checks already run, and keep each result with its date. The change over time says more than one number.
+
+## What to show
+
+| Show | It comes from | It answers |
+|---|---|---|
+| Apps, and the version of each | `package.json` and the lockfile | Who is behind? |
+| Who to ask | The owners file of the code, such as `CODEOWNERS` | Who gets the notice? |
+| Components and props in each app | React Scanner | Who still uses what will be removed? |
+| Components that no app uses | React Scanner, beside the list in [Components](?path=/docs/getting-started-components--docs) | Is it worth keeping? |
+| Plain HTML and restyled components | The lint rules | What can't our components do? |
+
+## What to do with it
+
+| You see | It often means | So |
+|---|---|---|
+| An app several minors behind | Its updates aren't automatic | Help set up [the weekly update](?path=/docs/governance-releases--docs) |
+| Something that will be removed, still in use | The notice didn't reach them, or the script couldn't do it | Ask the [product contact](?path=/docs/governance-how-it-is-run--docs), and do the first one together |
+| The same plain HTML in many apps | Our component can't do what they need | Talk to two of them, then change it |
+| The same parts placed by hand in many apps | A prop is missing | Add the prop |
+| A component that nobody uses | It solves nothing, or nobody finds it | Look at its name and keywords, then at whether to keep it |
+
+## Read the numbers with care
+
+- **Look at each product, not at the average.** Ninety good ones hide the ten that need help.
+- **A number is a reason to ask, not a grade.** An old app that nobody changes can be fine without the system. Once the number is a target, people raise the number and not the quality.
+- **Ask people too.** Twice a year, ask every contact two things: what slowed you down, and what did you build because it wasn't here?
