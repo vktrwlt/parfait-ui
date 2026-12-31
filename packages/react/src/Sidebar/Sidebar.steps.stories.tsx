@@ -29,7 +29,9 @@ export const OnAPhone: Story = {
     // The space around it is that of the column on a wide screen, not the larger one of a dialog.
     const sidebar = screen.getByRole("navigation", { name: "Main" });
     await expect(getComputedStyle(sidebar.parentElement!).padding).toBe("0px");
-    await expect(link.getBoundingClientRect().left).toBe(parseFloat(getComputedStyle(sidebar).paddingLeft));
+    // From the sidebar's own edge, because it may still be sliding in.
+    const inset = link.getBoundingClientRect().left - sidebar.getBoundingClientRect().left;
+    await expect(inset).toBeCloseTo(parseFloat(getComputedStyle(sidebar).paddingLeft), 1);
     // An app's router changes the page by itself.
     document.addEventListener("click", (event) => event.preventDefault(), { capture: true, once: true });
     await userEvent.click(link);
