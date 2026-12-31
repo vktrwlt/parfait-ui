@@ -191,7 +191,7 @@ function SidebarPanel({
     const closeOnLink = (event: MouseEvent) => (event.target as Element).closest("a[href]") && setTimeout(() => setOpen(false));
     return (
       <DrawerRoot aria-label={label} placement="start" isOpen={isOpen} onOpenChange={setOpen}>
-        <nav id={id} aria-label={label} data-testid={testId} className={sidebarInDrawer} onClickCapture={closeOnLink}>
+        <nav id={id} aria-label={label} data-testid={testId} className={join(sidebarInDrawer, className)} onClickCapture={closeOnLink}>
           {content}
         </nav>
       </DrawerRoot>

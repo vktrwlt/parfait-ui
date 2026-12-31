@@ -99,6 +99,7 @@ import {
   SlidersHorizontal,
   Smartphone,
   Sparkles,
+  Square,
   Star,
   Sun,
   Table,
@@ -217,6 +218,7 @@ export const IconClock = /* @__PURE__ */ icon(Clock);
 export const IconHistory = /* @__PURE__ */ icon(RotateCcwClock);
 export const IconPlay = /* @__PURE__ */ icon(Play);
 export const IconPause = /* @__PURE__ */ icon(Pause);
+export const IconStop = /* @__PURE__ */ icon(Square);
 export const IconMapPin = /* @__PURE__ */ icon(MapPin);
 export const IconGlobe = /* @__PURE__ */ icon(Globe);
 export const IconPackage = /* @__PURE__ */ icon(Package);

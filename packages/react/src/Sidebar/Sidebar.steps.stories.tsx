@@ -26,6 +26,10 @@ export const OnAPhone: Story = {
     const link = await screen.findByRole("link", { name: "Projects" });
     // As people do, once it stands still.
     await Promise.all(document.getAnimations().map((animation) => animation.finished));
+    // The space around it is that of the column on a wide screen, not the larger one of a dialog.
+    const sidebar = screen.getByRole("navigation", { name: "Main" });
+    await expect(getComputedStyle(sidebar.parentElement!).padding).toBe("0px");
+    await expect(link.getBoundingClientRect().left).toBe(parseFloat(getComputedStyle(sidebar).paddingLeft));
     // An app's router changes the page by itself.
     document.addEventListener("click", (event) => event.preventDefault(), { capture: true, once: true });
     await userEvent.click(link);
