@@ -29,7 +29,7 @@ export function Overview() {
         label="What do people need to do?"
         value={need}
         onChange={setNeed}
-        placeholder="Pick several tags"
+        placeholder="Pick a date"
         description="Say it in your own words, or type another name for it."
       />
       <Text role="status" size="label" color="muted">
