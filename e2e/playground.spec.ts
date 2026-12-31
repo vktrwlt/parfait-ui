@@ -23,7 +23,7 @@ const simple = (type: string) => /^(boolean|number|string|")|^\d/.test(type) && 
 
 const open = async (page: Page, name: string) => {
   await page.goto(`/iframe.html?viewMode=story&id=${idOf(name)}&globals=a11y.manual:!true`);
-  await expect(page.locator("#storybook-root [data-slot]").first()).toBeVisible();
+  await expect(page.locator("#storybook-root [data-slot]:not([hidden])").first()).toBeVisible();
 };
 const describe = (page: Page, name: string) =>
   page.evaluate(async (storyId) => {

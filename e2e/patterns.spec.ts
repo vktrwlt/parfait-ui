@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectAccessible } from "./helpers";
+import { color, expectAccessible } from "./helpers";
 
 const open = (page: Page, id: string) => page.goto(`/iframe.html?viewMode=story&id=patterns--${id}&globals=a11y.manual:!true`);
 const email = (page: Page) => page.getByRole("textbox", { name: "Email" });
@@ -76,7 +76,7 @@ test("form in a dialog: keeps the dialog's spacing, and scrolls when short", asy
 
 test("isInvalid={false} leaves the browser's checks on", async ({ page }) => {
   await page.goto("/iframe.html?viewMode=story&id=inputs-field--not-invalid&globals=a11y.manual:!true");
-  await page.getByRole("button", { name: "Submit" }).click();
+  await page.getByRole("button", { name: "Save name" }).click();
   const input = page.getByRole("textbox");
   await expect(input).toHaveAttribute("aria-invalid", "true");
   await expect(page.locator('[data-slot="field-error"]')).not.toBeEmpty();
@@ -105,7 +105,7 @@ for (const scheme of ["light", "dark"] as const)
     await open(page, "list");
     const skip = ["landmark-one-main", "page-has-heading-one", "region"];
     const remove = page.getByRole("button", { name: "Remove Ana Ruiz" });
-    await expect(remove).toHaveCSS("background-color", scheme === "light" ? "rgb(205, 32, 39)" : "rgb(255, 180, 168)");
+    await expect(remove).toHaveCSS("background-color", color("bg/danger", scheme));
     await expectAccessible(page, skip);
     await remove.hover();
     await expect(remove).toHaveAttribute("data-hovered", "true");

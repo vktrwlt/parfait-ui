@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectAccessible } from "./helpers";
+import { color, expectAccessible } from "./helpers";
 
 const show = (page: Page, id: string, theme = "light") => page.goto(`/iframe.html?viewMode=story&id=${id}&globals=theme:${theme};a11y.manual:!true`);
 // These judge a whole web page, not one component shown by itself.
@@ -42,7 +42,7 @@ test.describe("layout", () => {
     await show(page, "layout-card--column");
     const card = page.locator('[data-slot="card"]');
     await expect(card).toHaveCSS("padding-top", "32px");
-    await expect(card).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(card).toHaveCSS("background-color", color("bg/default"));
   });
 });
 
@@ -131,11 +131,11 @@ test("Select's box is the same height as Field's, and its list is as wide", asyn
 test("what opens from a forced section keeps its theme", async ({ page }) => {
   await show(page, "foundations-themes-and-density--forced-sections", "light");
   await page.getByRole("button", { name: "Open dark menu" }).click();
-  await expect(page.locator('[data-slot="menu-popup"]')).toHaveCSS("background-color", "rgb(24, 26, 25)");
+  await expect(page.locator('[data-slot="menu-popup"]')).toHaveCSS("background-color", color("bg/default", "dark"));
   await page.keyboard.press("Escape");
   await expect(page.getByRole("menu")).toBeHidden();
   await page.getByRole("button", { name: /Size \(dark\)/ }).click();
-  await expect(page.locator('[data-slot="select-popup"]')).toHaveCSS("background-color", "rgb(24, 26, 25)");
+  await expect(page.locator('[data-slot="select-popup"]')).toHaveCSS("background-color", color("bg/default", "dark"));
 });
 
 test("Table: reads as a table, numbers line up, and scrolls by keyboard only when needed", async ({ page }) => {
@@ -165,7 +165,7 @@ test("Text and Heading sizes, and Alert roles", async ({ page }) => {
   await expect(page.getByRole("status")).toHaveCount(3);
 });
 
-test("marks sit in the middle of their first line of text", async ({ page }) => {
+test("marks are level with the small letters of their first line of text", async ({ page }) => {
   for (const [id, mark] of [
     ["inputs-checkbox--consent", "checkbox-button"],
     ["inputs-switch--default", "switch"],
@@ -181,9 +181,10 @@ test("marks sit in the middle of their first line of text", async ({ page }) => 
           const r = el.getBoundingClientRect();
           return r.top + r.height / 2;
         };
-        return Math.abs(middle(spans[0]) - middle(spans[1]));
+        return middle(spans[0]!) - middle(spans[1]!);
       });
-    expect(off, mark).toBeLessThan(0.6);
+    // Just below the middle of the line. "Middles" in Storybook measures the letters themselves.
+    expect(Math.abs(off - 1), `${mark}: ${off}`).toBeLessThan(0.6);
   }
 });
 
@@ -194,8 +195,8 @@ test("Card's style props win over its look, one at a time", async ({ page }) => 
   await expect(card).toHaveCSS("column-gap", "4px");
   await expect(card).toHaveCSS("flex-direction", "row");
   await expect(card).toHaveCSS("align-items", "center");
-  await expect(card).toHaveCSS("background-color", "rgb(244, 246, 245)");
-  await expect(card).toHaveCSS("border-top-color", "rgb(0, 122, 98)");
+  await expect(card).toHaveCSS("background-color", color("bg/subtle"));
+  await expect(card).toHaveCSS("border-top-color", color("border/accent"));
   await expect(card).toHaveCSS("border-top-left-radius", "8px");
 });
 

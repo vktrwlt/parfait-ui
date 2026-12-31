@@ -26,6 +26,7 @@ export default {
       Outline: { shows: 'appearance="outline"', when: "Use it for one thing by itself, such as a connected account." },
     },
     Content: {
+      PressableList: "Use it when each row of a list opens something. The lines keep the rows apart, so each fills up to them.",
       Links: "Use it when the whole row leads somewhere.",
       WithMedia: "Use it when a picture or an icon tells the rows apart faster.",
     },

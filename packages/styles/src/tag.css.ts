@@ -4,7 +4,17 @@ import { besideText, eases, layered, oneLine, onGrid } from "./layered.js";
 
 const { bg, border, fg } = vars;
 
-export const tagList = style(layered({ display: "flex", flexWrap: "wrap", gap: vars.gap.inline, minWidth: 0, outline: "none" }));
+export const tagList = style(
+  layered({
+    display: "flex",
+    flexWrap: "wrap",
+    gap: vars.gap.inline,
+    minWidth: 0,
+    outline: "none",
+    // Without a tag to focus, the keyboard stops at the list itself.
+    selectors: { "&[data-empty][data-focus-visible]": { outline: `2px solid ${border.focus}`, outlineOffset: 2, borderRadius: vars.radius.control } },
+  }),
+);
 
 /** As high as a tag, so nothing below moves when the last one goes. */
 export const tagEmpty = style(

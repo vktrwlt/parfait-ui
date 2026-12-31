@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { sample } from "./helpers";
+import { color, sample } from "./helpers";
 
 test.use({ colorScheme: "light" });
 test.beforeEach(({ page }) => page.goto("/"));
@@ -22,7 +22,7 @@ test("clicking the label focuses the input and shows the ring", async ({ page })
 
 test("invalid and disabled states", async ({ page }) => {
   const s = sample(page, "Always light");
-  await expect(s.getByRole("textbox", { name: "Postcode" })).toHaveCSS("border-top-color", "rgb(205, 32, 39)");
+  await expect(s.getByRole("textbox", { name: "Postcode" })).toHaveCSS("border-top-color", color("border/danger"));
   await expect(s.getByRole("textbox", { name: "Country" })).toBeDisabled();
 });
 

@@ -10,6 +10,9 @@ export const spaced = style([box, layered({ gap: vars.gap.content })]);
 export const divided = style(layered({ gap: 0 }));
 globalStyle(`${divided} > *`, layered({ paddingBlock: vars.inset.rowY }));
 globalStyle(`${divided} > * + *`, layered({ borderTop: `1px solid ${vars.border.default}` }));
-// So the list lines up with what is around it.
-globalStyle(`${divided} > :first-child`, layered({ paddingTop: 0 }));
-globalStyle(`${divided} > :last-child`, layered({ paddingBottom: 0 }));
+// An `Item` people can press fills when hovered, up to the lines. So it keeps its room at the edges, and is square, or the lines would curve.
+const pressable = ":has(> * > * > [data-item-link])";
+globalStyle(`${divided} > ${pressable}`, layered({ borderRadius: 0 }));
+// The others line up with what is around the list.
+globalStyle(`${divided} > :first-child:not(${pressable})`, layered({ paddingTop: 0 }));
+globalStyle(`${divided} > :last-child:not(${pressable})`, layered({ paddingBottom: 0 }));

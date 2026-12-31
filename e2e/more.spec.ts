@@ -252,10 +252,12 @@ test("Calendar is as wide as its days, so the arrows stay beside the month", asy
     await expect(calendars.first()).toBeVisible();
     for (const calendar of await calendars.all()) {
       const width = (await calendar.boundingBox())!.width;
-      // From the first day of the week in the first month to the last in the second, when there are two.
-      const first = (await calendar.locator("table").first().boundingBox())!,
-        last = (await calendar.locator("table").last().boundingBox())!;
-      const days = last.x + last.width - first.x;
+      // From the first day of the week in the first month to the last in the second, when there are two. The table is
+      // wider than its days: it has half a gap on each side of every one.
+      const days = await calendar.locator("tbody [role=button]").evaluateAll((all) => {
+        const boxes = all.map((day) => day.getBoundingClientRect()).filter((box) => box.width);
+        return Math.max(...boxes.map((box) => box.right)) - Math.min(...boxes.map((box) => box.left));
+      });
       expect(Math.abs(width - days)).toBeLessThan(1);
     }
   }

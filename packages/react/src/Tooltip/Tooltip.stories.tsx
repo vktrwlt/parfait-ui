@@ -15,7 +15,7 @@ export default meta;
 export const Playground = playground("Tooltip", {
   args: { children: "Copy link" },
   off: { trigger: "it takes a `Button`." },
-  needs: { children: { isOpen: true }, placement: { isOpen: true } },
+  needs: { children: { isOpen: true }, placement: { isOpen: true }, "data-testid": { isOpen: true } },
   render: ({ children, ...props }) => (
     <Tooltip trigger={<Button appearance="secondary">Copy</Button>} {...props}>
       {children}

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectAccessible, sample } from "./helpers";
+import { color, expectAccessible, sample } from "./helpers";
 
 const open = (page: Page, button: string, section = "Page theme sample") => sample(page, section).getByRole("button", { name: button }).click();
 
@@ -58,11 +58,11 @@ test.describe("behavior", () => {
   test("takes the theme of the section it was opened from", async ({ page }) => {
     const panel = page.locator('[data-slot="dialog-panel"]');
     await open(page, "Edit profile", "Always dark");
-    await expect(panel).toHaveCSS("background-color", "rgb(24, 26, 25)");
+    await expect(panel).toHaveCSS("background-color", color("bg/default", "dark"));
     await page.keyboard.press("Escape");
     await expect(panel).toBeHidden();
     await open(page, "Edit profile");
-    await expect(panel).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(panel).toHaveCSS("background-color", color("bg/default"));
   });
 
   test("long content scrolls inside, buttons stay in view, also on a phone", async ({ page }) => {

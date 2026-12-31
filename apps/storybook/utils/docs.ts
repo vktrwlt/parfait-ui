@@ -1,3 +1,4 @@
+import * as icons from "@parfait-ui/icons";
 import * as parfait from "@parfait-ui/react";
 import { isValidElement, type ReactNode } from "react";
 import data from "../../../packages/react/docs/code.json";
@@ -22,6 +23,8 @@ for (const name of parts.keys()) {
   // Building shortens the names of functions, and Storybook shows them.
   if (!part) Object.defineProperty(root, "name", { value: name, configurable: true });
 }
+// The code of an example has to name its icons too, or it can't be copied.
+for (const [name, icon] of Object.entries(icons)) names.set(icon, [name]);
 /** Its name inside `component`. */
 const nameOf = (found: unknown, component = "Field") => {
   const all = names.get(found);
