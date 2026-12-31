@@ -1,0 +1,6 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{Ct as t,Xr as e,ot as r}from"./iframe-PVF-oZyb.js";import{n as i,o}from"./playground-BTf9xbni.js";var a,s,c,l;function u(){return(u=n((()=>{r(),i(),a=e(),s={title:`Navigation/Pagination`,component:t},c=o(`Pagination`,{args:{page:3,pageCount:12,getHref:`Not set`},choices:{getHref:{"Links to #page":n=>`#page-${n}`}},ranges:{page:[1,100],pageCount:[1,100]},render:({page:n,pageCount:e,...r})=>a.jsx(t,{page:n,pageCount:e,...r})}),l=[`Playground`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`playground("Pagination", {
+  args: { page: 3, pageCount: 12, getHref: "Not set" },
+  choices: { getHref: { "Links to #page": (page: number) => \`#page-\${page}\` } },
+  ranges: { page: [1, 100], pageCount: [1, 100] },
+  render: ({ page, pageCount, ...props }) => <Pagination page={page} pageCount={pageCount} {...props} />,
+})`,...c.parameters?.docs?.source},description:{story:`Every prop, with a control.`,...c.parameters?.docs?.description}}}})))()}u();export{c as Playground,l as __namedExportsOrder,s as default};

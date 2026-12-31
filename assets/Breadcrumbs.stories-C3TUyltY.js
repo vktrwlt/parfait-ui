@@ -1,0 +1,4 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{Xr as t,ln as e,ot as r}from"./iframe-PVF-oZyb.js";import{n as i,o}from"./playground-BTf9xbni.js";var a,s,c,l;function u(){return(u=n((()=>{r(),i(),a=t(),s={title:`Navigation/Breadcrumbs`,component:e},c=o(`Breadcrumbs`,{args:{items:[{label:`Home`,href:`/`},{label:`Projects`,href:`/projects`},{label:`Harbor`}]},render:n=>a.jsx(e,{...n})}),l=[`Playground`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`playground("Breadcrumbs", {
+  args: { items: [{ label: "Home", href: "/" }, { label: "Projects", href: "/projects" }, { label: "Harbor" }] },
+  render: (props) => <Breadcrumbs {...props} />,
+})`,...c.parameters?.docs?.source},description:{story:`Every prop, with a control.`,...c.parameters?.docs?.description}}}})))()}u();export{c as Playground,l as __namedExportsOrder,s as default};

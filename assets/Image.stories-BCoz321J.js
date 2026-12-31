@@ -1,0 +1,10 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{Dr as l,Xr as e,ot as r,tn as i}from"./iframe-PVF-oZyb.js";import{a,n as s,o}from"./playground-BTf9xbni.js";import{n as c,t}from"./grouped-BMvVb_cG.js";import{n as u,t as d}from"./Image.doc.stories-C_GinOLM.js";var f,p,m,h,g,_,v;function y(){return(y=n((()=>{r(),s(),c(),u(),f=e(),p={title:`Data display/Image`,component:i},m=o(`Image`,{args:{alt:`Boats in the harbor at sunset`,src:`Sunset`},choices:{src:a},off:{children:`an image holds nothing.`},render:({alt:n=``,src:e,...r})=>f.jsx(l,{style:{width:320,maxWidth:`100%`},children:f.jsx(i,{alt:n,src:e,...r},e)})}),h=t(d,`Image`,`Ratio`),g=t(d,`Image`,`Fit`),_=t(d,`Image`,`Place`),v=[`Playground`,`Ratio`,`Fit`,`Place`],m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`playground("Image", {
+  args: { alt: "Boats in the harbor at sunset", src: "Sunset" },
+  choices: { src: pictures },
+  off: { children: "an image holds nothing." },
+  render: ({ alt = "", src, ...props }) => (
+    <Box style={{ width: 320, maxWidth: "100%" }}>
+      <Image key={src} alt={alt} src={src} {...props} />
+    </Box>
+  ),
+})`,...m.parameters?.docs?.source},description:{story:`Every prop, with a control.`,...m.parameters?.docs?.description}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`grouped(doc, "Image", "Ratio")`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`grouped(doc, "Image", "Fit")`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`grouped(doc, "Image", "Place")`,..._.parameters?.docs?.source}}}})))()}y();export{g as Fit,_ as Place,m as Playground,h as Ratio,v as __namedExportsOrder,p as default};

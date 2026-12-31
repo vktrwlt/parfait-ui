@@ -1,0 +1,4 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{A as t,E as e,T as r,Xr as a,i,k as s,o}from"./iframe-PVF-oZyb.js";function c(n){let e={code:`code`,h1:`h1`,p:`p`,...t(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(r,{title:`Governance/Decisions`}),`
+`,u.jsx(e.h1,{id:`decisions`,children:`Decisions`}),`
+`,u.jsxs(e.p,{children:[`Why the system is as it is, what that costs, and what was not chosen. Read this before suggesting a change. They are kept in `,u.jsx(e.code,{children:`packages/react/decisions.json`}),`.`]}),`
+`,u.jsx(i,{})]})}function l(n={}){let{wrapper:e}={...t(),...n.components};return e?u.jsx(e,{...n,children:u.jsx(c,{...n})}):c(n)}var u;function d(){return(d=n((()=>{u=a(),s(),e(),o()})))()}d();export{l as default};

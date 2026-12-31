@@ -1,0 +1,11 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{Nr as l,Xr as e,mn as r,ot as i,yr as a}from"./iframe-PVF-oZyb.js";import{n as s,o}from"./playground-BTf9xbni.js";import{n as c,t}from"./grouped-BMvVb_cG.js";import{n as u,t as d}from"./Popover.doc.stories-D2X-V-f_.js";var f,p,m,h,g,_;function v(){return(v=n((()=>{i(),s(),c(),u(),f=e(),p={title:`Surfaces/Popover`,component:r},m=o(`Popover`,{args:{"aria-label":`About this project`,text:`Harbor moves the booking pages to the new design.`},parts:{text:`Text.children`},off:{children:`it holds anything.`,trigger:"it takes a `Button`.",isEntering:`the popover sets it while it opens.`},needs:{"*":{isOpen:!0}},render:({text:n,...e})=>f.jsx(r,{trigger:f.jsx(l,{appearance:`secondary`,children:`About`}),"aria-label":`About this project`,...e,children:f.jsx(a,{children:n})})}),h=t(d,`Popover`,`Content`),g=t(d,`Popover`,`Placement`),_=[`Playground`,`Content`,`Placement`],m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`playground("Popover", {
+  args: { "aria-label": "About this project", text: "Harbor moves the booking pages to the new design." },
+  parts: { text: "Text.children" },
+  off: { children: "it holds anything.", trigger: "it takes a \`Button\`.", isEntering: "the popover sets it while it opens." },
+  needs: { "*": { isOpen: true } },
+  render: ({ text, ...props }) => (
+    <Popover trigger={<Button appearance="secondary">About</Button>} aria-label="About this project" {...props}>
+      <Text>{text}</Text>
+    </Popover>
+  ),
+})`,...m.parameters?.docs?.source},description:{story:`Every prop, with a control.`,...m.parameters?.docs?.description}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`grouped(doc, "Popover", "Content")`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`grouped(doc, "Popover", "Placement")`,...g.parameters?.docs?.source}}}})))()}v();export{h as Content,g as Placement,m as Playground,_ as __namedExportsOrder,p as default};

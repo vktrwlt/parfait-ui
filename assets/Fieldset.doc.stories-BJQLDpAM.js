@@ -1,0 +1,8 @@
+import{n,r}from"./rolldown-runtime-Dxh6kD9_.js";import{Cr as e,On as t,Xr as i,jr as a,ot as o}from"./iframe-PVF-oZyb.js";function s(){return c.jsxs(t,{legend:`Address`,description:`Where we send the invoice.`,children:[c.jsx(a,{label:`Street`,name:`street`,autoComplete:`street-address`}),c.jsxs(e,{columns:2,gap:`fields`,children:[c.jsx(a,{label:`Postcode`,name:`postcode`,autoComplete:`postal-code`}),c.jsx(a,{label:`City`,name:`city`,autoComplete:`address-level2`})]})]})}var c;function l(){return(l=n((()=>{o(),c=i()})))()}var u=r({Default:()=>p,WithDescription:()=>m,__namedExportsOrder:()=>h,default:()=>f}),d,f,p,m,h;function g(){return(g=n((()=>{o(),l(),d=i(),f={title:`Inputs/Fieldset`,component:t},p={render:()=>d.jsx(s,{})},m={render:()=>d.jsxs(t,{legend:`Emergency contact`,description:`We only call them if we can't reach you.`,children:[d.jsx(a,{label:`Name`}),d.jsx(a,{label:`Phone`,type:`tel`})]})},h=[`Default`,`WithDescription`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{ render: () => <AddressFields /> }`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <Fieldset legend="Emergency contact" description="We only call them if we can't reach you.">
+      <Field label="Name" />
+      <Field label="Phone" type="tel" />
+    </Fieldset>
+  ),
+}`,...m.parameters?.docs?.source}}}})))()}export{g as n,u as t};

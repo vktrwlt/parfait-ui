@@ -1,0 +1,13 @@
+import{n,r}from"./rolldown-runtime-Dxh6kD9_.js";import{Xr as e,ot as t,rn as i,vi as a}from"./iframe-PVF-oZyb.js";function o(){let[n,r]=s.useState([{value:`open`,label:`Status: Open`},{value:`design`,label:`Team: Design`},{value:`week`,label:`Due this week`}]);return c.jsx(i,{label:`Filters`,items:n,onRemove:e=>r(n.filter(n=>n.value!==e)),emptyMessage:`No filters, so everything is shown`})}var s,c;function l(){return(l=n((()=>{t(),s=a(),c=e()})))()}var u=r({Empty:()=>_,LongText:()=>v,ReadOnly:()=>h,Removable:()=>m,WithDescription:()=>g,__namedExportsOrder:()=>y,default:()=>f}),d,f,p,m,h,g,_,v,y;function b(){return(b=n((()=>{t(),l(),d=e(),f={title:`Data display/TagGroup`,component:i},p=(...n)=>n.map(n=>({value:n,label:n})),m={render:()=>d.jsx(o,{})},h={render:()=>d.jsx(i,{"aria-label":`Topics`,items:p(`Travel`,`Food`,`Portugal`)})},g={render:()=>d.jsx(i,{label:`Skills`,description:`Shown on your profile.`,items:p(`Research`,`Prototyping`,`Writing`),onRemove:()=>{}})},_={render:()=>d.jsx(i,{label:`Filters`,items:[],emptyMessage:`No filters, so everything is shown`})},v={render:()=>d.jsx(`div`,{style:{maxWidth:320},children:d.jsx(i,{label:`Topics`,items:p(`Travel`,`Food and drink`,`A very long topic that somebody typed in without stopping`,`Portugal`,`Trains`,`Weekends`),onRemove:()=>{}})})},y=[`Removable`,`ReadOnly`,`WithDescription`,`Empty`,`LongText`],m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{ render: () => <ActiveFilters /> }`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{ render: () => <TagGroup aria-label="Topics" items={items("Travel", "Food", "Portugal")} /> }`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  render: () => <TagGroup label="Skills" description="Shown on your profile." items={items("Research", "Prototyping", "Writing")} onRemove={() => {}} />,
+}`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{ render: () => <TagGroup label="Filters" items={[]} emptyMessage="No filters, so everything is shown" /> }`,..._.parameters?.docs?.source}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <div style={{ maxWidth: 320 }}>
+      <TagGroup
+        label="Topics"
+        items={items("Travel", "Food and drink", "A very long topic that somebody typed in without stopping", "Portugal", "Trains", "Weekends")}
+        onRemove={() => {}}
+      />
+    </div>
+  ),
+}`,...v.parameters?.docs?.source}}}})))()}export{b as n,u as t};

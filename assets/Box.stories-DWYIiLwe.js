@@ -1,0 +1,9 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{Dr as c,Xr as e,ot as a,yr as i}from"./iframe-PVF-oZyb.js";import{r,t}from"./Box.doc.stories-Bs_ez7tr.js";import{n as s,o}from"./playground-BTf9xbni.js";import{n as l,t as u}from"./grouped-BMvVb_cG.js";var d,f,p,m,h,g,_,v;function y(){return(y=n((()=>{a(),s(),l(),r(),d=e(),f={title:`Layout/Box`,component:c},p=o(`Box`,{args:{padding:4,border:`default`,radius:`surface`},off:{children:`it holds anything.`},render:n=>d.jsx(c,{...n,children:d.jsx(i,{children:`What is inside the box`})})}),m=u(t,`Box`,`Surface`),h=u(t,`Box`,`Position`),g=u(t,`Box`,`Width`),_=u(t,`Box`,`State`),v=[`Playground`,`Surface`,`Position`,`Width`,`State`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`playground("Box", {
+  args: { padding: 4, border: "default", radius: "surface" },
+  off: { children: "it holds anything." },
+  render: (props) => (
+    <Box {...props}>
+      <Text>What is inside the box</Text>
+    </Box>
+  ),
+})`,...p.parameters?.docs?.source},description:{story:`Every prop, with a control.`,...p.parameters?.docs?.description}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`grouped(doc, "Box", "Surface")`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`grouped(doc, "Box", "Position")`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`grouped(doc, "Box", "Width")`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`grouped(doc, "Box", "State")`,..._.parameters?.docs?.source}}}})))()}y();export{p as Playground,h as Position,_ as State,m as Surface,g as Width,v as __namedExportsOrder,f as default};

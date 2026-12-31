@@ -1,0 +1,13 @@
+import{n,r}from"./rolldown-runtime-Dxh6kD9_.js";import{Nr as e,Tr as t,Xr as l,ot as a,sn as o,tr as s,yr as c}from"./iframe-PVF-oZyb.js";import{i,n as u}from"./playground-BTf9xbni.js";function d({photo:n}){return f.jsxs(t,{children:[f.jsxs(t,{direction:`row`,gap:3,children:[f.jsx(o,{name:`Ana Ruiz`,src:n,isDecorative:!0}),f.jsxs(t,{gap:0,children:[f.jsx(c,{weight:`bold`,children:`Ana Ruiz`}),f.jsx(c,{size:`label`,color:`muted`,children:`Designer`})]})]}),f.jsxs(t,{direction:`row`,gap:`inline`,children:[f.jsx(o,{name:`Bo Chen`,size:`sm`}),f.jsx(o,{name:`Cy`}),f.jsx(o,{name:`Dana van Dijk`,size:`lg`})]})]})}var f;function p(){return(p=n((()=>{a(),f=l()})))()}function m(){return h.jsx(s,{trigger:h.jsx(e,{appearance:`ghost`,"aria-label":`Your account, Sam Rivera`,children:h.jsx(o,{name:`Sam Rivera`,size:`sm`,isDecorative:!0})}),items:[{label:`Profile`},{label:`Sign out`}]})}var h;function g(){return(g=n((()=>{a(),h=l()})))()}var _=r({InAButton:()=>C,Initials:()=>S,Photo:()=>x,Sizes:()=>w,WithName:()=>b,__namedExportsOrder:()=>T,default:()=>y}),v,y,b,x,S,C,w,T;function E(){return(E=n((()=>{a(),p(),g(),u(),v=l(),y={title:`Data display/Avatar`,component:o},b={render:()=>v.jsx(d,{photo:i})},x={render:()=>v.jsx(o,{name:`Ana Ruiz`,src:i})},S={render:()=>v.jsx(o,{name:`Ana Ruiz`})},C={render:()=>v.jsx(m,{})},w={render:()=>v.jsxs(t,{direction:`row`,gap:`inline`,align:`center`,wrap:!0,children:[v.jsx(o,{name:`Ana Ruiz`,size:`sm`}),v.jsx(o,{name:`Ana Ruiz`,size:`md`}),v.jsx(o,{name:`Ana Ruiz`,size:`lg`})]})},T=[`WithName`,`Photo`,`Initials`,`InAButton`,`Sizes`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{ render: () => <People photo={photo} /> }`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
+  render: () => <Avatar name="Ana Ruiz" src={photo} />,
+}`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+  render: () => <Avatar name="Ana Ruiz" />,
+}`,...S.parameters?.docs?.source}}},C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{ render: () => <Account /> }`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <Stack direction="row" gap="inline" align="center" wrap>
+      <Avatar name="Ana Ruiz" size="sm" />
+      <Avatar name="Ana Ruiz" size="md" />
+      <Avatar name="Ana Ruiz" size="lg" />
+    </Stack>
+  ),
+}`,...w.parameters?.docs?.source}}}})))()}export{E as n,_ as t};

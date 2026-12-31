@@ -1,0 +1,9 @@
+import{n,r}from"./rolldown-runtime-Dxh6kD9_.js";import{Dt as e,Nr as t,Xr as i,Yr as a,ot as o,xr as s,zr as c}from"./iframe-PVF-oZyb.js";function l(n){return u.jsx(s,{children:u.jsx(e,{icon:u.jsx(c,{}),title:`No projects yet`,actions:u.jsxs(u.Fragment,{children:[u.jsx(t,{onPress:n.onCreate,children:`New project`}),u.jsx(t,{appearance:`secondary`,children:`Import`})]}),children:`Projects keep files, people and dates in one place.`})})}var u;function d(){return(d=n((()=>{a(),o(),u=i()})))()}var f=r({AllDone:()=>_,FirstUse:()=>h,NoResults:()=>g,__namedExportsOrder:()=>v,default:()=>m}),p,m,h,g,_,v;function y(){return(y=n((()=>{o(),d(),p=i(),m={title:`Data display/Empty`,component:e},h={render:()=>p.jsx(l,{onCreate:()=>{}})},g={render:()=>p.jsx(e,{title:`No projects match`,actions:p.jsx(t,{appearance:`secondary`,children:`Clear filters`}),children:`Try another word, or fewer filters.`})},_={render:()=>p.jsx(e,{title:`You're all caught up`,children:`New messages appear here.`})},v=[`FirstUse`,`NoResults`,`AllDone`],h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{ render: () => <NoProjects onCreate={() => {}} /> }`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <Empty title="No projects match" actions={<Button appearance="secondary">Clear filters</Button>}>
+      Try another word, or fewer filters.
+    </Empty>
+  ),
+}`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+  render: () => <Empty title="You're all caught up">New messages appear here.</Empty>,
+}`,..._.parameters?.docs?.source}}}})))()}export{y as n,f as t};

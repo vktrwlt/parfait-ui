@@ -1,0 +1,15 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{Dr as b,Nr as e,Rn as g,Tr as i,Xn as a,Xr as v,_r as s,ai as c,jr as l,ot as u,ri as d,rr as f,tr as p,xr as m}from"./iframe-PVF-oZyb.js";import{n as h,r}from"./Provider.doc.stories-BjVcnYLf.js";import{n as _,o}from"./playground-BTf9xbni.js";import{n as y,t}from"./grouped-BMvVb_cG.js";function x({density:n}){return S.jsxs(m,{children:[S.jsx(s,{level:2,children:n}),S.jsxs(i,{gap:`fields`,children:[S.jsx(l,{label:`Name`,name:n,description:`Shown to everyone.`}),S.jsx(f,{label:`Size (${n})`,defaultValue:`a`,options:[{value:`a`,label:`Small`},{value:`b`,label:`Large`}]})]}),S.jsxs(i,{direction:`row`,gap:`inline`,wrap:!0,children:[S.jsx(e,{children:`Save`}),S.jsx(p,{trigger:S.jsx(e,{appearance:`secondary`,"aria-label":`Open ${n} menu`,children:`Menu`}),items:[{label:`Copy`},{label:`Move`}]})]})]})}var S,C,w,T,E,D,O,k;function A(){return(A=n((()=>{u(),c(),_(),y(),r(),S=v(),C={title:`Utilities/Provider`,component:a,parameters:{layout:`padded`}},x.displayName=`YourPage`,w=o(`Provider`,{args:{theme:`system`,brand:d,density:`normal`,locale:`en-US`},choices:{locale:{"en-US":`en-US`,"nl-NL":`nl-NL`,"ja-JP":`ja-JP`,"ar-EG":`ar-EG`}},off:{children:`it holds your whole app.`},render:({density:n,...e})=>S.jsx(a,{density:n,...e,children:S.jsx(b,{bg:`page`,padding:4,children:S.jsxs(i,{children:[S.jsx(x,{density:n}),S.jsx(g,{label:`Due date`,defaultValue:`2026-12-24`})]})})})}),T=t(h,`Provider`,`Theme`),E=t(h,`Provider`,`Brand`),D=t(h,`Provider`,`Density`),O=t(h,`Provider`,`Setup`),k=[`Playground`,`Theme`,`Brand`,`Density`,`Setup`],w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`playground("Provider", {
+  args: { theme: "system", brand: defaultBrand, density: "normal", locale: "en-US" },
+  choices: { locale: { "en-US": "en-US", "nl-NL": "nl-NL", "ja-JP": "ja-JP", "ar-EG": "ar-EG" } },
+  off: { children: "it holds your whole app." },
+  render: ({ density, ...props }) => (
+    <Provider density={density} {...props}>
+      <Box bg="page" padding={4}>
+        <Stack>
+          <Sample density={density} />
+          <DatePicker label="Due date" defaultValue="2026-12-24" />
+        </Stack>
+      </Box>
+    </Provider>
+  ),
+})`,...w.parameters?.docs?.source},description:{story:`Every prop, with a control.`,...w.parameters?.docs?.description}}},T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`grouped(doc, "Provider", "Theme")`,...T.parameters?.docs?.source}}},E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`grouped(doc, "Provider", "Brand")`,...E.parameters?.docs?.source}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`grouped(doc, "Provider", "Density")`,...D.parameters?.docs?.source}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`grouped(doc, "Provider", "Setup")`,...O.parameters?.docs?.source}}}})))()}A();export{E as Brand,D as Density,w as Playground,O as Setup,T as Theme,k as __namedExportsOrder,C as default};
